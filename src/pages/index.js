@@ -31,10 +31,10 @@ export default function Home() {
         <section className="said">
           <h2>What was printed about it</h2>
           <div>
-            <Notice icon="floppy" from="The Programmer's Corner, on AUTOMAXX" when="November 1990" link="https://www.pcorner.com/list/SHELL">AUTOMAXX will manage your computer with a powerful DOS shell and a simple system of menus which you create yourself.</Notice>
-            <Notice icon="modem" from="Night Owl shareware CD-ROM, on AUTOMAXX" when="January 1990" link="http://annex.retroarchive.org/cdrom/nightowl-006/015A/index.html">Great Dos Organizer/Shell!!!!</Notice>
-            <Notice icon="lectern" from="Washington Statistical Society, on DC Maps" when="December 2003">As the sliders are moved, the map is updated instantly to reflect interactions in the data.</Notice>
-            <Notice icon="figures" from="EPA conference paper, on TRI.NET" when="Toxics Release Inventory Data and Tools">TRI.NET is a high performance data engine for querying TRI data.</Notice>
+            <Notice about="AUTOMAXX" icon="floppy" from="The Programmer's Corner" when="November 1990" link="https://www.pcorner.com/list/SHELL">AUTOMAXX will manage your computer with a powerful DOS shell and a simple system of menus which you create yourself.</Notice>
+            <Notice about="AUTOMAXX" icon="modem" from="Night Owl shareware CD-ROM" when="January 1990" link="http://annex.retroarchive.org/cdrom/nightowl-006/015A/index.html">Great Dos Organizer/Shell!!!!</Notice>
+            <Notice about="DC Maps" icon="lectern" from="Washington Statistical Society" when="December 2003">As the sliders are moved, the map is updated instantly to reflect interactions in the data.</Notice>
+            <Notice about="TRI.NET" icon="figures" from="EPA conference paper" when="Toxics Release Inventory Data and Tools">TRI.NET is a high performance data engine for querying TRI data.</Notice>
           </div>
           <Link className="button button--primary" to="/software/dc-maps-talk">The DC Maps talk</Link>
         </section>

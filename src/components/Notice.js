@@ -1,6 +1,7 @@
 import React from 'react';
 
-// Something printed about his software, set out like a card: <Notice icon="lectern" from="Who printed it" when="December 2003">Their exact words.</Notice>
+// Something printed about his software, set out like a testimonial in an AUTOMAXX window:
+// <Notice about="DC Maps" icon="lectern" from="Who printed it" when="December 2003">Their exact words.</Notice>
 // Add link="https://..." and the name of the source becomes a link. The pictures are drawn for this site, they are nobody's logo.
 const pictures = {
   // a lectern in front of a bell curve
@@ -15,13 +16,16 @@ const pictures = {
   modem: <><path d="M8 40h48v14H8z" /><path d="M14 47h2M21 47h2M28 47h2M40 47h10" strokeWidth="4" /><path d="M10 26c0-14 44-14 44 0v5H43v-6c-7-3-15-3-22 0v6H10z" fill="currentColor" /></>,
 };
 
-export default function Notice({icon = 'newsletter', from, when, link, children}) {
+export default function Notice({icon = 'newsletter', about = 'In print', from, when, link, children}) {
   return (
     <figure className="notice">
-      <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">{pictures[icon]}</svg>
-      <div>
-        <blockquote>{children}</blockquote>
-        <figcaption>{link ? <a href={link} target="_blank" rel="noopener">{from}</a> : <strong>{from}</strong>}<span>{when}</span></figcaption>
+      <div className="notice-title">{about}</div>
+      <div className="notice-body">
+        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">{pictures[icon]}</svg>
+        <div>
+          <blockquote>{children}</blockquote>
+          <figcaption>{link ? <a href={link} target="_blank" rel="noopener">{from}</a> : <strong>{from}</strong>}<span>{when}</span></figcaption>
+        </div>
       </div>
     </figure>
   );
