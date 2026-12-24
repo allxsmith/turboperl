@@ -128,6 +128,7 @@ export default function Menu({onLeave, autoFocus = false}) {
               <dt>Home, End</dt><dd>First menu, last menu</dd>
               <dt>/</dt><dd>Go up to the commands</dd>
               <dt>Esc</dt><dd>Back to the main menu</dd>
+              <dt>Touch</dt><dd>Tap an option, or tap ◄ and ► to turn the menus</dd>
             </dl>
             <button type="button" className="maxx-back" onClick={() => setHelp(false)}>Back to the menu</button>
           </div>
