@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOS</title>
+<style>
+html, body { margin: 0; height: 100%; background: #000; color: #aaa; font: 16px 'IBM Plex Mono', ui-monospace, monospace; }
+body { display: flex; flex-direction: column; }
+canvas { flex: 1; min-height: 0; width: 100%; object-fit: contain; image-rendering: pixelated; outline: none; }
+p { margin: 0; padding: 16px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; background: #222; }
+button { font: inherit; min-width: 44px; min-height: 44px; background: #444; color: #fff; border: 0; cursor: pointer; }
+@media (hover: hover) { nav { display: none; } }
+</style>
+</head>
+<body>
+<p id="say" role="status">Starting DOS.</p>
+<canvas id="screen" tabindex="0" hidden aria-label="DOS screen. Click it, then use your keyboard."></canvas>
+<nav aria-label="Keys for touch screens"></nav>
+<script src="engine/emulators.js"></script>
+<script>
+// Plays a DOS program in the page. The address says which one: index.html#disk.zip,PROGRAM.EXE
+// The disk is a plain zip file in this folder. The emulator is DOSBox, from the js-dos project (GPL, see engine/LICENSE).
+{
+  const [disk, command = 'DIR'] = decodeURIComponent(location.hash.slice(1)).split(',');
+  const say = document.getElementById('say'), canvas = document.getElementById('screen'), pen = canvas.getContext('2d');
+  const code = {Enter: 257, NumpadEnter: 257, Escape: 256, Tab: 258, Backspace: 259, Insert: 260, Delete: 261, ArrowRight: 262, ArrowLeft: 263, ArrowDown: 264, ArrowUp: 265, PageUp: 266, PageDown: 267, Home: 268, End: 269, Space: 32, Quote: 39, Comma: 44, Minus: 45, Period: 46, Slash: 47, Semicolon: 59, Equal: 61, BracketLeft: 91, Backslash: 92, BracketRight: 93, Backquote: 96, ShiftLeft: 340, ControlLeft: 341, AltLeft: 342, ShiftRight: 344, ControlRight: 345, AltRight: 346, NumpadAdd: 334, NumpadSubtract: 333, NumpadMultiply: 332, NumpadDivide: 331};
+  for (let i = 1; i <= 12; i++) code['F' + i] = 289 + i;
+  for (const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') code['Key' + c] = c.charCodeAt(0);
+  for (let i = 0; i < 10; i++) { code['Digit' + i] = 48 + i; code['Numpad' + i] = 320 + i; }
+
+  async function start() {
+    if (!disk || /[\/\\:]/.test(disk)) throw new Error('No disk was named.');
+    const got = await fetch(disk);
+    if (!got.ok) throw new Error(disk + ' is not here yet.');
+    emulators.pathPrefix = 'engine/';
+    const dos = await emulators.dosboxDirect([new Uint8Array(await got.arrayBuffer()), {
+      dosboxConf: '[cpu]\ncycles=fixed 6000\n[autoexec]\n@echo off\nmount c .\nc:\n' + command + '\n',
+      jsdosConf: {version: '8'},
+    }]);
+    let picture;
+    const size = (w, h) => { canvas.width = w; canvas.height = h; picture = pen.createImageData(w, h); };
+    size(dos.width() || 640, dos.height() || 400);
+    dos.events().onFrameSize(size);
+    dos.events().onFrame((rgb, rgba) => {
+      if (rgba) picture.data.set(rgba);
+      else for (let i = 0, o = 0; i < rgb.length; i += 3, o += 4) { picture.data[o] = rgb[i]; picture.data[o + 1] = rgb[i + 1]; picture.data[o + 2] = rgb[i + 2]; }
+      for (let i = 3; i < picture.data.length; i += 4) picture.data[i] = 255;
+      pen.putImageData(picture, 0, 0);
+    });
+    say.hidden = true; canvas.hidden = false;
+    const key = (down) => (e) => { const k = code[e.code]; if (k && !e.metaKey) { e.preventDefault(); if (!e.repeat || down) dos.sendKeyEvent(k, down); } };
+    canvas.addEventListener('keydown', key(true)); canvas.addEventListener('keyup', key(false));
+    canvas.addEventListener('pointerdown', () => canvas.focus());
+    document.querySelector('nav').append(...[['Esc', 256], ['Enter', 257], ['↑', 265], ['↓', 264], ['←', 263], ['→', 262], ['Tab', 258], ['F1', 290], ['F10', 299]].map(([t, k]) => {
+      const b = document.createElement('button'); b.textContent = t; b.onclick = () => dos.simulateKeyPress(k); return b;
+    }));
+    window.dos = dos;
+  }
+  start().catch((e) => { say.textContent = e.message || 'This browser could not start DOS.'; });
+}
+</script>
+</body>
+</html>

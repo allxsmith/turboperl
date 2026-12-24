@@ -1,0 +1,9 @@
+{
+  // Cloudflare serves the finished site from build/. There is no server code.
+  "name": "turboperl",
+  "compatibility_date": "2026-10-09",
+  "assets": {
+    "directory": "./build",
+    "not_found_handling": "404-page"
+  }
+}

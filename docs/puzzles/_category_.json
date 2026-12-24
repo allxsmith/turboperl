@@ -1,0 +1,11 @@
+{
+  "label": "Puzzles and maths",
+  "position": 6,
+  "collapsed": false,
+  "link": {
+    "type": "generated-index",
+    "title": "Puzzles and maths",
+    "description": "If a computer can settle it, he will write the program.",
+    "slug": "/puzzles"
+  }
+}

@@ -1,0 +1,16 @@
+/* Stand-in for the DataTables 1.8 demo style sheet his page used. */
+body { font: 13px Verdana, Arial, sans-serif; margin: 8px; min-width: 1020px; }
+.dataTables_wrapper { position: relative; padding: 6px 0; width: 980px; }
+.dataTables_length { float: left; margin-bottom: 6px; } .dataTables_filter { float: right; margin-bottom: 6px; }
+.dataTables_info { clear: both; float: left; margin-top: 8px; } .dataTables_paginate { float: right; margin-top: 6px; }
+table.display { clear: both; border-collapse: collapse; margin: 0 auto; }
+table.display th { background: #e6e6e6; border: 1px solid #d3d3d3; padding: 5px 10px; cursor: pointer; font-size: 12px; text-align: left; }
+th.sorting_asc::after { content: ' \25B2'; } th.sorting_desc::after { content: ' \25BC'; }
+table.display tbody tr { cursor: pointer; }
+tr.odd.gradeA { background: #ddffdd; } tr.even.gradeA { background: #eeffee; }
+tr.odd.gradeC { background: #ddddff; } tr.even.gradeC { background: #eeeeff; }
+tr.odd.gradeX { background: #ffdddd; } tr.even.gradeX { background: #ffeeee; }
+table.display tbody tr:hover, table.display tbody tr.row_selected { background: #b0bed9; }
+.paginate_button { display: inline-block; border: 1px solid #d3d3d3; background: #e6e6e6; padding: 4px 9px; margin-left: 3px; cursor: pointer; }
+.paginate_button.current { background: #fff; } .paginate_button.disabled { color: #999; cursor: default; }
+.treepanel ul { list-style: none; margin: 0; padding-left: 14px; } .treepanel li { line-height: 1.8; }

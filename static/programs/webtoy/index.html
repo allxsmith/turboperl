@@ -1,0 +1,1044 @@
+<html>
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=utf-8">
+		<meta name="format-detection" content="telephone=no" />
+		
+		<title>TRI webtoy</title>
+		
+
+		<style type="text/css" media="screen">
+			@import "css/demo_table_jui.css";
+			@import "css/jquery-ui-1.8.16.custom.css";
+			
+			.tri-table-container { }
+			
+			/*
+			 * Override styles needed due to the mix of three different CSS sources! For proper examples
+			 * please see the themes example in the 'Examples' section of this site
+			 */
+			.dataTables_info { padding-top: 0; }
+			.dataTables_paginate { padding-top: 0; }
+			.css_right { float: right; }
+			table.display td {
+				padding: 3px 10px !important;
+				font-size: 0.8em !important;
+			}
+			table.display tr { line-height: 1.4em; }
+			#example_wrapper .fg-toolbar { font-size: 0.8em }
+			#theme_links span { float: left; padding: 2px 10px; }
+			#example_wrapper { -webkit-box-shadow: 2px 2px 6px #666; box-shadow: 2px 2px 6px #666; border-radius: 5px; }
+			#example tbody { border-left: 1px solid #AAA; border-right: 1px solid #AAA; }
+			#example content th:first-child { border-left: 1px solid #AAA; }\n';
+			#example content th:last-child { border-right: 1px solid #AAA; }\n';
+			
+		.treepanel {
+			font-family:Verdana !important;
+			font-size:12px !important;
+			width:220px;
+			float:left;
+			background:LightYellow !important;
+			height:500px;
+			border:3px solid gray;
+			padding:5px 0;
+			margin:0 10px 0 15px;
+			overflow:auto;
+		}
+		.listpanel {
+			font-family:Verdana !important;
+			font-size:14px !important;
+			width:600px;
+			float:left;
+			background:LightYellow;
+			height:500px;
+			border:3px solid gray;
+			padding:5px 0;
+			overflow:auto;
+		}
+		.buttonpanel {
+			font-family:Verdana !important;
+			font-size:12px !important;
+			width:816px;
+			float:left;
+			background:#dadfe5;
+			height:30px;
+			overflow:auto;
+		}
+		.ddList {
+			font-family:Verdana !important;
+			font-size:10px !important;
+			width:600px;
+			float:left;
+			background:LightYellow;
+			height:20px;
+			overflow:auto;
+		}
+		.ddButton {
+			font-family:Verdana !important;
+			font-size:10px !important;
+			background-color: Red; color: White;
+			height:18px;
+			width:18px;
+		}		
+		
+		</style>
+
+		<script type="text/javascript" src="js/complete.min.js"></script>
+		<!--script type="text/javascript" src="js/jquery-1.6.2.min.js"></script-->
+		<script type="text/javascript" src="js/jquery-ui-1.8.16.custom.min.js"></script>
+		<script type="text/javascript" src="js/jquery.dataTables.min.js"></script>
+		
+		<script type="text/javascript" src="js/tree-config-db.js"></script>
+		
+		<script type="text/javascript" src="js/data2005.js"></script>
+		<script type="text/javascript" src="js/sql-wasm-data.js"></script>
+		<script type="text/javascript" src="js/sql-wasm.js"></script>
+		<script type="text/javascript" src="js/stand-ins.js"></script>
+
+		
+		<script type="text/javascript">			
+		numformat = function(x,decplaces) {
+			x = parseFloat(x).toFixed(decplaces).toString().split('.');
+			var x1 = x[0];
+			var x2 = x.length > 1 ? '.' + x[1] : '';
+			return decplaces > 0 ? commify(x1) + x2 : commify(x1);
+		};
+	
+		commify = function(x) {
+			var n = x.length;
+			return (n <= 3) ? x : commify(x.substr(0,n-3))+ ',' + x.substr(n-3,3);
+		};
+								
+		var db = null;
+		var curTable;
+		
+		$(document).ready( function() {
+		
+			try {
+			    if (window.openDatabase) {
+			        db = openDatabase("webtoy2", "1.0", "HTML5 Database API example", 20000000);
+			        if (!db)
+			            alert("Failed to open the database on disk.  This is probably because the version was bad or there is not enough space left in this domain's quota");
+			    } else
+			        alert("Couldn't open the database.  Please try with a WebKit nightly with this feature enabled");
+			} catch(err) {
+			    db = null;
+			    alert("Couldn't open the database.  Please try with a WebKit nightly with this feature enabled");
+			}
+			
+			$('#tabs').tabs();
+			
+			$('#chemicalDataLink').click(function()  {
+				curTable = 'chemical';
+				if (!chemicalLoaded) {
+					chemicalTable('chemicalData');
+					chemicalLoaded = true;
+				}
+			});
+			
+			//  Send a fake "click" to the chemical Tab
+			$('#chemicalDataLink').click();
+			
+			$('#facilityDataLink').click(function()  {
+				curTable = 'facility';
+				if (!facilityLoaded) {
+					facilityTable('facilityData',500);
+					facilityLoaded = true;
+				}
+			});
+			
+			$('#industryDataLink').click(function()  {
+				curTable = 'industry';
+				if (!industryLoaded) {
+					industryTable('industryData');
+					industryLoaded = true;
+				}
+			});
+
+			$('#stateDataLink').click(function()  {
+				curTable = 'state';
+				if (!stateLoaded) {
+					stateTable('stateData');
+					stateLoaded = true;
+				}
+			});
+			
+			$('#countyDataLink').click(function()  {
+				curTable = 'county';
+				if (!countyLoaded) {
+					document.getElementById('countyDataLink').innerHTML = "Wait...";
+					setTimeout("countyTable('countyData')",100);
+					setTimeout("document.getElementById('countyDataLink').innerHTML = 'County Report'",1000);
+					countyLoaded = true;
+				}
+			});
+			
+			$('#cityDataLink').click(function()  {
+				curTable = 'city';
+				if (!cityLoaded) {
+					document.getElementById('cityDataLink').innerHTML = "Wait...";
+					setTimeout("cityTable('cityData')",100);
+					setTimeout("document.getElementById('cityDataLink').innerHTML = 'City Report'",1000);
+					cityLoaded = true;
+				}
+			});
+			
+
+		});
+
+			
+		var trifid;
+		var name;
+		var address;
+		var city;
+		var zip;
+		var fips5;
+		var parent;
+		var p_duns;
+		var cas;
+		var naics;
+		var bits;
+		var formtype;
+		var dcn;
+		var e1,e2,e3,e4,e5;
+		var tsfdsp;
+		var tsfrec;
+		var tsfeng;
+		var tsftrt;
+		var potwmetl;
+		var rel_61;
+		var pprel;
+		var ppengon;
+		var ppengof;
+		var pprecon;
+		var pprecof;
+		var pptrton;
+		var pptrtof;
+		var wst_prod;
+		var pprem;
+	//  derived data
+		var chemical;
+		var industry;
+		var county;
+		var state;
+		var data;
+		
+		getdata = function(a) {
+			var b = tri[a[0]];		// facility
+			trifid   = b[0];		//   ID
+			name     = b[1];		//   name
+			city     = b[2];		//   city
+			fips5    = b[3];		//   fips code nnnnn
+			chemical = arrayChemical[a[1]];
+			cas      = chemical2cas[chemical];
+		//	derived industry viz TRI Business rules
+			industry = arrayIndustry[a[2]];
+			bits     = a[3];		// 1=federal, 2=PBT, 4=HAP, 8=Carcingen, 16=metal
+									// air, water, land, total
+			data = [a[4], a[5], a[6], a[4] + a[5] + a[6]];
+			
+			state    = fips2state[fips5.substr(0,2)];
+
+		};
+		
+		isMatch = function () {
+			//if (flags > 0 && ((flags & bits) != flags)) return false; 
+			if (query != '' && !eval(query)) return false;
+			return true;
+		};
+
+		/* Get the table rows which are currently selected */
+		function fnGetSelected( oTableLocal )
+		{
+			var aReturn = new Array();
+			var aTrs = oTableLocal.fnGetNodes();
+			
+			for ( var i=0 ; i<aTrs.length ; i++ )
+			{
+				if ( $(aTrs[i]).hasClass('row_selected') )
+				{
+					aReturn.push( aTrs[i] );
+				}
+			}
+			return aReturn;
+		}
+
+		subTitle = function() {
+			var s =
+			'<span style="font-size:12px">2005 TRI data. Totals shown in pounds.' +
+				(qFacility.length > 0 ? ' Facilities restricted to ' + qFacility.join(", ") + '.' : '') +
+				(qChemical.length > 0 ? ' Chemicals restricted to '  + qChemical.join(", ") + '.' : '') +
+				(qState.length    > 0 ? ' States restricted to '     + qState.join(", ")    + '.' : '') +
+				(qIndustry.length > 0 ? ' Industries restricted to ' + qIndustry.join(", ") + '.' : '') +
+			'</span>';
+			if (ddList.length > 0) {
+				s += '<br> <div class="ddList" >\n';
+				for (var i=0; i<ddList.length; i++) {
+					s += '<input class="ddButton" type="button" value="X" onclick="ddDelete(' + i +')">&nbsp;' + ddList[i] + '<br>\n';
+					// console.log(s);
+				}
+				s += '</div>\n';
+				s += '<span style="font-size:12px">&nbsp;<a href="javascript: ddClear()">Clear All</a>.</span>';
+			}			
+			return s;
+		}
+		
+		var flags = 0;
+		var query = '';
+		var where = '';
+		var maxrows = 500;
+		var chemicalLoaded = false;
+		var facilityLoaded = false
+		var industryLoaded = false;
+		var stateLoaded    = false;
+		var countyLoaded   = false;
+		var cityLoaded     = false;
+		var qFacility =[];
+		var qChemical =[];
+		var qState    =[];
+		var qIndustry =[];
+		var ddHash    =[];
+		var ddList    =[];
+		
+		
+		initTables = function() {
+			chemicalLoaded = false;
+			facilityLoaded = false;
+			industryLoaded = false;
+			stateLoaded    = false;
+			countyLoaded   = false;
+			cityLoaded     = false;
+		}
+		
+		setQuery = function() {
+			flags=0;
+			query = '';
+			initTables();
+			qFacility =[];
+			qChemical =[];
+			qState    =[];
+			qIndustry =[];
+
+			var q = [];
+			for (var name in nodes) {
+				var list = nodes[name];
+				var array = [];
+				for (var i=0; i<list.length; i++) {
+					if (!list[i].checked) continue;
+					if (list[i].value.substr(0,5) == "bits=") {
+						var a = list[i].value.split("=");
+						flags |= a[1];
+					} else {
+						array.push(list[i].value);
+					}
+					if (name == "Facility") qFacility.push(list[i].text);
+					if (name == "Geography") qState.push(list[i].text);
+					if (name == "Industry") qIndustry.push(list[i].text);
+					if (name == "Chemical" || name == "Chemical Group") qChemical.push(list[i].text);
+				}
+				if (array.length == 0) continue;
+				q.push('(' + array.join(" OR ") + ')');
+			}
+			if (flags > 0) q.push('(bits & ' + flags + ')=' + flags);
+			if (q.length > 0) query = q.join(" AND ");
+			var a = [];
+			for (var i=0; i<ddList.length; i++)
+				a.push(ddHash[ddList[i]]);
+			if (a.length > 0)
+				query += (query == '') ? a.join(" AND ") : " AND " + a.join(" AND ");
+			where = (query != '') ? ' where ' + query : '';
+			console.log(where + ', flags= ' + flags);
+		}
+		
+		ddClear = function() {
+			ddList = [];
+			ddHash = [];
+			setQuery();
+			$('#' + curTable + 'DataLink').click();
+		}
+
+		ddAdd = function(key,sql) {
+			if (key in ddHash) return;
+			ddHash[key] = sql;
+			ddList.push(key);
+			setQuery();
+			$('#' + curTable + 'DataLink').click();
+		}
+
+		ddDelete = function(ival) {
+			var a = [];
+			var b = []
+			var c = [];
+			for (var i=0; i<ddList.length; i++) {
+				if (i == ival) continue;
+				var key = ddList[i];
+				a[key] = ddHash[key];
+				b.push(key);
+				c.push(ddHash[key]);
+			}
+			ddHash = a;
+			ddList = b;
+			setQuery();
+			$('#' + curTable + 'DataLink').click();
+		}
+		
+	
+		
+		chemicalTable = function (domEleId) {
+			var tTitle   = 'TRI Chemical Report<br>' + subTitle();
+			
+			var tHead = ''
+			tHead += '<tr>\n';
+			tHead += '	<th> Chemical</th>\n';
+			tHead += '	<th> Form Count</th>\n';
+			tHead += '	<th> Facility Count</th>\n';
+			tHead += '	<th> Total Air Releases</th>\n';
+			tHead += '	<th> Total Water Releases</th>\n';
+			tHead += '	<th> Total Land Releases</th>\n';
+			tHead += '	<th> Total On-site Releases</th>\n';
+			tHead += '</tr>\n';
+			
+			var tBody = '';
+			var sql = 'SELECT chemical, count(*), count(distinct trifid), sum(air), sum(water), sum(land), sum(total) FROM tri2010' + where + ' GROUP BY chemical';
+
+		    db.transaction(function(tx) {
+		        tx.executeSql(sql, [], function(tx, result) {
+		        	//alert(result.rows.length + ' rows');
+		            for (var i=0; i < result.rows.length; i++) {
+		                var row = result.rows.item(i);
+		                var a   = [row['chemical']];
+		                var b   = [row['count(*)'],
+		                		   row['count(distinct trifid)'],
+		                		   row['sum(air)'],
+		                		   row['sum(water)'],
+		                		   row['sum(land)'],
+		                		   row['sum(total)']
+		                		  ];
+						tBody += '	<tr class="gradeC">\n';
+						for (var j=0; j<a.length; j++)
+							tBody += '		<td>' + a[j] + '</td>\n';
+						for (var j=0; j<b.length; j++)
+							tBody += '		<td align="right">' + b[j] + '</td>\n';
+						tBody += '	</tr>\n';
+					}
+
+					var content = getContent(domEleId + 'Table', tTitle, tHead, tBody);
+					$('#' + domEleId).html(content);
+					
+					var oTable = $('#' + domEleId + 'Table').dataTable( {
+						"bJQueryUI": true,
+						"sPaginationType": "full_numbers",
+						"aoColumnDefs": [{
+							"sType": "numeric",
+							"bSearchable": false,
+							"fnRender": function(o) { return numformat (o.aData[o.iDataColumn],0);},
+							"bUseRendered": false,
+							"aTargets": [1,2,3,4,5,6]
+							}]
+					});
+					
+					$('#' + domEleId + ' tbody').click(function(event) {
+						$(oTable.fnSettings().aoData).each(function (){
+							$(this.nTr).removeClass('row_selected');
+						});
+						$(event.target.parentNode).addClass('row_selected');
+						
+						var anSelected = fnGetSelected( oTable );
+						var nTds=$('td', anSelected[0]);
+						chemical  = $(nTds[0]).text();
+						ddAdd(chemical, '(chemical=="' + chemical + '")');
+					});
+										
+		         }, function(tx, error) {
+		            alert('Failed to retrieve data from database - ' + error.message);
+		            return;
+		        });
+		    });
+									
+								
+		}
+		
+		
+		facilityTable = function (domEleId, maxrows) {
+			var tTitle   = 'TRI Facility Report<br>' + subTitle();
+		               
+			var tHead = ''
+			tHead += '<tr>\n';
+			tHead += '	<th> Facility Id</th>\n';
+			tHead += '	<th> Facility Name</th>\n';
+			tHead += '	<th> Form Count</th>\n';
+			tHead += '	<th> Total Air Releases</th>\n';
+			tHead += '	<th> Total Water Releases</th>\n';
+			tHead += '	<th> Total Land Releases</th>\n';
+			tHead += '	<th> Total On-site Releases</th>\n';
+			tHead += '</tr>\n';
+			
+			var rows = 0;
+			db.transaction(function(tx) {
+		        tx.executeSql('SELECT count(distinct trifid) from tri2010' + where, [], function(tx, result) {
+		        	var row = result.rows.item(0);
+		        	rows = row['count(distinct trifid)'];
+		        	if (rows > maxrows) {
+						tTitle += '<span style="font-size:12px"><br>Showing ' + maxrows + ' (of ' + commify(rows.toString()) +
+					 	') facilities with the highest Total On-site Releases. <a href="javascript: showAll()">Show All.</a></span>';
+					}
+		         }, function(tx, error) {
+		            alert('Failed to retrieve data from database - ' + error.message);
+		            return;
+		        });
+		    });
+			
+			var tBody = '';
+			//alert('rows =' + rows);
+			var limit = (maxrows == 500) ? ' LIMIT 500' : '';
+			var sql = "SELECT trifid,name, count(*), sum(air), sum(water), sum(land), sum(total) FROM tri2010" + where + " GROUP BY trifid ORDER BY sum(total) desc" + limit;
+
+		    db.transaction(function(tx) {
+		        tx.executeSql(sql, [], function(tx, result) {
+		        	//alert(result.rows.length + ' rows');
+		            for (var i=0; i < result.rows.length; i++) {
+		                var row = result.rows.item(i);
+		                var a   = [row['trifid'],row['name']];
+		                var b   = [row['count(*)'],
+		                		   row['sum(air)'],
+		                		   row['sum(water)'],
+		                		   row['sum(land)'],
+		                		   row['sum(total)']
+		                		  ];
+						tBody += '	<tr class="gradeX">\n';
+						for (var j=0; j<a.length; j++)
+							tBody += '		<td>' + a[j] + '</td>\n';
+						for (var j=0; j<b.length; j++)
+							tBody += '		<td align="right">' + b[j] + '</td>\n';
+						tBody += '	</tr>\n';
+					}
+
+					var content = getContent(domEleId + 'Table', tTitle, tHead, tBody);
+					$('#' + domEleId).html(content);
+					
+					var oTable = $('#' + domEleId + 'Table').dataTable( {
+						"bJQueryUI": true,
+						"sPaginationType": "full_numbers",
+						"aaSorting": [[ 6, "desc" ],[ 1, "asc" ]],
+						"aoColumnDefs": [{
+							"sType": "numeric",
+							"bSearchable": false,
+							"fnRender": function(o) { return numformat (o.aData[o.iDataColumn],0);},
+							"bUseRendered": false,
+							"aTargets": [2,3,4,5,6]
+							}]
+					});
+					
+					$('#' + domEleId + ' tbody').click(function(event) {
+						$(oTable.fnSettings().aoData).each(function (){
+							$(this.nTr).removeClass('row_selected');
+						});
+						$(event.target.parentNode).addClass('row_selected');
+						
+						var anSelected = fnGetSelected( oTable );
+						var nTds=$('td', anSelected[0]);
+						trifid = $(nTds[0]).text();
+						name = $(nTds[1]).text();
+						ddAdd(name + ' (ID: ' + trifid + ')', '(trifid=="' + trifid +'")');
+					});
+										
+		         }, function(tx, error) {
+		            alert('Failed to retrieve data from database - ' + error.message);
+		            return;
+		        });
+		    });
+									
+								
+		}	
+		
+		
+		showAll = function() {
+			document.getElementById('facilityDataLink').innerHTML = "Wait...";
+			setTimeout("facilityTable('facilityData',25000)",100);
+			setTimeout("document.getElementById('facilityDataLink').innerHTML = 'Facility Report'",1000);
+		}
+	
+		
+		industryTable = function (domEleId) {
+			var tTitle   = 'TRI Industry Report<br>' + subTitle();
+			
+			var tHead = ''
+			tHead += '<tr>\n';
+			tHead += '	<th> Industry</th>\n';
+			tHead += '	<th> Form Count</th>\n';
+			tHead += '	<th> Facility Count</th>\n';
+			tHead += '	<th> Total Air Releases</th>\n';
+			tHead += '	<th> Total Water Releases</th>\n';
+			tHead += '	<th> Total Land Releases</th>\n';
+			tHead += '	<th> Total On-site Releases</th>\n';
+			tHead += '</tr>\n';
+			
+			var tBody = '';
+			var sql = "SELECT industry, count(*), count(distinct trifid), sum(air), sum(water), sum(land), sum(total) FROM tri2010" + where + " GROUP BY industry";
+			
+		    db.transaction(function(tx) {
+		        tx.executeSql(sql, [], function(tx, result) {
+		        	//alert(result.rows.length + ' rows');
+		            for (var i=0; i < result.rows.length; i++) {
+		                var row   = result.rows.item(i);
+		                var a   = [row['industry']];
+		                var b   = [row['count(*)'],
+		                		   row['count(distinct trifid)'],
+		                		   row['sum(air)'],
+		                		   row['sum(water)'],
+		                		   row['sum(land)'],
+		                		   row['sum(total)']
+		                		  ];
+						tBody += '	<tr class="gradeA">\n';
+						for (var j=0; j<a.length; j++)
+							tBody += '		<td>' + a[j] + '</td>\n';
+						for (var j=0; j<b.length; j++)
+							tBody += '		<td align="right">' + b[j] + '</td>\n';
+						tBody += '	</tr>\n';
+					}
+
+					var content = getContent(domEleId + 'Table', tTitle, tHead, tBody);
+					$('#' + domEleId).html(content);
+					
+					var oTable = $('#' + domEleId + 'Table').dataTable( {
+						"bJQueryUI": true,
+						"sPaginationType": "full_numbers",
+						"aoColumnDefs": [{
+							"sType": "numeric",
+							"bSearchable": false,
+							"fnRender": function(o) { return numformat (o.aData[o.iDataColumn],0);},
+							"bUseRendered": false,
+							"aTargets": [1,2,3,4,5,6] 
+							}]
+					});
+					
+					$('#' + domEleId + ' tbody').click(function(event) {
+						$(oTable.fnSettings().aoData).each(function (){
+							$(this.nTr).removeClass('row_selected');
+						});
+						$(event.target.parentNode).addClass('row_selected');
+						
+						var anSelected = fnGetSelected( oTable );
+						var nTds=$('td', anSelected[0]);
+						industry = $(nTds[0]).text();
+						ddAdd(industry, '(industry=="' + industry + '")');
+					});
+									
+		         }, function(tx, error) {
+		            alert('Failed to retrieve data from database - ' + error.message);
+		            return;
+		        });
+		    });
+									
+								
+		}
+
+		
+		stateTable = function (domEleId) {
+			var tTitle   = 'TRI State Report<br>' + subTitle();
+			
+			var tHead = ''
+			tHead += '<tr>\n';
+			tHead += '	<th> State</th>\n';
+			tHead += '	<th> Form Count</th>\n';
+			tHead += '	<th> Facility Count</th>\n';
+			tHead += '	<th> Total Air Releases</th>\n';
+			tHead += '	<th> Total Water Releases</th>\n';
+			tHead += '	<th> Total Land Releases</th>\n';
+			tHead += '	<th> Total On-site Releases</th>\n';
+			tHead += '</tr>\n';
+			
+			var tBody = '';
+			var sql  = "SELECT state, count(*), count(distinct trifid), sum(air), sum(water), sum(land), sum(total) FROM tri2010" + where + " GROUP BY state";
+			
+		    db.transaction(function(tx) {
+		        tx.executeSql(sql, [], function(tx, result) {
+		        	//alert(result.rows.length + ' rows');
+		            for (var i=0; i < result.rows.length; i++) {
+		                var row   = result.rows.item(i);
+		                var a   = [row['state']];
+		                var b   = [row['count(*)'],
+		                		   row['count(distinct trifid)'],
+		                		   row['sum(air)'],
+		                		   row['sum(water)'],
+		                		   row['sum(land)'],
+		                		   row['sum(total)']
+		                		  ];
+						tBody += '	<tr class="gradeA">\n';
+						for (var j=0; j<a.length; j++)
+							tBody += '		<td>' + a[j] + '</td>\n';
+						for (var j=0; j<b.length; j++)
+							tBody += '		<td align="right">' + b[j] + '</td>\n';
+						tBody += '	</tr>\n';
+					}
+
+					var content = getContent(domEleId + 'Table', tTitle, tHead, tBody);
+					$('#' + domEleId).html(content);
+					
+					var oTable = $('#' + domEleId + 'Table').dataTable( {
+						"bJQueryUI": true,
+						"sPaginationType": "full_numbers",
+						"aoColumnDefs": [{
+							"sType": "numeric",
+							"bSearchable": false,
+							"fnRender": function(o) { return numformat (o.aData[o.iDataColumn],0);},
+							"bUseRendered": false,
+							"aTargets": [1,2,3,4,5,6] 
+							}]
+					});
+					$('#' + domEleId + ' tbody').click(function(event) {
+						$(oTable.fnSettings().aoData).each(function (){
+							$(this.nTr).removeClass('row_selected');
+						});
+						$(event.target.parentNode).addClass('row_selected');
+						
+						var anSelected = fnGetSelected( oTable );
+						var nTds=$('td', anSelected[0]);
+						state = $(nTds[0]).text();
+						ddAdd(state, '(state=="' + state + '")');
+					});
+									
+		         }, function(tx, error) {
+		            alert('Failed to retrieve data from database - ' + error.message);
+		            return;
+		        });
+		    });
+									
+								
+		}		
+				
+				
+		countyTable = function (domEleId) {
+			var tTitle   = 'TRI County Report<br>' + subTitle();
+			
+			var tHead = ''
+			tHead += '<tr>\n';
+			tHead += '	<th> County</th>\n';
+			tHead += '	<th> State</th>\n';
+			tHead += '	<th> Form Count</th>\n';
+			tHead += '	<th> Facility Count</th>\n';
+			tHead += '	<th> Total Air Releases</th>\n';
+			tHead += '	<th> Total Water Releases</th>\n';
+			tHead += '	<th> Total Land Releases</th>\n';
+			tHead += '	<th> Total On-site Releases</th>\n';
+			tHead += '</tr>\n';
+			
+			var tBody = '';
+			var sql = "SELECT county,state, count(*), count(distinct trifid), sum(air), sum(water), sum(land), sum(total) FROM tri2010" + where + " GROUP BY county,state ORDER BY state asc, county asc";
+			
+		    db.transaction(function(tx) {
+		        tx.executeSql(sql, [], function(tx, result) {
+		        	//alert(result.rows.length + ' rows');
+		            for (var i=0; i < result.rows.length; i++) {
+		                var row = result.rows.item(i);
+		                var a   = [row['county'],row['state']];
+		                var b   = [row['count(*)'],
+		                		   row['count(distinct trifid)'],
+		                		   row['sum(air)'],
+		                		   row['sum(water)'],
+		                		   row['sum(land)'],
+		                		   row['sum(total)']
+		                		  ];
+						tBody += '	<tr class="gradeX">\n';
+						for (var j=0; j<a.length; j++)
+							tBody += '		<td>' + a[j] + '</td>\n';
+						for (var j=0; j<b.length; j++)
+							tBody += '		<td align="right">' + b[j] + '</td>\n';
+						tBody += '	</tr>\n';
+					}
+
+					var content = getContent(domEleId + 'Table', tTitle, tHead, tBody);
+					$('#' + domEleId).html(content);
+					
+					var oTable=$('#' + domEleId + 'Table').dataTable( {
+						"bJQueryUI": true,
+						"sPaginationType": "full_numbers",
+						"aaSorting": [[ 1, "asc" ],[ 0, "asc" ]],
+						"aoColumnDefs": [{
+							"sType": "numeric",
+							"bSearchable": false,
+							"fnRender": function(o) { return numformat (o.aData[o.iDataColumn],0);},
+							"bUseRendered": false,
+							"aTargets": [2,3,4,5,6,7] 
+							}]
+					});
+		
+					$('#' + domEleId + ' tbody').click(function(event) {
+						$(oTable.fnSettings().aoData).each(function (){
+							$(this.nTr).removeClass('row_selected');
+						});
+						$(event.target.parentNode).addClass('row_selected');
+						
+						var anSelected = fnGetSelected( oTable );
+						var nTds=$('td', anSelected[0]);
+						county = $(nTds[0]).text();
+						state  = $(nTds[1]).text();
+						for (fips5 in fips2county)
+							if (county == fips2county[fips5] && state==fips2state[fips5.substr(0,2)]) break;
+						ddAdd(county +(county.search("(City)") == -1 ? ' county' : '') + ', ' + state,
+								 '(fips5=="' + fips5 +'")');
+					});							
+							
+		         }, function(tx, error) {
+		            alert('Failed to retrieve data from database - ' + error.message);
+		            return;
+		        });
+		    });
+									
+		}
+			
+		
+		cityTable = function (domEleId) {
+			var tTitle   = 'TRI City Report<br>' + subTitle();
+			
+			var tHead = ''
+			tHead += '<tr>\n';
+			tHead += '	<th> City</th>\n';
+			tHead += '	<th> State</th>\n';
+			tHead += '	<th> Form Count</th>\n';
+			tHead += '	<th> Facility Count</th>\n';
+			tHead += '	<th> Total Air Releases</th>\n';
+			tHead += '	<th> Total Water Releases</th>\n';
+			tHead += '	<th> Total Land Releases</th>\n';
+			tHead += '	<th> Total On-site Releases</th>\n';
+			tHead += '</tr>\n';
+			
+			var tBody = '';
+			var sql = "SELECT city,state, count(*), count(distinct trifid), sum(air), sum(water), sum(land), sum(total) FROM tri2010" + where + " GROUP BY city,state ORDER BY state asc, city asc";
+			
+		    db.transaction(function(tx) {
+		        tx.executeSql(sql, [], function(tx, result) {
+		        	//alert(result.rows.length + ' rows');
+		            for (var i=0; i < result.rows.length; i++) {
+		                var row = result.rows.item(i);
+		                var a   = [row['city'],row['state']];
+		                var b   = [row['count(*)'],
+		                	 	   row['count(distinct trifid)'],
+		                	 	   row['sum(air)'],
+		                		   row['sum(water)'],
+		                		   row['sum(land)'],
+		                		   row['sum(total)']
+		                		  ];
+						tBody += '	<tr class="gradeC">\n';
+						for (var j=0; j<a.length; j++)
+							tBody += '		<td>' + a[j] + '</td>\n';
+						for (var j=0; j<b.length; j++)
+							tBody += '		<td align="right">' + b[j] + '</td>\n';
+						tBody += '	</tr>\n';
+					}
+
+					var content = getContent(domEleId + 'Table', tTitle, tHead, tBody);
+					$('#' + domEleId).html(content);
+					
+					var oTable = $('#' + domEleId + 'Table').dataTable( {
+						"bJQueryUI": true,
+						"sPaginationType": "full_numbers",
+						"aaSorting": [[ 1, "asc" ],[ 0, "asc" ]],
+						"aoColumnDefs": [{
+							"sType": "numeric",
+							"bSearchable": false,
+							"fnRender": function(o) { return numformat (o.aData[o.iDataColumn],0);},
+							"bUseRendered": false,
+							"aTargets": [2,3,4,5,6,7] 
+							}]
+					});
+					
+					$('#' + domEleId + ' tbody').click(function(event) {
+						$(oTable.fnSettings().aoData).each(function (){
+							$(this.nTr).removeClass('row_selected');
+						});
+						$(event.target.parentNode).addClass('row_selected');
+						
+						var anSelected = fnGetSelected( oTable );
+						var nTds=$('td', anSelected[0]);
+						city  = $(nTds[0]).text();
+						state = $(nTds[1]).text();
+						ddAdd(city + ', ' + state, '(city=="' + city + '") && (state=="' + state + '")');
+					});
+							
+		         }, function(tx, error) {
+		            alert('Failed to retrieve data from database - ' + error.message);
+		            return;
+		        });
+		    });
+									
+		}
+				
+	
+		getContent = function(tableId,tTitle,tHead,tBody) {
+			var content = 	'<h2>' +tTitle + '</h2>\n' +
+					'<table cellpadding="0" cellspacing="0" border="0" class="display" id="' + tableId + '" style="width:980px">\n' + 
+						'<thead>' + tHead + '</thead>' + 
+						'<tbody>' + tBody + '</tbody>' + 
+					'</table>';			
+			return content;
+		}
+
+		    
+	</script>
+		
+	<script type="text/javascript">
+	
+		var curNode;
+	
+		$(function () {
+			$("#webtoy").jstree({
+				 "ui" : { "initially_select" : [ "Chemical" ] },
+				 "plugins" : ["themes","html_data","ui"]
+				 })
+				// 1) if using the UI plugin bind to select_node
+				.bind("select_node.jstree", function (event, data) { 
+					// `data.rslt.obj` is the jquery extended node that was clicked
+					doList(data.rslt.obj.attr("id"));
+				})
+				// 2) if not using the UI plugin - the Anchor tags work as expected
+				//    so if the anchor has a HREF attirbute - the page will be changed
+				//    you can actually prevent the default, etc (normal jquery usage)
+				.delegate("a", "click", function (event, data) { event.preventDefault(); })
+		});
+		
+		doList = function(name) {
+			var a = [];
+			curNode = name;
+			if (!(name in nodes)) return;
+			var list = nodes[name];
+			for (var i=0; i<list.length; i++) {
+				a[i] = '&nbsp;&nbsp;<input type="checkbox" name="' + name + '" value="' + i + '"' + (list[i].checked ? ' checked' : '') + ' onclick="cbHandler(\'' + name + '\')">&nbsp;' + list[i].text;
+				//console.log('i=' + i + ' ' + a[i]);
+				//console.log(name + ' i=' + i + ' checked=' + list[i].checked)
+			}
+			document.getElementById('list').innerHTML = a.join("<br>\n");
+		};
+
+		filterList = function(filter) {
+			var a = [];
+			var name = curNode;
+			var list = nodes[name];
+			for (var i=0; i<list.length; i++) {
+				if (list[i].text.toLowerCase().search(filter.toLowerCase()) == -1) continue;
+				//if (list[i].text.substr(0,filter.length).toLowerCase() != filter.toLowerCase()) continue;
+				a.push('&nbsp;&nbsp;<input type="checkbox" name="' + name + '" value="' + i + '"' + (list[i].checked ? ' checked' : '') + ' onclick="cbHandler(\'' + name + '\')">&nbsp;' + list[i].text);
+			}
+			document.getElementById('list').innerHTML = a.join("<br>\n");
+		};
+
+		
+		cbHandler = function(name) {
+			var list = nodes[name];
+			var elements = document.getElementsByName(name);
+			for (var i=0; i<elements.length; i++) {
+				list[elements[i].value].checked = elements[i].checked;
+			}
+			setQuery();
+				
+		};
+	
+		selectAll = function(name) {
+			var list = nodes[name];
+			var elements = document.getElementsByName(name);
+			// if all checked then uncheck all, otherwise check all
+			var state = true;
+			for (var i=0; i<elements.length; i++) {
+				if (!elements[i].checked) {
+					state = false;
+					break;
+				}
+			}
+			state = !state;
+			for (var i=0; i<elements.length; i++) {
+				elements[i].checked = state;
+				list[elements[i].value].checked = elements[i].checked;
+			}
+			setQuery();
+		};
+		
+		clearAll = function(name) {
+		// clear nodes
+			for (var name in nodes) {
+				var list = nodes[name];
+				for (var i=0; i<list.length; i++) {
+					list[i].checked = false;
+				}
+			}
+		//clear check boxes
+			var elements = document.getElementsByName(curNode);
+			for (var i=0; i<elements.length; i++) {
+				elements[i].checked = false;
+			}
+			setQuery();
+		};
+	
+	</script>		
+	</head>
+			
+	<body id="index" class="grid_2_3" >
+			<div id="tabs">
+			<ul>
+				<li><a id="subsetDataLink"   href="#subsetData">Query</a></li>
+				<li><a id="chemicalDataLink" href="#chemicalData">Chemical Report</a></li>
+				<li><a id="industryDataLink" href="#industryData">Industry Report</a></li>
+				<li><a id="facilityDataLink" href="#facilityData">Facility Report</a></li>
+				<li><a id="stateDataLink"    href="#stateData">State Report</a></li>
+				<li><a id="countyDataLink"   href="#countyData">County Report</a></li>
+				<li><a id="cityDataLink"     href="#cityData">City Report</a></li>
+			</ul>
+			<div id="chemicalData" class="tri-table-container full_width">
+			</div>
+			<div id="industryData" class="tri-table-container full_width">
+			</div>
+			<div id="facilityData" class="tri-table-container full_width">
+			</div>
+			<div id="stateData"    class="tri-table-container full_width">
+			</div>
+			<div id="countyData"   class="tri-table-container full_width">
+			</div>
+			<div id="cityData"   class="tri-table-container full_width">
+			</div>
+			
+			<div id="subsetData" >
+				<h3>Subset the data:</h3>
+				<table><tr valign="top"><td width="210" bgcolor=LightYellow>
+					<div id="webtoy" class="treepanel">
+						<ul>
+							<li id="" class="jstree-open">
+								<a href="#">TRI2005: Basic</a>
+								<ul>
+									<li id="Facility">
+										<a href="#">Facility</a>
+									</li>
+									<li id="Form">
+										<a href="#">Form</a>
+									</li>
+									<li id="Chemical Group">
+										<a href="#">Chemical Group</a>
+									</li>
+									<li id="Chemical">
+										<a href="#">Chemical</a>
+									</li>
+									<li id="Industry">
+										<a href="#">Industry</a>
+									</li>
+									<li id="Geography">
+										<a href="#">Geography</a>
+									</li>
+								</ul>
+							</li>
+						</ul>
+					</div></td><td>
+					<div id="list" class="listpanel"></div>
+				</td></tr></table>
+				<div class="buttonpanel">
+					<input type="button" name="Clear" style="margin:7px 0 0 60px;" onclick="clearAll()" value="Clear All" />
+					<input type="button" name="selectAll" style="margin:7px 0 0 300px;" onclick="selectAll(curNode)" value="Select All" />
+					<label for="label" style="margin:7px 0 0 120px;">Search: </label><input type="text" id="search" onkeyup="filterList(this.value)"/>
+				</div>
+			</div>
+		</div>
+
+		<div id="footer" class="clear" style="text-align:center;">
+			<p>&nbsp;</p>
+			<span style="font-size:10px;">TRI webtoy created by <a href="https://turboperl.com" target="_blank">turboperl.com</a><br>using the <a href="https://datatables.net" target="_blank">DataTables</a> plug-in for jQuery.<br>
+			</span>
+		</div>
+		
+	</body>
+</html>

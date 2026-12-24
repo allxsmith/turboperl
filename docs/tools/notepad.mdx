@@ -1,0 +1,69 @@
+---
+title: "The notepad in a tab"
+description: "A notepad that remembers, in about forty lines."
+slug: /notepad
+year: "2013"
+sidebar_position: 2013.01
+when: "February 2013"
+lang: "HTML5"
+runs: true
+---
+
+<Facts />
+
+A web page that is a notepad. Type, close the tab, come back next week, and your words are still there.
+
+> Here's my simple notepad that runs in the browser using localStorage for persistent data.
+
+<Program src="notepad" name="his notepad" height={320} />
+
+This is his page itself, not a copy of the idea. What you type stays in your own browser.
+
+## The code
+
+Exactly as he sent it on 7 February 2013.
+
+```html
+<html>
+<head>
+<title>Html5 Notepad</title>
+ <style>
+textarea#styled {
+font-family:Verdana;
+//font-family: Tahoma, sans-serif;
+font-size:18px;
+width: 100%;
+height: 100%;
+border: 3px solid #cccccc;
+padding: 5px;
+}
+</style>
+ <SCRIPT>
+ window.onload = function() {
+if (typeof(Storage)!=="undefined" && localStorage.notepad) {
+document.getElementById("styled").value = localStorage.notepad;
+}
+ };
+ function textChange(text) {
+if (typeof(Storage)!=="undefined") {
+localStorage.notepad = text;
+}
+}
+ </SCRIPT>
+
+</head>
+
+<body>
+
+<textarea name="styled-textarea" id="styled"
+onkeypress="textChange(this.value)"></textarea>
+
+</body
+</html>
+```
+
+## What we have, and what we are still looking for
+
+**Found:** The complete page.
+
+**Still looking for:** Nothing.

@@ -1,0 +1,54 @@
+---
+title: "A thousand factorial"
+description: "2,568 digits, every one of them right. Try it."
+slug: /factorial
+year: "2016"
+sidebar_position: 2016.01
+when: "January 2016"
+lang: "JavaScript"
+runs: true
+---
+
+<Facts />
+
+Multiply every whole number from 1 to 1,000 and you get a number with 2,568 digits. JavaScript's ordinary numbers go up to 170 factorial. So he taught it to do the sum the way you would on paper, one digit at a time, carrying as it goes.
+
+> my best jscript code takes 1/4 sec to do 1000 factorial
+
+This is his function, running in your browser now:
+
+<Factorial />
+
+We checked its answer for 1,000 against modern big number arithmetic. All 2,568 digits agree.
+
+## The code
+
+```js
+function factorialdigits(n)
+{
+   var t, a=[1], cry=0;
+   for (var k=2; k<=n; k++) {
+      for (var i=0; i<a.length; i++) {
+         t = k * a[i] + cry;
+         if (t > 9) {
+            cry = Math.floor(t/10);
+            a[i] = t % 10;
+         } else {
+            a[i] = t;
+            cry = 0;
+         }
+      }
+      while (cry) {
+         a.push(cry % 10);
+         cry = Math.floor(cry/10);
+      }
+   }
+   return a.reverse().join('');
+}
+```
+
+## What we have, and what we are still looking for
+
+**Found:** The complete function.
+
+**Still looking for:** Nothing.

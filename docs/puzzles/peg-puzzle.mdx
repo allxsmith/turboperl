@@ -1,0 +1,173 @@
+---
+title: "The peg puzzle solver"
+description: "Every possible game of the triangle peg puzzle, played to the end."
+slug: /peg-puzzle
+year: "2016"
+sidebar_position: 2016.03
+when: "November 2016"
+lang: "Perl"
+runs: true
+---
+
+<Facts />
+
+You know the wooden triangle with the golf tees. Jump one peg over another until one is left. He wrote a program that plays **every possible game**.
+
+<PegReplay />
+
+That is one of the solutions he found, drawn for this site. This is the solver:
+
+<Program src="pegs" name="the solver" height={420} />
+
+It is his Perl program moved to JavaScript line for line, so that it runs in a browser. It prints the same 29,760 winning games in the same order as the original.
+
+| Empty hole at the start | Possible games | Solutions |
+|---|---|---|
+| The top | 568,630 | 29,760 |
+| The middle | 137,846 | 1,550 |
+
+We ran his code again for this site, and every number matches. It took 20 seconds on his 2011 MacBook Pro. Today it takes about five.
+
+He also looked for the *worst* possible play. Only two games in 568,630 leave you stuck with eight pegs.
+
+## The code
+
+This is the original Perl, just as he wrote it.
+
+```perl
+# 0
+# 1 2
+# 3 4 5
+# 6 7 8 9
+# a b c d e
+@win = ();
+@board = (0,1,1,1,1,1,1,1,1,1,1,1,1,1,1);
+
+# 568630 total games
+# 29760 winning games:
+
+$ngames=0;
+$nwins=0;
+%count=();
+
+game(\@board,\@win);
+
+print "$ngames total games\n";
+print "$nwins winning games:\n";
+print "$_, $count{$_}\n" for (keys %count);
+
+sub game
+{
+    my($board,$win) = @_;
+    my(@b, @w, @moves, $pos, $newpos, $remove, $first, $last);
+    @moves = nextmove(@{$board});
+    if (@moves == 0) {
+        $ngames++;
+        if (sum(@{$board}) == 1) {
+            $nwins++;
+            print "@{$win}\n";
+            ($first) = split /->/, $win->[0];
+            (undef,$last) = split /->/, $win->[@{$win}-1];
+            $count{"$first,$last"}++;
+        }
+        return;
+    }
+    for (my $i=0; $i<@moves; $i++) {
+       ($pos,$remove,$newpos) = @{$moves[$i]};
+       @b = @{$board};
+       @w = @{$win};
+       push @w, "$pos->$newpos";
+       ($b[$pos],$b[$remove],$b[$newpos]) = (0,0,1);
+       game(\@b,\@w);
+    }
+}
+
+sub nextmove
+{
+   my @a = @_;
+   my @moves=();
+   for (my $pos=0; $pos<@a; $pos++) {
+      next unless $a[$pos];
+      if ($pos==0) {
+         if ($a[1] && !$a[3]) {push @moves, [$pos,1,3]};
+         if ($a[2] && !$a[5]) {push @moves, [$pos,2,5]};
+      }
+      elsif ($pos==1) {
+         if ($a[3] && !$a[6]) {push @moves, [$pos,3,6]};
+         if ($a[4] && !$a[8]) {push @moves, [$pos,4,8]};
+      }
+      elsif ($pos==2) {
+         if ($a[4] && !$a[7]) {push @moves, [$pos,4,7]};
+         if ($a[5] && !$a[9]) {push @moves, [$pos,5,9]};
+      }
+      elsif ($pos==3) {
+         if ($a[1] && !$a[0]) {push @moves, [$pos,1,0]};
+         if ($a[6] && !$a[10]) {push @moves, [$pos,6,10]};
+         if ($a[7] && !$a[12]) {push @moves, [$pos,7,12]};
+         if ($a[4] && !$a[5]) {push @moves, [$pos,4,5]};
+      }
+      elsif ($pos==4) {
+         if ($a[7] && !$a[11]) {push @moves, [$pos,7,11]};
+         if ($a[8] && !$a[13]) {push @moves, [$pos,8,13]};
+      }
+      elsif ($pos==5) {
+         if ($a[2] && !$a[0]) {push @moves, [$pos,2,0]};
+         if ($a[9] && !$a[14]) {push @moves, [$pos,9,14]};
+         if ($a[4] && !$a[3]) {push @moves, [$pos,4,3]};
+         if ($a[8] && !$a[12]) {push @moves, [$pos,8,12]};
+      }
+      elsif ($pos==6) {
+         if ($a[3] && !$a[1]) {push @moves, [$pos,3,1]};
+         if ($a[7] && !$a[8]) {push @moves, [$pos,7,8]};
+      }
+      elsif ($pos==7) {
+         if ($a[4] && !$a[2]) {push @moves, [$pos,4,2]};
+         if ($a[8] && !$a[9]) {push @moves, [$pos,8,9]};
+      }
+      elsif ($pos==8) {
+         if ($a[4] && !$a[1]) {push @moves, [$pos,4,1]};
+         if ($a[7] && !$a[6]) {push @moves, [$pos,7,6]};
+      }
+      elsif ($pos==9) {
+         if ($a[5] && !$a[2]) {push @moves, [$pos,5,2]};
+         if ($a[8] && !$a[7]) {push @moves, [$pos,8,7]};
+      }
+      elsif ($pos==10) {
+         if ($a[6] && !$a[3]) {push @moves, [$pos,6,3]};
+         if ($a[11] && !$a[12]) {push @moves, [$pos,11,12]};
+      }
+      elsif ($pos==11) {
+         if ($a[7] && !$a[4]) {push @moves, [$pos,7,4]};
+         if ($a[12] && !$a[13]) {push @moves, [$pos,12,13]};
+      }
+      elsif ($pos==12) {
+         if ($a[11] && !$a[10]) {push @moves, [$pos,11,10]};
+         if ($a[13] && !$a[14]) {push @moves, [$pos,13,14]};
+         if ($a[7] && !$a[3]) {push @moves, [$pos,7,3]};
+         if ($a[8] && !$a[5]) {push @moves, [$pos,8,5]};
+      }
+      elsif ($pos==13) {
+         if ($a[12] && !$a[11]) {push @moves, [$pos,12,11]};
+         if ($a[8] && !$a[4]) {push @moves, [$pos,8,4]};
+      }
+      elsif ($pos==14) {
+         if ($a[13] && !$a[12]) {push @moves, [$pos,13,12]};
+         if ($a[9] && !$a[5]) {push @moves, [$pos,9,5]};
+      }
+   }
+   return @moves;
+}
+
+sub sum
+{
+    my $n=0;
+    $n += $_ for (@_);
+    return $n;
+}
+```
+
+## What we have, and what we are still looking for
+
+**Found:** The complete Perl program and his results.
+
+**Still looking for:** The JavaScript version he mentioned.

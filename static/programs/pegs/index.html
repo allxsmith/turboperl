@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The peg puzzle solver</title>
+<style>
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; background: #111; color: #e6e6e6; font: 15px/1.4 'IBM Plex Mono', ui-monospace, monospace; }
+form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px; background: #222; }
+select, button { font: inherit; font-size: 16px; min-height: 44px; padding: 6px 12px; }
+textarea { flex: 1; font: inherit; background: #111; color: #9f9; border: 0; padding: 12px; resize: none; white-space: pre; }
+</style>
+</head>
+<body>
+<form>
+  <label for="hole">Empty hole</label>
+  <select id="hole"><option value="0">The top (0)</option><option value="4">The middle (4)</option></select>
+  <button id="go">Run it</button>
+  <span id="say" role="status">Press Run it to play every possible game.</span>
+</form>
+<textarea id="out" readonly aria-label="What the program prints"></textarea>
+<script>
+{
+  const say = document.getElementById('say'), out = document.getElementById('out'), go = document.getElementById('go');
+  let worker;
+  document.querySelector('form').onsubmit = (e) => {
+    e.preventDefault();
+    worker?.terminate();
+    worker = new Worker('pegs.js');
+    const t = performance.now(), all = [];
+    out.value = ''; go.disabled = true; say.textContent = 'Playing.';
+    worker.onmessage = ({data}) => {
+      if (data.lines) { all.push(...data.lines); say.textContent = all.length.toLocaleString() + ' lines printed.'; }
+      if (data.done) {
+        out.value = all.join('\n'); out.scrollTop = out.scrollHeight; go.disabled = false;
+        say.textContent = `${data.ngames.toLocaleString()} games, ${data.nwins.toLocaleString()} wins, ${((performance.now() - t) / 1000).toFixed(1)} seconds.`;
+      }
+    };
+    worker.onerror = () => { go.disabled = false; say.textContent = 'This browser stopped the program.'; };
+    worker.postMessage(Number(document.getElementById('hole').value));
+  };
+}
+</script>
+</body>
+</html>

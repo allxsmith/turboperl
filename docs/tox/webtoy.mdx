@@ -1,0 +1,46 @@
+---
+title: "TRI Webtoy"
+description: "TRI.NET's ideas squeezed into a browser tab."
+slug: /webtoy
+year: "2011"
+sidebar_position: 2011.02
+when: "2011 to 2012"
+lang: "JavaScript, jQuery, Web SQL"
+runs: true
+---
+
+<Facts />
+
+Could the browser do what the Windows program did? In December 2011 he started finding out. The Webtoy had tabs for chemicals, industries, facilities, states, counties and cities. Click any row and it became a filter on all the others.
+
+By February 2012 he had it running on a database inside the browser itself, with no server at all. That December a 3.5 MB data file moved to Google's servers and a radius search went in.
+
+<Program src="webtoy" name="TRI Webtoy" />
+
+This is the page he mailed on 10 February 2012, running again. Click a row to filter by it, then switch tabs. Red X buttons take a filter off.
+
+## What we changed
+
+His page is about 1,000 lines, and we changed seven of them. The files it leaned on are lost, so these stand in for them:
+
+- **The data:** EPA's figures for 2005, from a file he sent in October 2007. His page used 2010.
+- **The database:** his queries now go to SQLite, in place of the one browsers had in 2012.
+- **The query tree and the look:** rebuilt from what his page asks for.
+
+Its air, water and land figures add up to 3.8 billion pounds, the same as the total column in EPA's own file. [Read his page as he wrote it](pathname:///programs/webtoy/original.txt).
+
+## How it works
+
+This is how a click on a chemical worked:
+
+```js
+var sql = 'SELECT chemical, count(*), count(distinct trifid), sum(air), sum(water), sum(land), sum(total) FROM tri2010' + where + ' GROUP BY chemical';
+```
+
+The footer read "TRI webtoy created by turboperl.com".
+
+## What we have, and what we are still looking for
+
+**Found:** The full page from February 2012.
+
+**Still looking for:** The 2010 data file and his own helper scripts, and the radius search he added later.
