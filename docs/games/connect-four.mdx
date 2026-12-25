@@ -6,19 +6,51 @@ year: "2019"
 sidebar_position: 2019.01
 when: "2019 to today"
 lang: "JavaScript, then C and Python"
+runs: true
 ---
 
 <Facts />
 
 On 29 December 2019 he posted a game with a dare in the subject line: "if you don't mind losing". By the next afternoon his son was sending back screenshots of wins. There was a bug, he found it, and he was delighted. "Dog fooding really works."
 
+<Program src="connect4" name="Connect Four" height="clamp(560px, 100vw, 760px)" />
+
+This is his game of September 2020, playing with his own search. You are blue and go first. Click or tap a column to drop a piece. **Back** takes a move back, and **Settings** has four strengths. The line under the board says how far ahead the AI looked and how many positions it tried.
+
 ## The climb
 
 - **February 2020:** an election year edition, then a rewrite with a better search. "It's quicker and a little stronger."
+- **September 2020:** the game above, with an opening book, a memory for positions it has already seen, and a Blitz setting.
 - **November 2020:** the brain moves into compiled C behind a small Python server. Five files, 72 KB, and "unbeatable as first player".
 - **March 2022:** a benchmark, `sg 444 39`, sent round the family to see whose computer thinks fastest.
 - **September 2024:** a different approach, Monte Carlo tree search, at 78,000 play-outs in five seconds.
 - **January 2026:** on to the 9 by 9 board, with a scoring method that updates itself after every move.
+
+## How it works
+
+The AI tries every column, then every answer, then every answer to that, and keeps the best. This is the heart of it, in his code:
+
+```js
+for (var x of [3,2,4,1,5,0,6])   // center outwards produces much faster execution
+   if (canPlay(x)) {
+      play(x);
+      value = Math.max(value,-negamax(depth-1, -beta, -alpha));
+      back();
+      alpha = Math.max(value,alpha);
+      if (alpha >= beta) break;
+   }
+```
+
+[Read the whole search](pathname:///programs/connect4/engine.js).
+
+## What we changed
+
+The search, the opening book, the strengths and the messages are his. Around them:
+
+- The board grows and shrinks with the screen, and the buttons are big enough for a thumb.
+- The search runs in the background, so the page keeps working while the AI thinks. You can press **New** or **Back** without waiting for it.
+- The numbers under the columns work as keys, 1 to 7.
+- The credit line says turboperl.
 
 ## Whose computer thinks fastest?
 
@@ -34,6 +66,6 @@ Seconds to finish `sg 444 39` in June 2022. Lower is better.
 
 ## What we have, and what we are still looking for
 
-**Found:** A screenshot of the first version, the benchmark figures and his notes.
+**Found:** His web versions from 2020, the C code of the benchmark, a screenshot of the first version and his notes.
 
-**Still looking for:** The source files. They used to be on his SDF pages.
+**Still looking for:** The very first page of December 2019, the 2020 Python server, and the newer engines.
