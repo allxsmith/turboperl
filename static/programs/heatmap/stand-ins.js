@@ -13,14 +13,14 @@ window.addEventListener('load', function () {
 	s.onload = function () { zoomed = false; imgData = undefined; drawDataset(dataset); };
 	document.head.appendChild(s);
 });
-// On a phone his list becomes a drop-down, set to the map that shows, and the legend's numbers grow to stay readable.
+// On a phone or an upright tablet his list becomes a drop-down, set to the map that shows, and the legend's numbers grow to stay readable.
 function legendScale() { return Math.max(1, Math.min(2.2, 760 / canvas.clientWidth)); }
 function legendRect(x, y) { var k = legendScale(); return [x-30*k, y-5*k, 30*k, 10*k]; }
-var phone = matchMedia('(max-width: 799px)');
+var narrow = matchMedia('(max-width: 959px)');
 function fitList() {
 	var list = document.querySelector('select');
-	list.size = phone.matches ? 1 : 20;
-	for (var i=0; phone.matches && i<list.options.length; i++)
+	list.size = narrow.matches ? 1 : 20;
+	for (var i=0; narrow.matches && i<list.options.length; i++)
 		if (dataset && list.options[i].value.split(',')[2] == dataset.file) list.selectedIndex = i;
 }
-window.addEventListener('load', function () { setTimeout(fitList, 0); phone.addEventListener('change', fitList); });
+window.addEventListener('load', function () { setTimeout(fitList, 0); narrow.addEventListener('change', fitList); });

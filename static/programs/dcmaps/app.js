@@ -5,7 +5,7 @@
   const $ = id => document.getElementById(id);
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const MAP_W = 737, MAP_H = 489;
-  const wide = matchMedia('(min-width: 820px)');
+  const wide = matchMedia('(min-width: 960px)');
   const read = (file, code = 'utf-8') => fetch(file).then(r => { if (!r.ok) throw new Error(file); return r.arrayBuffer(); }).then(b => new TextDecoder(code).decode(b));
 
   let model, byTitle, topics;
