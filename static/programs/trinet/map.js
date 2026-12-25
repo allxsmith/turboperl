@@ -105,7 +105,7 @@
 			})));
 		}
 		var at;
-		function open(p) { at = L.popup({maxWidth: 300, maxHeight: 300, offset: [0, places.length > MANY ? 0 : -30]}).setLatLng([p.lat, p.lon]).setContent(popup(p)).openOn(map); }
+		function open(p) { at = L.popup({maxWidth: Math.min(300, box.clientWidth - 62), minWidth: 50, maxHeight: Math.min(300, box.clientHeight - 84), offset: [0, places.length > MANY ? 0 : -30]}).setLatLng([p.lat, p.lon]).setContent(popup(p)).openOn(map); }
 		places.forEach(function (p, i) {
 			if (places.length > MANY) {
 				L.circleMarker([p.lat, p.lon], {radius: 5, color: RIM, weight: 1, fillColor: BLUE, fillOpacity: 0.9}).on('click', function () { open(p); }).addTo(map);

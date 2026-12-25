@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>sizes</title><body style="margin:0;background:#444"><script>
+(async function(){var q=new URLSearchParams(location.search),f=document.createElement('iframe');f.style.cssText='border:0;background:#fff;width:'+(q.get('w')||375)+'px;height:'+(q.get('h')||667)+'px';
+if(q.get('p'))f.src=q.get('p');else{var h=await(await fetch('index.html')).text(),c=await(await fetch('style.css')).text();
+h=h.replace(/<link[^>]*style\.css[^>]*>/,'<style>'+c.replace(/\(pointer: coarse\)/g,'all')+'</style>').replace(/<head>/,'<head><base href="'+location.href.replace(/[^\/]*$/,'')+'"><script>(function(){var m=matchMedia;window.matchMedia=function(x){return /coarse/.test(x)?m.call(window,"all"):m.call(window,x)}})()<\/script>');f.srcdoc=h;}
+document.body.append(f);})();
+</script></body></html>
