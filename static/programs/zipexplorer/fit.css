@@ -1,0 +1,34 @@
+/* Fits his page to a phone, a tablet and a desktop. The colors, wording and order are his. */
+html, body { height: 100%; }
+body { margin: 0; }
+#app { box-sizing: border-box; height: 100%; display: grid; gap: 4px;
+   grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) 346px; }
+#bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 4px 6px; }
+#bar .find, #bar .layer { display: inline-flex; align-items: center; gap: 6px; }
+#bar input, #bar select, #bar button, #buttons button { font: 14px Verdana, Sans-Serif; min-height: 30px; box-sizing: border-box; }
+#bar .layer button { min-width: 30px; }
+#mapclick { margin-left: auto; }
+#map-canvas { grid-area: 2 / 1; min-height: 0; border: thin solid black; }
+#uicontent { grid-area: 2 / 2; min-height: 0; display: flex; flex-direction: column; font-family: Verdana, Sans-Serif; font-size: 15px; line-height: 1.35; padding-left: 6px; }
+#content { flex: 1; min-height: 0; overflow: auto; }
+#info { grid-column: 1 / -1; line-height: 1.3; font-family: Verdana, Sans-Serif; font-size: 14px; }
+#info .FONT0, #info .FONTc { font-size: 14px; }
+.leaflet-container { font-family: Verdana, Sans-Serif; }
+.leaflet-container .leaflet-control-attribution { font-size: 12px; }
+@media (max-width: 1100px) {
+  #app { grid-template-columns: minmax(0, 1fr) 300px; }
+  #bar input, #bar select, #bar button, #buttons button { min-height: 44px; }
+  #bar .layer button { min-width: 44px; }
+}
+@media (max-width: 699px) {
+  html, body { height: auto; min-height: 100%; }
+  #app { height: auto; border-width: 2px; padding: 3px; grid-template: auto 320px auto auto / minmax(0, 1fr); }
+  #bar .find { flex: 1 1 100%; }
+  #bar input, #bar select { font-size: 16px; }
+  #bar input { flex: 1; width: 0; min-width: 0; }
+  #mapclick { display: none; }
+  #uicontent { grid-area: 3 / 1; padding: 6px 2px; }
+  #buttons { position: sticky; top: 0; background: #FFFFB3; }
+  #content { overflow: visible; }
+  #info { grid-row: 4; }
+}

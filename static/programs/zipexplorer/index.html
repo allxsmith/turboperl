@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+  <meta name="description" content="Map Zip Code boundaries and display 2018 Census information by entering a Zip or Address,
+     or click on the map. Compare data at the Zip Code, County, State, and U.S. levels of geography. Data Source: U.S. Census Bureau. The American Community Survey 2023 5-Year estimates."/>
+  <title>Zipcode Data Explorer with Census Data layer</title>
+  
+  
+  <style type="text/css">
+  .btn
+  {
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-top: 5px;
+  }
+  .FONT0
+  {
+   font-family: Verdana, Sans-Serif, monospace;
+   font-size: .6em;
+  }
+  .FONT1
+  {
+   font-family: Verdana, Sans-Serif, monospace;
+   font-size: .8em;
+  }
+  .FONT1w
+  {
+   font-family: Verdana, Sans-Serif, monospace;
+   font-size: .8em;
+   color:white;
+  }
+  .FONTc
+  {
+   font-family: Verdana, Sans-Serif, monospace;
+   font-size: .7em;
+  }
+  .FONT2
+  {
+   font-family: Verdana, Sans-Serif, monospace;
+   font-size: 1em;
+  }
+  .FONT2w
+  {
+   font-family: Verdana, Sans-Serif, monospace;
+   font-size: 1em;
+   color:white;
+  }
+  .FONT3
+  {
+   font-family: Verdana, Sans-Serif, monospace;
+   font-size: 1.2em;
+  }
+
+  </style>
+
+  <link rel="stylesheet" href="leaflet/leaflet.css">
+  <link rel="stylesheet" href="fit.css">
+  <script src="leaflet/leaflet.js"></script>
+  <script src="js/maps.js"></script>
+
+  <script type="text/javascript" src="js/main.js"></script>
+
+  <script type="text/javascript" src="js/zip2county.js"></script>
+
+
+  <script>
+
+   var map;
+   var geocoder;
+   var opacity=0.5;
+
+   function initialize() {
+
+      geocoder = new google.maps.Geocoder();
+      if (query)
+         getLatLon(query);
+      else if (myloc && !latlon)
+         geocode(myloc);
+      if (myfips)
+         drawCounty(myfips)
+
+      imageMapType = new google.maps.ImageMapType({
+         getTileUrl: function(coord, zoom) {
+            if (zoom < minZoom || zoom > maxZoom ) {
+               return null;
+            }
+            var url = host + "/" + zoom + "/" + coord.x + "/" + coord.y + ".png";
+            debug && console.log(url);
+            return url;
+         },
+         tileSize: new google.maps.Size(256, 256),
+         opacity:.5
+      });
+
+      var mapOptions = {
+      minZoom: minZoom,
+      maxZoom: maxZoom,
+      zoom: zoom,
+      center: new google.maps.LatLng(clat, clon),
+      mapTypeId: google.maps.MapTypeId.ROADMAP
+      };
+      
+      map = new google.maps.Map(document.getElementById('map-canvas'), mapOptions);
+
+      map.overlayMapTypes.push(imageMapType);
+      
+      google.maps.event.addListener(map,'mousemove',function(event) {
+         var tile = world2tile(project(event.latLng));
+         document.getElementById('latlong').innerHTML = ' |  Lat Lon: ' + event.latLng.lat().toFixed(6) + ', ' + event.latLng.lng().toFixed(6) +
+         ' | Tile: ' + tile.x + ',' + tile.y;
+      });
+
+      google.maps.event.addListener(map, 'zoom_changed', function() {
+         zoom = map.getZoom();
+         document.getElementById('zoom').innerHTML = 'Zoom: ' + zoom;
+      });
+
+      google.maps.event.addListener(map,'click',function(event) {
+         document.getElementById('mapclick').innerHTML = 'Lat Lon: ' + event.latLng.lat().toFixed(6) + ', ' + event.latLng.lng().toFixed(6)
+         if (debug2) {
+            var pixel = world2pixel(project(event.latLng));
+            console.log(zoom + ',' + pixel.x+ ',' + pixel.y);
+         }
+         getZip(event.latLng.lat(),event.latLng.lng())
+      });
+      
+      //map center : clat, clon
+      //var bounds = new google.maps.LatLngBounds(new google.maps.LatLng(clat-0.05,clon-0.073),new google.maps.LatLng(clat+0.05,clon+0.073));
+      //map.fitBounds(bounds);
+
+   }
+
+   google.maps.event.addDomListener(window, 'load', initialize);
+
+  </script>
+ </head>
+
+ <body bgcolor="#D1D0CD" text="black" onload="if (newloc) updatecontent(newloc)">
+
+  <div id="app" style="border:4px outset #99B3CC; background-color:#FFFFB3; text-align:left; padding:4px">
+   <div id="bar" class="FONT1w" style="background-color:#1F6FEF; ">
+      <span class="find"><label for="address">Address or Zip</label> <input id="address" type=text size=20
+      onkeydown = "if (event.keyCode == 13) document.getElementById('btnAddress').click()"  >
+      <button id="btnAddress" onclick="getLatLon(document.getElementById('address').value)">Go</button></span>
+      or click on the map.
+    <select id="datayear" aria-label="Year of the data" onchange="set_data(this.options[this.selectedIndex].value)">
+      <option value="2023" selected>ACS 2023 data</option>
+      <!--option value="2000">Census 2000</option-->
+    </select>    
+    <!--input type="checkbox" checked onclick="imageMapType.set('opacity',checked ? 0.5 : 0)"-->
+    <span class="layer">Zip Layer
+       <button aria-label="Fainter" onclick="imageMapType.set('opacity',opacity>0 ? opacity-=0.25 : opacity)">-</button>
+       <button aria-label="Stronger" onclick="imageMapType.set('opacity',opacity<1 ? opacity+=0.25 : opacity)">+</button></span>
+       
+
+    <div id="mapclick"></div>
+   </div>
+   <div id="uicontent">
+      <div id="buttons" style="display:none;">
+         <button class="btn" onclick="report('zip')">Zipcode</button>
+         <hr>
+      </div>
+      <div id="content">
+          <font class="FONT3">Zipcode Data Explorer</font><br><br><font class="FONT2">
+          Map Zip Code boundaries and display 2011-2022 Census information by entering a Zip or Address,
+           or clicking the map. Compare data at the Zip Code, County, State, and U.S. levels of geography.<br><br>
+          Data Layer:<br> U.S. Census Bureau. The American Community Survey 5-Year estimates for 2011-2022.<br><br>
+          Zipcode Layer:<br> The map Tiles were built from the U.S. Census TIGER ZCTA5 boundary files.<br><br>
+          <span id="mapcenter">Map center:<br>&nbsp;Howard County, Md<br>&nbsp;lat: 39.17, lon: -76.84</span></font>
+      </div>
+   </div>
+    <div id="map-canvas"></div>
+   <div id="info" title="App information" >
+    <font class="FONT0">
+    <span id="zoom"></span><span id="latlong"></span>
+    </font><br/>
+    <font class="FONTc">Zipcode Data Explorer with 2010-2020 Census Data Layers: Copyright &copy; 2017 turboperl.sdf.org. All rights reserved.
+    <br>Zip Map Layer: ZCTA Tiles Copyright &copy; 2017 turboperl.sdf.org. All rights reserved.</font>
+   </div>
+  </div>
+ </body>
+
+</html>

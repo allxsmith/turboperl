@@ -4,8 +4,9 @@ description: "Type a zip code, see who lives there."
 slug: /zipcode-explorer
 year: "2017"
 sidebar_position: 2017.02
-when: "2017 to 2019"
+when: "2017 to 2025"
 lang: "JavaScript, map tiles, census data"
+runs: true
 ---
 
 <Facts />
@@ -16,10 +17,25 @@ Then he made a map background of his own for it.
 
 > After mega-mega work, my tiles are now up on the Google Cloud. My App is now public and is up to stay.
 
-He kept feeding it. By December 2019 it held eight years of American Community Survey data, 2011 to 2018.
+He was right. Those are the tiles you see here, still coming from the same place.
+
+<Program src="zipexplorer" name="Zipcode Explorer" height={760} />
+
+Click a zip code on the map, or type one and press **Go**. A town or a street address works too. The **-** and **+** buttons fade his zip layer in and out.
+
+He kept feeding it. By December 2019 it held eight years of American Community Survey data, 2011 to 2018. The newest here is 2023.
+
+## What we changed
+
+This is his own page and code, saved from his site.
+
+- **The street map** underneath was Google's, which needs a private key. It is OpenStreetMap now.
+- **Finding a place** also went through Google. Now the U.S. Census Bureau's map service names the zip code, and OpenStreetMap looks up towns and addresses. What you type goes to them.
+- **Data:** only 2023 for zip codes is here so far. The county, state and U.S. figures, and the years back to 2000, are left off until we have those files.
+- **Screens:** on a phone the figures sit under the map.
 
 ## What we have, and what we are still looking for
 
-**Found:** The announcements.
+**Found:** The app, his tiles, and the 2023 figures for zip codes.
 
-**Still looking for:** The app, the tiles and any screenshot.
+**Still looking for:** The rest of the data.
