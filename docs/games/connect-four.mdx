@@ -13,7 +13,7 @@ runs: true
 
 On 29 December 2019 he posted a game with a dare in the subject line: "if you don't mind losing". By the next afternoon his son was sending back screenshots of wins. There was a bug, he found it, and he was delighted. "Dog fooding really works."
 
-<Program src="connect4" name="Connect Four" height="clamp(560px, 100vw, 760px)" />
+<Program src="connect4" name="Connect Four" height="min(clamp(500px, 100vw, 760px), max(340px, 90vh))" />
 
 This is his game of September 2020, playing with his own search. You are blue and go first. Click or tap a column to drop a piece. **Back** takes a move back, and **Settings** has four strengths. The line under the board says how far ahead the AI looked and how many positions it tried.
 
@@ -47,7 +47,7 @@ for (var x of [3,2,4,1,5,0,6])   // center outwards produces much faster executi
 
 The search, the opening book, the strengths and the messages are his. Around them:
 
-- The board grows and shrinks with the screen, and the buttons are big enough for a thumb.
+- The board grows and shrinks with the screen, and the buttons are big enough for a thumb. On a phone held sideways, they sit beside the board.
 - The search runs in the background, so the page keeps working while the AI thinks. You can press **New** or **Back** without waiting for it.
 - The numbers under the columns work as keys, 1 to 7.
 - The credit line says turboperl.
@@ -56,7 +56,7 @@ The search, the opening book, the strengths and the messages are his. Around the
 
 His benchmark is the search again in C, with the whole board packed into two numbers. This is that C program, running in the page.
 
-<Program src="sg" name="sg" height={560} />
+<Program src="sg" name="sg" height="min(560px, max(340px, 90vh))" />
 
 Type a position as column numbers and say how many moves to look ahead. It scores each column for the player to move, higher is better, and ends with its speed. Each step deeper takes longer.
 

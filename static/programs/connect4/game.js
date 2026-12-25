@@ -48,10 +48,6 @@ function drawGrid()
          ctx.stroke();
       }
       
-   ctx.lineWidth=1.25;
-   ctx.strokeStyle="#666666";
-   ctx.stroke();
-      
    for (var x=0; x<Width; x++) {
       var c = "1234567".charAt(x);
       ctx.font = "13px Arial";
@@ -311,8 +307,13 @@ function sizeApp()
    var winWidth = document.documentElement.clientWidth;
    var winHeight = window.innerHeight;
 
-   // The board takes the room there is, across and down
-   cellpx = Math.max(36, Math.min(110, Math.floor((winWidth - 24) / 7), Math.floor((winHeight - 190) / 6)));
+   // The board takes the room there is, across and down.
+   // On a phone held sideways, the buttons go beside it.
+   var beside = winHeight <= 480 && winWidth > 1.3*winHeight;
+   document.documentElement.className = beside ? "beside" : "";
+   cellpx = beside ? Math.min(Math.floor((winWidth - 24 - 236) / 7), Math.floor((winHeight - 50) / 6))
+                   : Math.min(110, Math.floor((winWidth - 24) / 7), Math.floor((winHeight - 190) / 6));
+   cellpx = Math.max(32, cellpx);
 
    // Draw in the screen's own dots, so the circles are round and sharp
    var dots = window.devicePixelRatio || 1;
