@@ -204,7 +204,7 @@
 				ctx.fillStyle=gradient;
 				ctx.fillRect(x,y,18,200);
 				
-				ctx.font="10px Verdana";
+				ctx.font=10*legendScale() + "px Verdana";
 				ctx.textAlign="right"; 
 				ctx.textBaseline="middle";
 				ctx.fillStyle = 'white';
@@ -216,11 +216,11 @@
 				ctx.fillText(numformat2(o[i[3]].value),x-2,y+150);
 				ctx.fillText(numformat2(o[i[4]].value),x-2,y+200);
 
-				oLegend[0] = {fips:o[i[0]].fips, r:[x-30,y-5,    30,10]};
-				oLegend[1] = {fips:o[i[1]].fips, r:[x-30,y-5+50, 30,10]};
-				oLegend[2] = {fips:o[i[2]].fips, r:[x-30,y-5+100,30,10]};
-				oLegend[3] = {fips:o[i[3]].fips, r:[x-30,y-5+150,30,10]};
-				oLegend[4] = {fips:o[i[4]].fips, r:[x-30,y-5+200,30,10]};
+				oLegend[0] = {fips:o[i[0]].fips, r:legendRect(x,y)};
+				oLegend[1] = {fips:o[i[1]].fips, r:legendRect(x,y+50)};
+				oLegend[2] = {fips:o[i[2]].fips, r:legendRect(x,y+100)};
+				oLegend[3] = {fips:o[i[3]].fips, r:legendRect(x,y+150)};
+				oLegend[4] = {fips:o[i[4]].fips, r:legendRect(x,y+200)};
 			
 			}
 			

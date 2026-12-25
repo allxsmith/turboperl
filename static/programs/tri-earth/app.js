@@ -90,7 +90,7 @@
         outline(s, s[0]); g.fillStyle = `rgba(${c},.49)`; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke();
       }
     }
-    const r = Math.max(2, Math.min(7, 1.4 + 4000 * view.s * (points.length > 5000 ? 1 : 2.5)));
+    const small = w < 600, r = Math.max(small ? 1.2 : 2, Math.min(7, (small ? .9 : 1.4) + 4000 * view.s * (points.length > 5000 ? 1 : 2.5)));
     for (const p of points) {
       const [a, b] = px(p.x, p.y, p.h);
       if (a < -9 || b < -9 || a > w + 9 || b > h + 900) continue;

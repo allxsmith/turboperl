@@ -277,7 +277,6 @@
     for (const b of $('pick').querySelectorAll('[data-to]')) b.textContent = {z: 'Color the map', y: wide.matches ? 'Right slider' : 'First slider', x: wide.matches ? 'Bottom slider' : 'Second slider'}[b.dataset.to];
     $('download').href = 'data/' + encodeURIComponent(ds.file);
     $('pick').hidden = false;
-    if (!wide.matches) $('pick').scrollIntoView({block: 'nearest'});
     drawOver();
   }
   async function assign(axis) {
@@ -289,7 +288,7 @@
       if (axis !== 'z' && !wide.matches && !model['checked' + axis.toUpperCase()]) { model['checked' + axis.toUpperCase()] = true; views[axis].tick.checked = true; }
     } catch (e) { $('status').textContent = 'That data set could not be loaded. Please try again.'; return; }
     say(); addHistory(); setMark(null); showAll(); redraw();
-    if (!wide.matches) $('app').scrollIntoView();
+    if (!wide.matches) { $('pick').hidden = true; $('app').classList.remove('assign'); $('app').scrollIntoView(); }
   }
   for (const b of $('pick').querySelectorAll('[data-to]')) b.onclick = () => assign(b.dataset.to);
   $('toData').onclick = () => $('tree').scrollIntoView({behavior: 'smooth'});
