@@ -65,6 +65,14 @@ var jobs = {
 			' coalesce(geo.place,fac.city||\', \'||fac.spc||\', \'||fac.zip) AS place, geo.ej1, geo.ej3, fac.frs FROM pick JOIN fac ON fac.tri=pick.tri LEFT JOIN geo ON geo.fac=fac.id' +
 			' WHERE coalesce(geo.lat,fac.p_lat) IS NOT NULL ORDER BY 4,1');
 	},
+	// the middle of the plants in a town or ZIP code, for when the address service is out of reach
+	town: async function (m) {
+		await jobs.start();
+		var t = m.text.trim(), z = t.match(/^(\d{5})(?:-\d{4})?$/), c = t.match(/^(.*\S)[\s]*,\s*(.+?)(?:\s+\d{5}(?:-\d{4})?)?$/);
+		if (!z && !c) return null;
+		var r = rows('SELECT avg(p_lat), avg(p_long), count(*) FROM fac WHERE p_lat IS NOT NULL AND ' + (z ? 'substr(zip,1,5)=?' : 'upper(city)=upper(?1) AND (spc=upper(?2) OR upper(state)=upper(?2))'), z ? [z[1]] : [c[1].replace(/^.*,\s*/, ''), c[2]]).rows[0];
+		return r[2] ? {lat: +r[0].toFixed(6), lon: +r[1].toFixed(6), plants: r[2]} : null;
+	},
 	facility: async function (m) { await jobs.start(); return rows('SELECT frs, name FROM fac WHERE tri=?', [m.tri]); }
 };
 onmessage = function (e) {

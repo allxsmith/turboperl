@@ -208,7 +208,7 @@
 		h.append(el('button', {type: 'button', class: 'corner', title: 'Select all', 'aria-label': 'Select all rows', tabindex: -1, onclick: selectAll}));
 		dt.cols.forEach(function (c, j) {
 			var up = sorted && sorted.col === j ? sorted.dir : 0;
-			var b = el('button', {type: 'button', class: 'sort', tabindex: -1, title: c.name, text: c.name + (up ? (up > 0 ? ' \u25B2' : ' \u25BC') : ''), onclick: function () { sort(j); }});
+			var b = el('button', {type: 'button', class: 'sort', tabindex: -1, title: c.name, text: (up ? (up > 0 ? '\u25B2 ' : '\u25BC ') : '') + c.name, onclick: function () { sort(j); }});
 			var d = el('div', {role: 'columnheader', class: 'head' + (isNum(c) ? ' num' : ''), 'data-col': j, style: 'width:' + c.w + 'px', 'aria-sort': up ? (up > 0 ? 'ascending' : 'descending') : 'none'}, [b, el('span', {class: 'grip'})]);
 			d.lastChild.addEventListener('pointerdown', function (e) {
 				e.preventDefault(); e.stopPropagation();
@@ -354,6 +354,7 @@
 			if (go !== undefined) { e.preventDefault(); all[go].focus(); }
 			else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
 			else if (e.key === 'Tab') closeMenu();
+			else if (e.key === 'ArrowRight' && all[i] && all[i].getAttribute('aria-expanded') === 'false') { e.preventDefault(); all[i].click(); }
 			else if (from && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
 				e.preventDefault(); var bar = [].slice.call($('menubar').children), n = bar[(bar.indexOf(from) + (e.key === 'ArrowRight' ? 1 : bar.length - 1)) % bar.length]; n.click();
 			}
@@ -560,7 +561,12 @@
 			if (m) { got({lat: +m[1], lon: +m[2]}); return Promise.resolve(); }
 			st.textContent = 'Looking...';
 			return fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us,pr,vi,gu,as,mp&q=' + encodeURIComponent(a)).then(function (r) { if (!r.ok) throw 0; return r.json(); })
-				.then(function (r) { got(r[0] ? {lat: +(+r[0].lat).toFixed(6), lon: +(+r[0].lon).toFixed(6)} : null); }, function () { at = null; st.textContent = 'The address service did not answer. You can type a latitude and longitude instead, like 39.2, -76.86'; });
+				.then(function (r) { got(r[0] ? {lat: +(+r[0].lat).toFixed(6), lon: +(+r[0].lon).toFixed(6)} : null); }, function () {
+					return ask('town', {text: a}).then(function (p) {
+						at = p && {lat: p.lat, lon: p.lon};
+						st.textContent = p ? 'The address service did not answer, so this is the middle of the ' + (p.plants === 1 ? 'one plant' : p.plants + ' plants') + ' there: latitude= ' + p.lat + ', longitude= ' + p.lon : 'The address service did not answer. Try a town and state, a ZIP code, or a latitude and longitude like 41.5, -81.7';
+					});
+				});
 		};
 		addr.addEventListener('input', function () { at = null; }); addr.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); find(); } });
 		var body = [el('p', {style: 'font-size:16px', text: 'Find facilities in your neighborhood.'}), el('p', {class: 'note', text: '(Using the OpenStreetMap geocoder. The address you type is sent there to be looked up.)'}), el('label', {for: 'addr', text: 'Address:'}),
