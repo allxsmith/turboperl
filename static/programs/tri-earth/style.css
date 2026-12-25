@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; background: #fff; color: #14142b; font: 15px/1.4 Arial, "Liberation Sans", sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 8px 10px; background: #ffff99; border-bottom: 1px solid #000; }
+label { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+select, header button { min-height: 44px; font: inherit; font-size: 16px; color: #000; background: #fff; border: 1px solid #555; }
+select { min-width: 0; max-width: 100%; padding: 0 6px; text-overflow: ellipsis; }
+#layer { max-width: 320px; }
+.zoom { display: inline-flex; gap: 6px; }
+header button { width: 44px; font-size: 22px; cursor: pointer; }
+main { position: relative; flex: 1; min-height: 300px; overflow: hidden; background: #cfdfec; }
+#map { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+#map.over { cursor: pointer; }
+#title { position: absolute; left: 0; top: 0; padding: 4px 10px; background: #ffff99; border: 1px solid #000; border-width: 0 1px 1px 0; pointer-events: none; }
+#title:empty { display: none; }
+#card { position: absolute; max-width: min(330px, calc(100% - 16px)); max-height: calc(100% - 16px); overflow: auto; padding: 12px 48px 12px 14px; background: #fff; border: 1px solid #555; border-radius: 10px; box-shadow: 0 3px 12px rgba(0, 0, 0, .35); }
+#card p { margin: 0 0 6px; }
+#card p:last-child { margin: 0; }
+#close { position: absolute; right: 0; top: 0; width: 44px; height: 44px; border: 0; background: none; font-size: 22px; color: #333; cursor: pointer; }
+#status { margin: 0; padding: 6px 10px; min-height: 34px; border-top: 1px solid #999; }
+:focus-visible { outline: 3px solid #0000aa; outline-offset: -3px; }

@@ -275,3 +275,9 @@ blockquote p::after { content: '”'; }
   .manual-list > div, .manual-list .manual-list > div { grid-template-columns: minmax(0, 1fr); }
   .manual-pre pre { font-size: 14px; padding: 12px; }
 }
+
+/* Lists of files to download */
+.files { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 0 20px; max-width: none !important; }
+.files li { margin: 0; }
+.files a, .files-more summary { display: flex; align-items: center; min-height: 44px; }
+.files-more summary { display: list-item; padding: 10px 0; cursor: pointer; font-weight: 600; }
