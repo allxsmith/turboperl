@@ -1,19 +1,48 @@
 ---
 title: "Yetris"
-description: "Falling blocks for phones."
+description: "Yet another falling blocks game, for phones and computers."
 slug: /yetris
 year: "2012"
 sidebar_position: 2012.01
 when: "February 2012"
-lang: "JavaScript"
+lang: "JavaScript, canvas"
+runs: true
 ---
 
 <Facts />
 
-A Tetris for the iPhone and Android, played in the browser at turboperl.com/yetris.html.
+"Yetris -- yet another tetris game." He wrote it for the iPhone and Android, played in the browser at turboperl.com/yetris.html, and it runs just as well on a computer.
+
+<Program src="yetris" name="Yetris" />
+
+- **Keys:** left and right move, up turns the piece, down drops it a row at a time, Esc pauses.
+- **On a phone or tablet:** use the four buttons. Hold one down to keep moving.
+- **New Game** works once the pile has reached the top.
+
+The more lines you clear, the faster your *next* game goes. Your high score stays in your own browser.
+
+## What we changed
+
+The rules, pieces, colors, scoring and words are his. These parts are new:
+
+- **The four button pictures** were lost, so we drew new ones.
+- **The size:** the board and buttons grow or shrink to fit the screen. On a phone held sideways, the buttons sit to the right of the board.
+- **Moves show at once.** His page showed them at the next step down.
+- **Holding a button** repeats it, the way a held arrow key does.
+- **Pause:** a quick Pause and Resume could make the game run double speed. That is fixed.
+
+[Read his page as he wrote it](pathname:///programs/yetris/original.txt).
+
+## How it works
+
+Each piece is a short list of squares, with one list for every way it can turn. This is the long one:
+
+```js
+[[[0,0],[-2,0],[-1,0],[1,0]],  [[0,0],[0,-2],[0,-1],[0,1]]]
+```
 
 ## What we have, and what we are still looking for
 
-**Found:** The announcement.
+**Found:** The whole game, in a copy of his old pages.
 
-**Still looking for:** The game. The Wayback Machine kept other pages of turboperl.com from those years, but not this one.
+**Still looking for:** The four button pictures: `buttonRotate.png`, `buttonLeft.png`, `buttonRight.png` and `buttonDrop.png`.

@@ -1,0 +1,346 @@
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+		<meta charset="utf-8" />
+		<title>Yetris</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		<meta name="format-detection" content="telephone=no" />
+        <style>
+            body {
+                margin: 0px;
+                padding: 0px;
+            }
+            
+            #gameCanvas {
+				border: 3px solid #9C9898;
+				background: #000000;
+            }
+			/* His four button pictures were lost, so these are drawn for this site. */
+			.buttonRotate, .buttonLeft, .buttonRight, .buttonDrop {
+            background: #9C9898 center / 62% no-repeat;
+            cursor:pointer;
+            border: none;
+            border-radius: 6px;
+            padding: 0;
+            width: var(--button);
+            height: var(--button);
+            touch-action: none;
+            }
+			.buttonRotate:active, .buttonLeft:active, .buttonRight:active, .buttonDrop:active { background-color: #d0cccc; }
+			.buttonRotate { grid-area: rotate; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3'%3E%3Cpath d='M19 12a7 7 0 1 1-3-5.7'/%3E%3Cpath d='M12.5 7.5h6.5V1z' fill='%23000' stroke='none'/%3E%3C/svg%3E"); }
+			.buttonLeft { grid-area: left; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12 13 3v6h9v6h-9v6z'/%3E%3C/svg%3E"); }
+			.buttonRight { grid-area: right; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M22 12 11 3v6H2v6h9v6z'/%3E%3C/svg%3E"); }
+			.buttonDrop { grid-area: drop; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22 3 11h6V2h6v9h6z'/%3E%3C/svg%3E"); }
+
+			/* Fits his page to the screen. fit() sets the sizes. */
+			html, body { height: 100%; }
+			body { overflow: hidden; background: #fff; color: #000; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+			#game { display: flex; justify-content: center; padding-top: 4px; }
+			#gameCanvas { display: block; flex: none; }
+			#panel { display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; width: var(--panel); border: 3px solid #9C9898; }
+			#info { margin: 8px 0 0 5px; font-size: var(--text); line-height: 1.3; white-space: nowrap; }
+			#choices { text-align: center; }
+			#choices input { font-size: var(--text); min-height: 44px; width: calc(100% - 12px); margin: 3px 0; padding: 0; }
+			#pad { display: grid; grid-template-areas: "rotate rotate" "left right" "drop drop"; justify-content: center; justify-items: center; align-content: center; gap: calc(var(--button) / 7); padding: 6px 0; }
+			#made { text-align: center; font-size: 14px; line-height: 20px; margin: 4px 6px 0; }
+			.short #pad { box-sizing: border-box; width: var(--panel); border: 3px solid #9C9898; }
+        </style>
+		<script>
+			var highScore = localStorage["high score"] ? localStorage["high score"] : 0;
+			var board = {width: 10, height: 20, cell: []};
+			var COLOR = "red,blue,green,cyan,yellow,magenta".split(",");  //,#9a32cd,#00fa9a
+			var empty =  {color: "#000", occupied: false};
+			var canvas;
+			var ctx;
+			var tile;
+			var gameOver = false;
+			var paused = false;
+			var o;
+			var level=1, lines=0, score=0, freeFall=0;
+			var next;
+			var animateDelay = ((11 - level) * 50);  // [milliseconds]  // 2 .. 20  rows/sec
+			
+		    irandom = function(n) { return Math.floor(n*Math.random()); }
+			
+			window.onload = function(){
+				canvas = document.getElementById("gameCanvas");
+				ctx = canvas.getContext("2d");
+				fit();
+				window.onresize = fit;
+				holdButtons();
+				window.focus();  // so the arrow keys play the game and do not scroll the page around it
+				newGame();
+			};
+			
+			
+			// For this site: size the board to the window, in whole pixels
+			fit = function() {
+				var w = document.documentElement.clientWidth, h = document.documentElement.clientHeight;
+				var game = document.getElementById("game"), pad = document.getElementById("pad");
+				var isShort = h < 440 && w > h;  // a phone on its side: the four buttons get their own box
+				game.className = isShort ? "short" : "";
+				(isShort ? game : document.getElementById("panel")).appendChild(pad);
+				var made = document.getElementById("made").offsetHeight + 8;
+				var size = Math.min(40, Math.floor((h - made - 10) / board.height));  // pixels per cell, 20 in his page
+				var panels = isShort ? 2 : 1;
+				size = Math.min(size, Math.max(Math.floor((w - 14) / (board.width + 5.5 * panels)), Math.floor((w - 14 - 116 * panels) / board.width)));
+				var panel = Math.max(116, Math.min(5.5 * size, w - 14 - size * board.width));
+				var sharp = window.devicePixelRatio || 1;
+				canvas.width = Math.round(size * sharp) * board.width;
+				canvas.height = Math.round(size * sharp) * board.height;
+				canvas.style.width = size * board.width + "px";
+				canvas.style.height = size * board.height + "px";
+				tile = {width: canvas.width/board.width, height: canvas.height/board.height};
+				var set = document.documentElement.style;
+				set.setProperty("--panel", panel + "px");
+				set.setProperty("--text", Math.max(15, Math.min(24, panel / 8)) + "px");
+				set.setProperty("--button", Math.max(44, Math.min(72, panel * 0.41)) + "px");
+				if (o) draw();
+			}
+
+			draw = function() {
+				ctx.clearRect(0, 0, canvas.width, canvas.height);
+				drawBoard();
+				drawPiece(o.x,o.y,o.piece[o.nRotation],o.color);
+			}
+
+			// For this site: a button held down repeats, the way a held arrow key does
+			holdButtons = function() {
+				var moves = {rotate: rotatePiece, left: movePieceLeft, right: movePieceRight, drop: dropPiece};
+				Object.keys(moves).forEach(function(name) {
+					var button = document.getElementsByName(name)[0], timer;
+					var press = function() { moves[name](); show(); };
+					var release = function() { window.clearTimeout(timer); };
+					var repeat = function() { press(); timer = window.setTimeout(repeat, 70); };
+					button.onpointerdown = function(evt) {
+						if (evt.button) return;
+						release();
+						press();
+						if (name != "rotate") timer = window.setTimeout(repeat, 300);
+					};
+					button.onpointerup = button.onpointercancel = button.onpointerleave = release;
+					button.onclick = function(evt) { if (!evt.detail) press(); };  // Enter or Space
+				});
+				document.oncontextmenu = function() { return false; };
+				document.addEventListener("pointerdown", function() { window.focus(); });
+			}
+
+			// For this site: show a move at once. His page showed it at the next step down.
+			show = function() { if (!paused && !gameOver) draw(); }
+
+			animate = function() {
+	
+				if (paused) return;
+			
+				// drop
+				if (!collision(o.x,o.y+1,o.piece[o.nRotation])) {
+					o.y += 1;
+					freeFall++;
+				} else if (o.y == -1 ) {
+					gameOver = true;
+					level = lines ? Math.min(1 + Math.floor((lines - 1) / 10), 10) : 0;
+					animateDelay = 50 * (11 - level);  // [milliseconds]
+					info();
+				} else {
+					setPiece(o.x,o.y,o.piece[o.nRotation],o.color);
+					score += (21 +  3 * level - freeFall);
+					freeFall = 0;
+					if (score > highScore) highScore = score;
+					if (!localStorage["high score"] || highScore > localStorage["high score"]) localStorage["high score"] = highScore;
+					info();
+					o = newPiece();
+				}
+				
+				if (!gameOver) {
+					// clear
+					draw();
+					
+					// request animate
+					window.clearTimeout(next);  // a quick Pause and Resume used to start a second one
+					next = window.setTimeout(function() { animate(); }, animateDelay);
+				}
+
+			}
+			
+			pauseGame = function() {
+				if (!gameOver) {
+					if (paused) {
+						document.getElementById("pause").value = "Pause";
+						paused = false;
+						animate();
+					} else {
+						document.getElementById("pause").value = "Resume";
+						paused = true;
+					}
+				}
+			}
+
+			newGame = function () {
+				board.cell = [];
+				for (var i=0; i<board.height; i++) {
+					for (var j=0, a=[]; j<board.width; j++)
+						a.push(empty);
+					board.cell.push(a);
+				}
+				lines = 0;
+				score = 0;
+				info();
+				gameOver = false;
+				ctx.clearRect(0, 0, canvas.width, canvas.height);
+				o = newPiece();
+ 				animate();
+			}
+
+			newPiece = function() {
+				return {x: 5, y: -1, color: COLOR[irandom(COLOR.length)], nRotation: 0, piece: pieces[irandom(pieces.length)]};
+			}
+
+			rotatePiece = function() {
+				if (collision(o.x,o.y,o.piece[(o.nRotation+1) % o.piece.length])) return;
+				o.nRotation = (o.nRotation+1) % o.piece.length;
+			}
+			
+			dropPiece = function() {
+				if (!collision(o.x,o.y+1,o.piece[o.nRotation])) { o.y += 1 }
+				//while (!collision(o.x,o.y+1,o.piece[o.nRotation])) { o.y += 1 }
+			}
+
+			movePieceRight = function() {
+				if (collision(o.x+1,o.y,o.piece[o.nRotation])) return;
+				o.x += 1;
+			}
+						
+			movePieceLeft = function() {
+				if (collision(o.x-1,o.y,o.piece[o.nRotation])) return;
+				o.x -= 1;
+			}
+				
+			isLineFilled = function(i) {
+				for (var j=0; j<board.width; j++)
+					if (!board.cell[i][j].occupied) return false;
+				return true;
+			}
+
+			moveLinesDown = function(i) {
+				for ( ; i; i--) {
+					for (var j=0; j<board.width; j++)
+						board.cell[i][j] = board.cell[i-1][j];
+				}
+				// clear first line
+				for (var j=0; j<board.width; j++)
+					board.cell[i][j] = empty;
+			}
+			
+			drawBoard = function() {
+				for (var i=board.height-1; i>=0; i--) {
+					while (isLineFilled(i)) {
+						moveLinesDown(i);
+						lines++;
+					}
+					// draw ith line
+					for (var j=0; j<board.width; j++) {
+						drawCell(j*tile.width,i*tile.height,board.cell[i][j].color);
+					}
+				}
+				info();
+			}
+
+			info = function() {
+				var content = '';
+				content += 'Level: ' + level + ' <br>';
+				content += 'High Score: ' + highScore + ' <br>';
+				content += 'Lines: ' + lines + ' <br>';
+				content += 'Score: ' + score + ' <br>';
+				document.getElementById('info').innerHTML = content;
+			}
+			
+			setPiece = function (x,y,p,rgb) {
+				for (var i=0; i<p.length; i++) {
+					board.cell[y-p[i][1]][x+p[i][0]] = {color: rgb, occupied: true};
+				}
+			}
+									
+			collision = function(x,y,p) {
+				for (var i=0; i<p.length; i++) {
+					if ( (x+p[i][0]) < 0 || (x+p[i][0]) > board.width-1 || (y-p[i][1]) < 0 || (y-p[i][1]) > board.height-1) return true;
+					if (board.cell[y-p[i][1]][x+p[i][0]].occupied) return true;
+				}
+				return false;
+			}
+												
+			drawPiece = function(x,y,p,color) {
+				for (var i=0; i<p.length; i++)
+					drawCell((x+p[i][0])*tile.width,(y-p[i][1])*tile.height,color);
+			}
+
+			drawCell = function(x,y,rgbfill) {
+				ctx.beginPath();			 	
+			    ctx.rect(x, y, tile.width, tile.height);
+			    ctx.fillStyle = rgbfill;
+			    ctx.fill();
+			    ctx.lineWidth = tile.width / 10;
+			    ctx.strokeStyle = "black";
+			    ctx.stroke();
+			}
+			
+											
+			document.addEventListener("keydown", function(evt) {
+	            var caught = true;
+	            switch(evt.keyCode) {
+	              case 27: /*  esc  */ pauseGame(); break;
+	              case 37: /*  left */ movePieceLeft(); break;
+	              case 38: /*    up */ rotatePiece(); break;
+	              case 39: /* right */ movePieceRight(); break;
+	              case 40: /*  down */ dropPiece(); break;
+	            default: caught = false;
+	            }
+		        if (caught) { evt.preventDefault(); show(); }
+		    });
+	
+ 			// Standard Tetris pieces
+ 			//   and scoring taken from
+ 			// http://www.colinfahey.com/tetris/tetris_en.html
+			
+			var pieces = [
+				[[[0,0],[-1,0],[-1,-1],[0,-1]]],
+				[[[0,0],[-2,0],[-1,0],[1,0]],  [[0,0],[0,-2],[0,-1],[0,1]]],
+				[[[0,0],[-1,-1],[0,-1],[1,0]], [[0,0],[1,-1],[1,0],[0,1]]],
+				[[[0,0],[-1,0],[0,-1],[1,-1]], [[0,0],[0,-1],[1,0],[1,1]]],
+				[[[0,0],[-1,-1],[-1,0],[1,0]], [[0,0],[0,1],[0,-1],[1,-1]], [[0,0],[-1,0],[1,0],[1,1]],  [[0,0],[-1,1],[0,1],[0,-1]]],
+				[[[0,0],[-1,0],[1,0],[1,-1]],  [[0,0],[0,-1],[0,1],[1,1]],  [[0,0],[-1,1],[-1,0],[1,0]], [[0,0],[-1,-1],[0,-1],[0,1]]],
+				[[[0,0],[-1,0],[0,-1],[1,0]],  [[0,0],[0,1],[0,-1],[1,0]],	[[0,0],[-1,0],[0,1],[1,0]],  [[0,0],[-1,0],[0,1],[0,-1]]]
+				];
+			
+		</script>
+    </head>
+    <body onmousedown="return false;">
+    <div id="game">
+        <div id="panel">
+        	<div id="info">
+	        	Level: 1 <br>
+	        	High Score: 264 <br>
+	        	Lines: 4 <br>
+	        	Score: 88
+        	</div>
+
+        	<div id="choices">
+        		<input type="button" id="newGame" value="New Game" onclick="if (gameOver) newGame();"/> <br>
+        		<input type="button" id="pause" value="Pause" onclick="pauseGame()"/>
+        	</div>
+
+			<div id="pad">
+			<input type="button" name="rotate" class="buttonRotate" aria-label="Rotate"/>
+			<input type="button" name="left" class="buttonLeft" aria-label="Left"/>
+			<input type="button" name="right" class="buttonRight" aria-label="Right"/>
+			<input type="button" name="drop" class="buttonDrop" aria-label="Drop"/>
+			</div>
+		</div>
+        <canvas id="gameCanvas" width="200" height="400"></canvas>
+    </div>
+	<div id="made">
+		Yetris -- yet another tetris game. Created by <a href="https://turboperl.com" target="_top">turboperl.com</a>
+	</div>
+    </body>
+</html>
