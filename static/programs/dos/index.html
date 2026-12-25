@@ -21,14 +21,18 @@ button { font: inherit; min-width: 44px; min-height: 44px; background: #444; col
 <script src="engine/emulators.js"></script>
 <script>
 // Plays a DOS program in the page. The address says which one: index.html#disk.zip,PROGRAM.EXE
-// The disk is a plain zip file in this folder. The emulator is DOSBox, from the js-dos project (GPL, see engine/LICENSE).
+// The disk is a plain zip file in this folder. For a program that needs a whole hard disk, the zip holds a picture of one,
+// and its name and measurements follow: index.html#disk.zip,PROGRAM.EXE,DISK.IMG,512,17,4,615 The emulator is DOSBox, from the js-dos project (GPL, see engine/LICENSE).
 {
-  const [disk, command = 'DIR'] = decodeURIComponent(location.hash.slice(1)).split(',');
+  const [disk, command = 'DIR', image, ...size] = decodeURIComponent(location.hash.slice(1)).split(',');
   const say = document.getElementById('say'), canvas = document.getElementById('screen'), pen = canvas.getContext('2d');
   const code = {Enter: 257, NumpadEnter: 257, Escape: 256, Tab: 258, Backspace: 259, Insert: 260, Delete: 261, ArrowRight: 262, ArrowLeft: 263, ArrowDown: 264, ArrowUp: 265, PageUp: 266, PageDown: 267, Home: 268, End: 269, Space: 32, Quote: 39, Comma: 44, Minus: 45, Period: 46, Slash: 47, Semicolon: 59, Equal: 61, BracketLeft: 91, Backslash: 92, BracketRight: 93, Backquote: 96, ShiftLeft: 340, ControlLeft: 341, AltLeft: 342, ShiftRight: 344, ControlRight: 345, AltRight: 346, NumpadAdd: 334, NumpadSubtract: 333, NumpadMultiply: 332, NumpadDivide: 331};
   for (let i = 1; i <= 12; i++) code['F' + i] = 289 + i;
   for (const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') code['Key' + c] = c.charCodeAt(0);
   for (let i = 0; i < 10; i++) { code['Digit' + i] = 48 + i; code['Numpad' + i] = 320 + i; }
+
+  const now = new Date(), two = (n) => String(n).padStart(2, '0');
+  const today = `date ${two(now.getMonth() + 1)}-${two(now.getDate())}-${now.getFullYear()}`; // without this it is always 1998
 
   async function start() {
     if (!disk || /[\/\\:]/.test(disk)) throw new Error('No disk was named.');
@@ -36,13 +40,15 @@ button { font: inherit; min-width: 44px; min-height: 44px; background: #444; col
     if (!got.ok) throw new Error(disk + ' is not here yet.');
     emulators.pathPrefix = 'engine/';
     const dos = await emulators.dosboxDirect([new Uint8Array(await got.arrayBuffer()), {
-      dosboxConf: '[cpu]\ncycles=fixed 6000\n[autoexec]\n@echo off\nmount c .\nc:\n' + command + '\n',
+      dosboxConf: image
+        ? `[dosbox]\nmachine=vgaonly\nmemsize=1\n[dos]\nxms=false\nems=false\numb=false\n[cpu]\ncycles=fixed 6000\n[autoexec]\n@echo off\nimgmount c ${image} -size ${size.join(',')} -t hdd -fs fat\n${today}\nc:\n${command}\n`
+        : '[cpu]\ncycles=fixed 6000\n[autoexec]\n@echo off\nmount c .\n' + today + '\nc:\n' + command + '\n',
       jsdosConf: {version: '8'},
     }]);
     let picture;
-    const size = (w, h) => { canvas.width = w; canvas.height = h; picture = pen.createImageData(w, h); };
-    size(dos.width() || 640, dos.height() || 400);
-    dos.events().onFrameSize(size);
+    const shape = (w, h) => { canvas.width = w; canvas.height = h; picture = pen.createImageData(w, h); };
+    shape(dos.width() || 640, dos.height() || 400);
+    dos.events().onFrameSize(shape);
     dos.events().onFrame((rgb, rgba) => {
       if (rgba) picture.data.set(rgba);
       else for (let i = 0, o = 0; i < rgb.length; i += 3, o += 4) { picture.data[o] = rgb[i]; picture.data[o + 1] = rgb[i + 1]; picture.data[o + 2] = rgb[i + 2]; }
@@ -53,7 +59,7 @@ button { font: inherit; min-width: 44px; min-height: 44px; background: #444; col
     const key = (down) => (e) => { const k = code[e.code]; if (k && !e.metaKey) { e.preventDefault(); if (!e.repeat || down) dos.sendKeyEvent(k, down); } };
     canvas.addEventListener('keydown', key(true)); canvas.addEventListener('keyup', key(false));
     canvas.addEventListener('pointerdown', () => canvas.focus());
-    document.querySelector('nav').append(...[['Esc', 256], ['Enter', 257], ['↑', 265], ['↓', 264], ['←', 263], ['→', 262], ['Tab', 258], ['F1', 290], ['F10', 299]].map(([t, k]) => {
+    document.querySelector('nav').append(...[['Esc', 256], ['Enter', 257], ['↑', 265], ['↓', 264], ['←', 263], ['→', 262], ['Tab', 258], ['/', 47], ['Space', 32], ['F1', 290], ['F10', 299]].map(([t, k]) => {
       const b = document.createElement('button'); b.textContent = t; b.onclick = () => dos.simulateKeyPress(k); return b;
     }));
     window.dos = dos;
