@@ -4,20 +4,45 @@ description: "A maths and statistics workshop in a web page."
 slug: /jstat
 year: "2016"
 sidebar_position: 2016.04
-when: "2016 to 2019"
+when: "1998 to 2020"
 lang: "JavaScript"
+runs: true
 ---
 
 <Facts />
 
-A place to do real maths in a browser: type code, press Run, read the answer underneath. Behind it sat "a huge library of algorithms I ported to jscript".
+A place to do real maths in a browser: type code, press RUN, read the answer. Behind it sits "a huge library of algorithms I ported to jscript": statistics from R, the Cephes functions, distances on a globe, matrices, plots and puzzles.
+
+<Program src="jmath" name="jmath" height={720} />
+
+Pick a program from the list next to **Save**, then press **RUN**. Some to start with:
+
+- **plot** and **riemann zeta** draw a curve.
+- **einstein** works out who keeps the fish.
+- **sudoku** solves one, with the time it took in **sudoku CPS**.
+- **cephes** and **R** try out the two big libraries.
+- **zodiac** and **zodiac2** go after the famous cipher.
+- **game3x3** is the race below. It can take a while.
+
+You can write your own, too. Type `print(gamma(5))` and press RUN. **Save** keeps your program in this browser only.
+
+## The race
 
 In April 2019 one of its samples, `game3x3`, became a race. Here is the family's hardware, timed by him. Shorter is faster.
 
 <Bench />
 
+## What we changed
+
+This is his own page and library, version 1.2.5, saved from his site.
+
+- **Screens:** the buttons wrap on a phone, and the two windows sit one above the other. His `[--]` button still turns them.
+- **Cephes:** 7 of its scripts were not saved: `bernum`, `levnsn`, `minv`, `mtransp`, `planck`, `polmisc` and `polyr`. His own page left them switched off. The rest load at the start, so nobody has to run **load cephes math** first.
+- **The list:** programs that read a data file, a key or a server we do not have are off it. Four more used older names in his library and were touched up or left out.
+- **Errors** now show in the output window, and his Help button is back.
+
 ## What we have, and what we are still looking for
 
-**Found:** The benchmark results.
+**Found:** jmath, its library of 130 scripts and its help page.
 
-**Still looking for:** The workspace and its library.
+**Still looking for:** The 7 Cephes scripts, and jSTAT, the version before this one.
