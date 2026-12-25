@@ -203,3 +203,18 @@ blockquote p::after { content: '”'; }
 }
 .table-of-contents { font-size: .9rem; }
 .program iframe { max-height: max(340px, 80dvh); }
+
+/* Links and buttons that stand on their own: big enough for a finger */
+.navbar__brand, .navbar__link, .pagination-nav__link, .theme-doc-toc-mobile .clean-btn { min-height: 44px; }
+.navbar__link { display: inline-flex; align-items: center; }
+.navbar [class*='colorModeToggle'] { width: 44px; height: 44px; }
+.navbar .clean-btn { min-width: 44px; min-height: 44px; }
+.shelf a, .timeline a, .try a, .notice figcaption a { display: inline-block; padding-block: 10px; }
+.shelf li > p, .timeline li p, .try li p { margin-top: 0; }
+.notice figcaption a { display: block; }
+.timeline li li + li { margin-top: 8px; }
+.maxx-close, .maxx-back { min-height: 48px; }
+@media (max-width: 996px) { .table-of-contents__link, .footer a { display: inline-block; padding-block: 10px; } }
+.hero .try-it { display: inline-block; margin-top: 6px; min-height: 44px; padding: 10px 18px; background: var(--dos-yellow); color: #000; font: 600 1rem/24px var(--ifm-font-family-monospace); text-decoration: none; }
+.hero .try-it:hover { background: #fff; color: #000; }
+.hero .try-it:focus-visible { outline: 3px solid #55ffff; outline-offset: 2px; }

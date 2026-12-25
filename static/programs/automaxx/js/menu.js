@@ -138,7 +138,7 @@
   X.drawBar = () => {
     const root = X.stack.length === 1, now = [...X.stack].reverse().find((v) => v.full) || X.top();
     const items = root ? [
-      {key: '/', label: 'Commands', act: commands}, {key: 'F', label: 'Files', act: () => X.files()}, {key: 'X', label: 'DOS', act: () => X.dos()},
+      {key: '/', label: 'Commands', act: commands}, {key: 'F', label: 'File manager', act: () => X.files()}, {key: 'X', label: 'DOS', act: () => X.dos()},
       {label: 'Alt menu', act: () => X.altMenu()}, {key: 'H', label: 'Help', act: () => X.help()}, {label: 'Your setup', act: () => X.setup()},
     ] : [{label: 'Alt menu', act: () => X.altMenu()}, {key: 'Alt H', label: 'Help', act: () => X.help()}];
     const bar = document.getElementById('bar');

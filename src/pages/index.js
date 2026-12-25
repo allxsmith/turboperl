@@ -17,6 +17,7 @@ export default function Home() {
           <div>
             <h1>The original Computer Enhancement Group</h1>
             <p>In 1990 a DOS shell called AUTOMAXX went out on bulletin boards under that name. The programmer known online as turboperl wrote it, and he never stopped. This is his software, from then to now.</p>
+            <Link className="try-it" to="/demo">Try AUTOMAXX in your browser</Link>
           </div>
           <Menu />
         </header>
@@ -42,6 +43,7 @@ export default function Home() {
           <h2>Still running</h2>
           <p>Start these up right in your browser.</p>
           <ul>
+            <li><Link to="/demo">AUTOMAXX on the web</Link><p>Make your own menus and look around the disk, the way you did in 1990.</p></li>
             {running.map((x) => <li key={x.id}><Link to={`/software/${x.id}`}>{x.title}</Link><p>{x.line}</p></li>)}
           </ul>
         </section>
