@@ -31,6 +31,9 @@ button { font: inherit; min-width: 44px; min-height: 44px; background: #444; col
   for (const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') code['Key' + c] = c.charCodeAt(0);
   for (let i = 0; i < 10; i++) { code['Digit' + i] = 48 + i; code['Numpad' + i] = 320 + i; }
 
+  const now = new Date(), two = (n) => String(n).padStart(2, '0');
+  const today = `date ${two(now.getMonth() + 1)}-${two(now.getDate())}-${now.getFullYear()}`; // without this it is always 1998
+
   async function start() {
     if (!disk || /[\/\\:]/.test(disk)) throw new Error('No disk was named.');
     const got = await fetch(disk);
@@ -38,8 +41,8 @@ button { font: inherit; min-width: 44px; min-height: 44px; background: #444; col
     emulators.pathPrefix = 'engine/';
     const dos = await emulators.dosboxDirect([new Uint8Array(await got.arrayBuffer()), {
       dosboxConf: image
-        ? `[dosbox]\nmachine=vgaonly\nmemsize=1\n[dos]\nxms=false\nems=false\numb=false\n[cpu]\ncycles=fixed 6000\n[autoexec]\n@echo off\nimgmount c ${image} -size ${size.join(',')} -t hdd -fs fat\nc:\n${command}\n`
-        : '[cpu]\ncycles=fixed 6000\n[autoexec]\n@echo off\nmount c .\nc:\n' + command + '\n',
+        ? `[dosbox]\nmachine=vgaonly\nmemsize=1\n[dos]\nxms=false\nems=false\numb=false\n[cpu]\ncycles=fixed 6000\n[autoexec]\n@echo off\nimgmount c ${image} -size ${size.join(',')} -t hdd -fs fat\n${today}\nc:\n${command}\n`
+        : '[cpu]\ncycles=fixed 6000\n[autoexec]\n@echo off\nmount c .\n' + today + '\nc:\n' + command + '\n',
       jsdosConf: {version: '8'},
     }]);
     let picture;
