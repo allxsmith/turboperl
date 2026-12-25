@@ -69,7 +69,7 @@ var google = {maps: {}};
             var s = states[county.STATE].split(',');
             return found(q.location.lat, q.location.lng, [
                {types: ['postal_code'], long_name: zip.ZCTA5},
-               {types: ['administrative_area_level_2'], long_name: county.NAME},
+               {types: ['administrative_area_level_2'], long_name: county.STATE == '02' ? county.NAME.replace(/ (City and Borough|Borough|Municipality|Census Area)$/, '') : county.NAME},
                {types: ['administrative_area_level_1'], long_name: s[1], short_name: s[0]},
                {types: ['country'], short_name: 'US'}]);
          });
