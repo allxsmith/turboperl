@@ -311,7 +311,7 @@ function sizeApp()
    // On a phone held sideways, the buttons go beside it.
    var beside = winHeight <= 480 && winWidth > 1.3*winHeight;
    document.documentElement.className = beside ? "beside" : "";
-   cellpx = beside ? Math.min(Math.floor((winWidth - 24 - 236) / 7), Math.floor((winHeight - 50) / 6))
+   cellpx = beside ? Math.min(Math.floor((winWidth - 24 - 252) / 7), Math.floor((winHeight - 50) / 6))
                    : Math.min(110, Math.floor((winWidth - 24) / 7), Math.floor((winHeight - 190) / 6));
    cellpx = Math.max(32, cellpx);
 
