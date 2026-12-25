@@ -1,6 +1,8 @@
 # turboperl.com
 
-A site in honor of the original Computer Enhancement Group and the software of turboperl. Draft.
+A site in honor of the original Computer Enhancement Group and the software of turboperl.
+
+Changing something? `AGENTS.md` is the guide: the look, how to add a program, how to test, and what stays private. `GEMINI.md` leads Gemini to it.
 
     npm install
     npm start        # look at it locally
@@ -16,4 +18,4 @@ The DOS emulator in `static/programs/dos/engine` is js-dos (DOSBox), under the G
 
 ## Hosting
 
-`wrangler.jsonc` is set up for Cloudflare Workers static assets, project name `turboperl`. Build command `npm run build`, deploy command `npx wrangler deploy`.
+`wrangler.jsonc` is set up for Cloudflare Workers static assets, project name `turboperl`. Build command `npm run build`, deploy command `npx wrangler deploy`. A push to `main` goes live by itself.
