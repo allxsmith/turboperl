@@ -194,7 +194,7 @@
 		cols.forEach(function (c, j) {
 			var w = Math.min(ctx.measureText(c.name).width + 26, c.data ? 150 : 170), step = Math.max(1, Math.floor(rows.length / 150));
 			for (var k = 0; k < rows.length; k += step) w = Math.max(w, ctx.measureText(fmt(c, rows[k][j])).width + 18);
-			c.w = Math.round(Math.max(56, Math.min(w, innerWidth < 620 ? 190 : 300)));
+			c.w = Math.round(Math.max(56, Math.min(w, innerWidth < 440 ? 150 : innerWidth < 620 ? 190 : 300)));
 		});
 		var g = $('grid'); g.scrollTop = g.scrollLeft = 0;
 		g.setAttribute('aria-rowcount', rows.length + 1); g.setAttribute('aria-colcount', cols.length);

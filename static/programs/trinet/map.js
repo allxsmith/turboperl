@@ -53,7 +53,7 @@
 	// places: [{tri, lat, lon, name, address, place, ej1, ej3, url}], near: {lat, lon, miles, address} or null
 	function showMap(places, near, options) {
 		options = options || {};
-		var box = el('div', {class: 'mapdiv'}), list = el('ol', {}), bases = el('div', {class: 'bases'}), radius = el('div', {class: 'radius', hidden: ''}), table = el('div', {class: 'maptable'});
+		var box = el('div', {class: 'mapdiv'}), list = el('ol', {role: 'list'}), bases = el('div', {class: 'bases'}), radius = el('div', {class: 'radius', hidden: ''}), table = el('div', {class: 'maptable'});
 		var dlg = el('dialog', {class: 'map', 'aria-label': 'TRI.NET Mapping Results'}), map;
 		var head = near ? 'TRI Facilities within ' + near.miles + ' miles of "' + near.address + '" - Latitude: ' + near.lat + ', Longitude: ' + near.lon : places.length.toLocaleString('en-US') + (places.length === 1 ? ' facility' : ' facilities');
 		var ej = function (r) { return el('span', {}, [el('b', {text: 'EJ ' + r + ' Mile: '}), el('button', {type: 'button', class: 'link', text: 'Buffer', onclick: function () { buffers(places, r); }})]); };
@@ -66,7 +66,7 @@
 		dlg.showModal();
 
 		var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'});
-		var sat = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}', {maxZoom: 19, maxNativeZoom: 16, attribution: 'Imagery: U.S. Geological Survey'});
+		var sat = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}', {maxZoom: 19, maxNativeZoom: 16, attribution: 'Imagery: U.S. Geological Survey'});
 		map = L.map(box, {layers: [options.satellite ? sat : osm], preferCanvas: true});
 		map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
 		[['Satellite', sat, osm], ['Standard', osm, sat]].forEach(function (b) {
