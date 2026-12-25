@@ -54,6 +54,13 @@ var google = {maps: {}};
       addDomListener: function (el, name, fn) { el.addEventListener(name, fn); }
    };
 
+   // his Alaska file uses the names Google gave
+   function alaska(name) {
+      if (/^(Chugach|Copper River|Prince of Wales)/.test(name)) return name;
+      if (/^Wrangell/.test(name)) return 'City and Borough of Wrangell';
+      if (/^Kusilvak/.test(name)) return 'Wade Hampton';
+      return name.replace(/ (City and Borough|Borough|Municipality|Census Area)$/, '');
+   }
    function get(url) { return fetch(url).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
    function first(j) { return j.features && j.features[0] && j.features[0].attributes; }
    function found(lat, lng, parts) { return [{geometry: {location: new g.LatLng(+lat, +lng)}, address_components: parts || []}]; }
@@ -69,7 +76,7 @@ var google = {maps: {}};
             var s = states[county.STATE].split(',');
             return found(q.location.lat, q.location.lng, [
                {types: ['postal_code'], long_name: zip.ZCTA5},
-               {types: ['administrative_area_level_2'], long_name: county.STATE == '02' ? county.NAME.replace(/ (City and Borough|Borough|Municipality|Census Area)$/, '') : county.NAME},
+               {types: ['administrative_area_level_2'], long_name: county.STATE == '02' ? alaska(county.NAME) : county.NAME},
                {types: ['administrative_area_level_1'], long_name: s[1], short_name: s[0]},
                {types: ['country'], short_name: 'US'}]);
          });
