@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRI.NET</title>
+<link rel="icon" href="img/cube.png">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="win">
+	<h1 id="caption"><img src="img/cube.png" alt="" width="20" height="20"><span id="title">TRI.NET</span></h1>
+	<div id="menubar" role="menubar" aria-label="TRI.NET menu"></div>
+	<div id="toolbar" role="toolbar" aria-label="Toolbar"></div>
+	<textarea id="sql" rows="4" spellcheck="false" aria-label="SQL" hidden></textarea>
+	<div id="bar">
+		<button type="button" id="run">Run Query</button>
+		<button type="button" id="build" aria-expanded="false">Build Query</button>
+		<label id="lblData">DATA: <select id="data"></select></label>
+		<label id="lblWhere">Ad Hoc: <input id="where" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+	</div>
+	<div id="work">
+		<div id="grid" role="grid" tabindex="0" aria-label="Query Table"><div id="sizer"><div id="heads" role="row"></div><div id="lines" role="rowgroup"></div></div></div>
+		<div id="select" hidden>
+			<div id="tree" role="tree" aria-label="Variables"></div>
+			<div id="pane"><label id="findbox" hidden>Find: <input id="find" type="search" autocomplete="off"></label><div id="list" role="group" aria-label="Items"></div></div>
+			<div id="foot"><button type="button" id="ok">OK</button><button type="button" id="clear">Clear</button><button type="button" id="cancel">Cancel</button><span id="context"></span></div>
+		</div>
+	</div>
+	<div id="status" role="status">Ready</div>
+</div>
+<noscript>TRI.NET needs JavaScript to run.</noscript>
+<script src="engine.js"></script>
+<script src="examples.js"></script>
+<script src="lib/leaflet.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

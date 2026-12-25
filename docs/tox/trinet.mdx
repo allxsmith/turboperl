@@ -6,6 +6,7 @@ year: "2007"
 sidebar_position: 2007.01
 when: "2007 to 2016"
 lang: "Visual Basic 6, then VB.NET, with a Firebird database"
+runs: true
 ---
 
 <Facts />
@@ -23,6 +24,31 @@ In June 2009 the U.S. Environmental Protection Agency released it to the public 
 <Notice about="TRI.NET" icon="figures" from="Toxics Release Inventory Data and Tools" when="EPA conference paper">TRI.NET is a high performance data engine for querying TRI data.</Notice>
 
 You could write your own SQL, drill down by right-clicking, draw a circle around your own address and see every facility inside it, then throw the results onto a map. It held data back to 1988.
+
+## Run it
+
+<Program src="trinet" name="TRI.NET" height={760} />
+
+It opens with the question from his 2008 picture below: what was released, chemical by chemical. This time the answer is for 2014. The first run fetches about 5 MB. On a phone, open it full size.
+
+Things to try:
+
+1. **Build a query.** Press **Build Query**, tick *State* and take *Chemical* off, press OK, then **Run Query**.
+2. **Drill down.** Right-click a chemical, or press and hold it on a phone, and pick *Drill Down*, then *Facility*. You get every plant that reported it.
+3. **Map it.** Click the gray corner of that table to select all rows, then the **Map** button.
+4. **Look around home.** The magnifying glass is *My TRI Neighborhood*. Give it a town and a number of miles.
+
+*Open Query* in the File menu has a few more examples.
+
+## What is his, and what we rebuilt
+
+The original is a Windows program on a Windows-only database, so it can't run in a browser as it is. This version was made from the original itself:
+
+- **His:** the 2014 data, the menus with all their queries, the way ticked boxes turn into SQL, the choice between net and gross accounting, the drill downs, conditions, trend and change analysis, the circle around an address, the help texts, the toolbar pictures, and the pins and pie charts of his map.
+- **Rebuilt:** the window, and the map under the pins. SQLite answers in place of Firebird, and OpenStreetMap finds the addresses.
+- **Checked:** we asked both versions the same 2,146 questions, one for every item in his menus and then some. All the answers agree.
+
+The original could fetch any year back to 1987 from a server. Only 2014 was saved with it, so that is the year here. The long comments some plants wrote about preventing pollution are left out to keep it light. *Get Data*, sending to the R statistics program and the software updates have nothing to connect to anymore.
 
 ## Look closely at the pictures
 
@@ -44,6 +70,6 @@ It was in service from 2009 to 2016.
 
 ## What we have, and what we are still looking for
 
-**Found:** The January 2007 program, his 2008 screenshots, EPA's user guide, and the complete 2011 source, which he e-mailed home.
+**Found:** The January 2007 program, his 2008 screenshots, EPA's user guide, the complete 2011 source, which he e-mailed home, and EPA's last download from December 2015, with the program, its menus and all of the 2014 data.
 
-**Still looking for:** The 2011 source is safe in an old e-mail, but it is not on this site yet.
+**Still looking for:** The data files for the other years.
