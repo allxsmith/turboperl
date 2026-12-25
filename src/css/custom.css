@@ -167,6 +167,7 @@ blockquote p::after { content: '”'; }
 .maxx-panel :focus-visible { outline: 2px solid #000; outline-offset: -2px; }
 .hero .maxx { margin-top: 28px; }
 .maxx-dialog { width: min(860px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 0; border: 0; background: #000; }
+.maxx-dialog .maxx-desk { min-height: 0; padding-block: 16px; }
 .maxx-dialog::backdrop { background: rgba(0, 0, 20, .7); }
 .maxx-close { display: block; position: sticky; bottom: 0; width: 100%; min-height: 48px; border: 0; background: var(--dos-yellow); color: #000; font: 600 16px var(--ifm-font-family-monospace); cursor: pointer; }
 .maxx-open { font: 600 1rem var(--ifm-font-family-monospace); min-height: 44px; padding: 4px 14px; border: 0; background: var(--dos); color: #fff; cursor: pointer; }
