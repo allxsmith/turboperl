@@ -71,6 +71,7 @@
 				window.onresize = fit;
 				holdButtons();
 				window.focus();  // so the arrow keys play the game and do not scroll the page around it
+				if (window.frameElement) window.frameElement.scrollIntoView({block: "nearest"});  // the whole board in view
 				newGame();
 			};
 			
