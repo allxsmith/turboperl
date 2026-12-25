@@ -33,7 +33,7 @@
   function xy(lon, lat) {
     let d = lon - lon0; if (d > 180) d -= 360; if (d < -180) d += 360;
     const r = 6371000 * Math.sqrt(Math.max(0, C - 2 * n0 * Math.sin(lat * rad))) / n0, t = n0 * d * rad;
-    return [r * Math.sin(t), r * Math.cos(t) - r0];
+    return [r * Math.sin(t), r0 - r * Math.cos(t)];
   }
 
   const STATES = 'AL Alabama,AK Alaska,AS American Samoa,AZ Arizona,AR Arkansas,CA California,CO Colorado,CT Connecticut,DE Delaware,DC District of Columbia,FL Florida,GA Georgia,GU Guam,HI Hawaii,ID Idaho,IL Illinois,IN Indiana,IA Iowa,KS Kansas,KY Kentucky,LA Louisiana,ME Maine,MD Maryland,MA Massachusetts,MI Michigan,MN Minnesota,MS Mississippi,MO Missouri,MT Montana,NE Nebraska,NV Nevada,NH New Hampshire,NJ New Jersey,NM New Mexico,NY New York,NC North Carolina,ND North Dakota,MP Northern Mariana Islands,OH Ohio,OK Oklahoma,OR Oregon,PA Pennsylvania,PR Puerto Rico,RI Rhode Island,SC South Carolina,SD South Dakota,TN Tennessee,TX Texas,UT Utah,VT Vermont,VI Virgin Islands,VA Virginia,WA Washington,WV West Virginia,WI Wisconsin,WY Wyoming'.split(',').map(s => [s.slice(0, 2), s.slice(3)]);
@@ -90,7 +90,7 @@
         outline(s, s[0]); g.fillStyle = `rgba(${c},.49)`; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke();
       }
     }
-    const r = Math.max(2, Math.min(7, 2 + 9000 * view.s * (points.length > 5000 ? 1 : 2)));
+    const r = Math.max(2, Math.min(7, 1.4 + 4000 * view.s * (points.length > 5000 ? 1 : 2.5)));
     for (const p of points) {
       const [a, b] = px(p.x, p.y, p.h);
       if (a < -9 || b < -9 || a > w + 9 || b > h + 900) continue;

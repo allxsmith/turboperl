@@ -101,7 +101,7 @@ header { grid-area: head; display: flex; flex-wrap: wrap; align-items: center; g
   .axis.y .tick { grid-column: 2; grid-row: 2; justify-content: flex-start; min-width: 0; padding-left: 38px; }
   .axis.y .slider { grid-column: 2; grid-row: 1; width: auto; height: auto; margin: 12px 0; touch-action: none; }
   .axis.y .bar { left: 38px; right: auto; width: 20px; top: 0; bottom: 0; height: auto; }
-  .axis.y .seg { left: 0; right: 0; }
+  .axis.y .seg { left: 0; right: 0; top: auto; }
   .axis.y .handle { left: -12px; right: -12px; width: auto; height: 44px; margin: 0; margin-bottom: -22px; top: auto; cursor: ns-resize; }
   .axis.y .handle::before { left: 8px; right: 8px; width: auto; top: 20px; bottom: auto; height: 5px; }
   .axis.y .mark, .axis.y .pct { transform: translateY(50%); }
