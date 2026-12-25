@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sg, the Connect Four benchmark</title>
+<style>
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; background: #111; color: #e6e6e6; font: 15px/1.4 'IBM Plex Mono', ui-monospace, monospace; }
+form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px; background: #222; }
+label { display: flex; align-items: center; gap: 8px; }
+input, button { box-sizing: border-box; font: inherit; font-size: 16px; min-height: 44px; padding: 6px 12px; }
+#position { width: 9em; }
+#depth { width: 5em; }
+#say { flex-basis: 100%; }
+textarea { flex: 1; font: inherit; background: #111; color: #9f9; border: 0; padding: 12px; resize: none; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<form autocomplete="off">
+  <label>sg <input id="position" value="444" inputmode="numeric" maxlength="41" aria-label="Moves so far, as column numbers"></label>
+  <label>depth <input id="depth" value="22" type="number" min="1" max="42"></label>
+  <button id="go">Run it</button>
+  <span id="say" role="status">444 means three pieces in the middle column.</span>
+</form>
+<textarea id="out" readonly aria-label="What the program prints"></textarea>
+<script>
+{
+  const $ = (id) => document.getElementById(id), say = (s) => { $('say').textContent = s; };
+  let worker;
+  const stop = (s) => { worker?.terminate(); worker = null; $('go').textContent = 'Run it'; say(s); };
+  // The moves must fit the board, and nobody may have won yet
+  const wrong = (moves) => {
+    if (!/^[1-7]*$/.test(moves)) return 'Use the column numbers 1 to 7.';
+    const cols = Array.from({length: 7}, () => []);
+    for (let i = 0; i < moves.length; i++) {
+      const x = moves[i] - 1, y = cols[x].length, me = i % 2;
+      if (y > 5) return `Column ${x + 1} holds six pieces.`;
+      cols[x].push(me);
+      for (const [dx, dy] of [[0, 1], [1, 0], [1, 1], [1, -1]]) {
+        let n = 1;
+        for (const d of [1, -1]) for (let k = 1; cols[x + d * k * dx]?.[y + d * k * dy] === me; k++) n++;
+        if (n > 3) return `That game is over after ${i + 1} moves.`;
+      }
+    }
+  };
+  document.querySelector('form').onsubmit = (e) => {
+    e.preventDefault();
+    if (worker) return stop('Stopped.');
+    const position = $('position').value.trim(), depth = Number($('depth').value), no = wrong(position);
+    if (no) return say(no);
+    $('out').value = `sg ${position} ${depth}\n`; $('go').textContent = 'Stop'; say('Thinking.');
+    worker = new Worker('sg.js');
+    worker.onmessage = ({data}) => {
+      if (data.line !== undefined) { $('out').value += data.line + '\n'; $('out').scrollTop = $('out').scrollHeight; }
+      if (data.done) stop('Done. The last line is the speed: thousands of positions a second.');
+      if (data.error) stop('This browser stopped the program.');
+    };
+    worker.onerror = () => stop('This browser stopped the program.');
+    worker.postMessage({position, depth});
+  };
+}
+</script>
+</body>
+</html>

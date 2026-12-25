@@ -54,6 +54,14 @@ The search, the opening book, the strengths and the messages are his. Around the
 
 ## Whose computer thinks fastest?
 
+His benchmark is the search again in C, with the whole board packed into two numbers. This is that C program, running in the page.
+
+<Program src="sg" name="sg" height={560} />
+
+Type a position as column numbers and say how many moves to look ahead. It scores each column for the player to move, higher is better, and ends with its speed. Each step deeper takes longer.
+
+In the family contest it looked 39 moves ahead and filled a table of 2 GB. In the page the table is 64 MB, so do not hold your breath for 39.
+
 Seconds to finish `sg 444 39` in June 2022. Lower is better.
 
 | Machine | Seconds |
@@ -67,5 +75,7 @@ Seconds to finish `sg 444 39` in June 2022. Lower is better.
 ## What we have, and what we are still looking for
 
 **Found:** His web versions from 2020, the C code of the benchmark, a screenshot of the first version and his notes.
+
+**The C code:** [sg.c](pathname:///programs/sg/source/sg.c) is his search, and [game.c](pathname:///programs/sg/source/game.c) is the board, after John Tromp's Fhourstones benchmark.
 
 **Still looking for:** The very first page of December 2019, the 2020 Python server, and the newer engines.
