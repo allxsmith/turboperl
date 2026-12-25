@@ -4,104 +4,129 @@
   const X = window.MAXX, D = X.disk, {h} = X;
   const stop = (m) => { throw new X.Oops(m); };
 
-  // ---- calculator ----
+  // ---- calculator: it works at once, without waiting for the rest of the sum, so 2 + 3 * 4 is 20 ----
   X.calculator = () => new Promise((done) => {
-    let shown = '0', acc = null, op = null, fresh = true, mem = 0;
-    const face = h('output', {class: 'face', tabindex: 0, 'data-focus': true, 'aria-label': 'Result'}, '0'), tape = h('p', {class: 'tape'}, '\u00a0');
-    const neat = (n) => (Number.isFinite(n) ? String(Number(n.toPrecision(12))) : 'Error');
-    const DO = {'+': (a, b) => a + b, '-': (a, b) => a - b, '*': (a, b) => a * b, '/': (a, b) => a / b};
-    const paint = () => { face.textContent = shown; tape.textContent = (op ? `${neat(acc)} ${op.replace('*', '×').replace('/', '÷')}` : '\u00a0') + (mem ? `   M ${neat(mem)}` : ''); };
-    const press = (k) => {
-      if (shown === 'Error' && k !== 'C') shown = '0';
-      if (/^[\d.]$/.test(k)) { if (fresh) { shown = '0'; fresh = false; } if (k === '.' && shown.includes('.')) return; if (shown.replace(/\D/g, '').length < 12) shown = shown === '0' && k !== '.' ? k : shown + k; }
-      else if (DO[k] || k === '=') { if (op && !(fresh && DO[k])) shown = neat(DO[op](acc, +shown)); if (DO[k]) { acc = +shown; op = k; } else { op = null; acc = null; } fresh = true; if (shown === 'Error') { op = null; acc = null; } }
-      else if (k === 'C') { shown = '0'; acc = null; op = null; fresh = true; }
-      else if (k === '±') shown = neat(-shown);
-      else if (k === '√') { shown = neat(Math.sqrt(+shown)); if (shown === 'NaN') shown = 'Error'; fresh = true; }
-      else if (k === '%') { shown = neat(op === '+' || op === '-' ? acc * +shown / 100 : +shown / 100); fresh = true; }
-      else if (k === '⌫') { shown = fresh || shown.length < 2 || /^-\d$/.test(shown) ? '0' : shown.slice(0, -1); }
-      else if (k === 'M+') { mem += +shown; fresh = true; } else if (k === 'MR') { shown = neat(mem); fresh = true; } else if (k === 'MC') mem = 0;
-      paint();
+    if (X.stack.some((x) => x.title === 'Calculator')) { done(); return; }
+    let lines = [], typed = null, val = 0, acc = 0, op = null, given = false, mem = 0, decs = 3, wait = '';
+    const face = h('output', {class: 'face', tabindex: 0, 'data-focus': true, 'aria-label': 'Display'}), store = h('output', {'aria-label': 'Memory'});
+    const show = (n) => (!Number.isFinite(n) ? 'Error' : Math.abs(n) >= 1e13 ? n.toExponential(Math.min(decs, 9)) : n.toFixed(decs));
+    const DO = {'+': (a, b) => a + b, '-': (a, b) => a - b, '*': (a, b) => a * b, '/': (a, b) => a / b, '^': (a, b) => a ** b};
+    const F = [[['√', '√', Math.sqrt], ['sqr', 'SQR', (x) => x * x]], [['±', '±', (x) => -x], ['1/x', '1/X', (x) => 1 / x]], [['exp', 'EXP', Math.exp], ['ln', 'LN', Math.log]], [['sin', 'SIN', Math.sin], ['cos', 'COS', Math.cos]], [['10^x', '10^X', (x) => 10 ** x], ['log', 'LOG', Math.log10]], [['π', 'PI', () => Math.PI], ['atn', 'ATN', Math.atan]]];
+    const now = () => (typed === null ? val : +typed || 0);
+    const put = (n, tag = '', fresh = true) => { val = n; typed = null; const t = [show(n), tag]; if (fresh || !lines.length) lines.push(t); else lines[lines.length - 1] = t; };
+    const paint = () => {
+      const all = lines.length ? lines : [[show(0), '']];
+      if (typed !== null) all[all.length - 1] = [typed || '0', ''];
+      face.textContent = ['', '', '', ...all.map(([n, t]) => `${n}  ${t.padEnd(4)}`)].slice(-4).join('\n'); store.textContent = show(mem);
     };
-    const say = {'±': 'plus or minus', '√': 'square root', '⌫': 'backspace', '*': 'times', '/': 'divide by', '-': 'minus', '+': 'plus', '=': 'equals', C: 'clear', 'M+': 'add to memory', MR: 'recall memory', MC: 'clear memory', '%': 'percent'};
-    const pad = ['MC', 'MR', 'M+', '⌫', 'C', '±', '√', '%', '7', '8', '9', '/', '4', '5', '6', '*', '1', '2', '3', '-', '0', '.', '=', '+'];
-    const v = {title: 'Calculator', el: X.frame('Calculator', tape, face, h('div', {class: 'pad'}, pad.map((k) => h('button', {type: 'button', 'aria-label': say[k], class: /\d|\./.test(k) ? null : 'op', onclick: () => { press(k); face.focus(); }}, k.replace('*', '×').replace('/', '÷'))))),
-      help: 'Type the sum. Enter gives the answer, C clears it, Esc quits.', buttons: [X.back('Close')], closed: done,
-      keys: (k) => { const m = {Enter: '=', Backspace: '⌫', c: 'C', Delete: 'C', x: '*', ',': '.', n: '±', r: '√'}[k] || k; if (k === 'Escape') X.close(v); else if (pad.includes(m)) press(m); else return false; return true; }};
-    X.open(v);
+    const sum = (k) => { const v = now(); if (op && given) { put(v, '', false); put(DO[op](acc, v), k); } else put(v, k, false); acc = val; op = k === '=' ? null : k; given = false; };
+    const memory = (k) => { if (k === 'R') { put(mem); given = true; } else if (k === 'S') { const v = now(); put(mem); mem = v; given = true; } else if (k === 'C') mem = 0; else mem = DO[k](mem, now()); };
+    const say = () => X.say(wait === 'M' ? 'Memory: + - * / <R>ecall <S>wap <C>lear' : wait === 'D' ? 'Decimals: 0 to 9' : v.help);
+    const press = (k) => {
+      if (wait === 'M') { wait = ''; if (/^[-+*/RSC]$/.test(k)) memory(k); }
+      else if (wait === 'D') { wait = ''; if (/^\d$/.test(k)) { decs = +k; const n = now(); put(n, '', false); } }
+      else if (/^[\d.]$/.test(k)) {
+        if (typed === null) { if (given || lines.at(-1)?.[1]) lines.push(['', '']); typed = ''; given = true; }
+        if (!(k === '.' && typed.includes('.')) && typed.replace('.', '').length < 13) typed = typed === '0' && k !== '.' ? k : typed + k;
+        if (typed === '.') typed = '0.';
+      }
+      else if (DO[k] || k === '=') sum(k);
+      else if (/^F[1-6]s?$/.test(k)) { const [, tag, f] = F[k[1] - 1][k[2] ? 1 : 0], n = now(); if (typed !== null) put(n, '', false); put(f(n), tag); given = true; }
+      else if (k === 'CE') { if (given) { put(0, '', false); } } else if (k === 'C') { lines = []; typed = null; val = acc = 0; op = null; given = false; }
+      else if (k === '←') { if (typed !== null) typed = typed.slice(0, -1); } else wait = k;
+      if (!Number.isFinite(val)) { op = null; given = false; }
+      paint(); say();
+    };
+    const say2 = {'^': 'to the power of', '*': 'times', '/': 'divide by', '-': 'minus', '+': 'plus', '=': 'equals', D: 'number of decimals', C: 'clear', CE: 'clear entry', '←': 'backspace', M: 'memory', '.': 'point', '√': 'square root', sqr: 'squared', '±': 'plus or minus', '1/x': 'one over', 'π': 'pi', atn: 'arc tangent'};
+    const key = (k, label = k, c, f = () => press(k)) => h('button', {type: 'button', 'aria-label': say2[label], class: c, tabindex: -1, onclick: () => { f(); face.focus(); }}, label);
+    const M = (k, name) => h('button', {type: 'button', 'aria-label': `memory ${name}`, tabindex: -1, onclick: () => { wait = ''; memory(k); paint(); say(); face.focus(); }}, k);
+    const part = (title, ...kids) => h('div', null, h('h3', null, h('span', null, title)), ...kids);
+    const v = {title: 'Calculator', el: h('section', {class: 'calc', role: 'dialog', 'aria-label': 'Calculator'}, h('div', null, face, h('div', {class: 'parts'},
+      h('div', null, part('Functions', h('div', {class: 'fn'}, F.map(([a, b], i) => [h('span', null, `F${i + 1}`), key(`F${i + 1}`, a[0]), key(`F${i + 1}s`, b[0])]))), part('Memory', h('div', {class: 'mem'}, key('M'), M('R', 'recall'), M('S', 'swap'), M('C', 'clear'), M('+', 'plus'), M('-', 'minus'), M('*', 'times'), M('/', 'divide by'), store))),
+      part('Numeric', h('div', {class: 'pad'}, [...'^789*=456-/123'].map((k) => key(k)), key('+', '+', 'plus'), key('0', '0', 'zero'), key('.', '.', 'zero'), key('D'), key('C'), key('CE'), key('←', '←', 'zero')))))),
+      help: '<M>em: <R>ec <S>wap <C>lr   Register: <D>ecs <C>lr <E>ntry', buttons: [X.back('Exit')], closed: done,
+      keys: (k, e) => {
+        if (k === 'Escape') { if (wait) { wait = ''; say(); } else X.close(v); return true; }
+        const m = {Enter: '=', Backspace: '←', Delete: 'C', ',': '.', e: 'CE', E: 'CE'}[k] || (/^F[1-6]$/.test(k) ? k + (e?.shiftKey ? 's' : '') : k.length === 1 ? k.toUpperCase() : k);
+        if (!(/^[\d.+\-*/^=MDC←]$|^CE$|^F[1-6]s?$/.test(m) || (wait === 'M' && /^[RS]$/.test(m)))) return false;
+        press(m); return true;
+      }};
+    paint(); X.open(v);
   });
 
   // ---- calendar ----
   X.calendar = () => new Promise((done) => {
     let year = new Date().getFullYear();
-    const el = h('section', {class: 'sheet', 'aria-label': 'Calendar'}), box = h('div', {class: 'scroll year', tabindex: 0, 'data-focus': true}), title = h('p', {class: 'where'});
-    el.append(title, box);
-    const names = [...Array(12)].map((_, m) => new Date(2001, m, 1).toLocaleDateString('en-US', {month: 'long'}));
+    const prev = h('button', {type: 'button', onclick: () => step(-1)}), next = h('button', {type: 'button', onclick: () => step(1)}), title = h('b'), box = h('div', {class: 'scroll year', tabindex: 0, 'data-focus': true});
+    const names = [...Array(12)].map((_, m) => new Date(2001, m, 1).toLocaleDateString('en-US', {month: 'long'})), week = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const paint = () => {
       const now = new Date();
-      title.replaceChildren(h('b', null, String(year)));
+      prev.textContent = `${year - 1} ←`; title.textContent = year; next.textContent = `→ ${year + 1}`;
       box.setAttribute('aria-label', `Calendar for ${year}`);
       box.replaceChildren(...names.map((name, m) => {
         const first = new Date(year, m, 1); first.setFullYear(year);
         const days = new Date(year, m + 1, 0).getDate(), cells = [...Array(first.getDay()).fill(''), ...Array(days).keys()].map((x) => (x === '' ? '' : x + 1)), weeks = [];
         while (cells.length) weeks.push(cells.splice(0, 7));
-        return h('table', null, h('caption', null, name), h('thead', null, h('tr', null, ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((d) => h('th', {scope: 'col'}, d)))),
-          h('tbody', null, weeks.map((w) => h('tr', null, w.map((d) => { const today = d && year === now.getFullYear() && m === now.getMonth() && d === now.getDate(); return h('td', {class: today ? 'today' : null, 'aria-current': today ? 'date' : null}, String(d)); })))));
+        return h('div', null, h('table', null, h('caption', null, name), h('thead', null, h('tr', null, week.map((d) => h('th', {scope: 'col', abbr: d}, d[0])))),
+          h('tbody', null, weeks.map((w) => h('tr', null, w.map((d) => { const today = d && year === now.getFullYear() && m === now.getMonth() && d === now.getDate(); return h('td', {class: today ? 'today' : null, 'aria-current': today ? 'date' : null}, String(d)); }))))));
       }));
     };
-    const step = (n) => { year = Math.max(100, Math.min(9999, year + n)); paint(); X.say(String(year)); };
-    const v = {title: 'Calendar', full: true, el, help: '← and → turn the years. Esc goes back.', closed: done, buttons: [{key: '←', label: 'Year before', act: () => step(-1)}, {key: '→', label: 'Year after', act: () => step(1)}, X.back()],
+    const step = (n) => { year = Math.max(100, Math.min(9998, year + n)); paint(); };
+    const v = {title: 'Calendar', full: true, el: h('section', {class: 'sheet calendar', 'aria-label': 'Calendar'}, h('div', {class: 'top'}, prev, title, next), box), help: '', closed: done, buttons: [{key: '←', label: 'Year before', act: () => step(-1)}, {key: '→', label: 'Year after', act: () => step(1)}, X.back()],
       keys: (k) => { if (k === 'ArrowLeft') step(-1); else if (k === 'ArrowRight') step(1); else if (k === 'Escape') X.close(v); else return false; return true; }};
     paint(); X.open(v);
+    const today = box.querySelector('.today'); if (today && box.scrollHeight > box.clientHeight + 8) today.closest('table').scrollIntoView?.({block: 'nearest'});
   });
 
   // ---- hex editor ----
   const hex = (n, w = 2) => n.toString(16).toUpperCase().padStart(w, '0');
   X.hexEdit = (path) => {
     const g = D.get(path), full = D.path(g.drive, g.parts), data = [...(g.node?.b || '')].map((c) => c.charCodeAt(0));
-    if (!data.length) stop('That file is empty, so there are no bytes to edit.');
+    if (!data.length) stop('That file is empty, so there are no bytes to edit');
     return new Promise((done) => {
-    const cols = window.matchMedia?.('(max-width: 760px)').matches ? 8 : 16, size = cols * 16;
+    const wide = window.innerWidth || 1000, cols = wide <= 760 ? 8 : wide <= 880 ? 16 : 24, size = cols * 20, undo = [];
     let at = 0, pane = 'hex', half = 0, dirty = false, last = '';
-    const grid = h('div', {class: 'hexes', tabindex: 0, 'data-focus': true, role: 'application', 'aria-label': `The bytes of ${g.name}`}), one = h('input', {id: 'byte', type: 'text', maxlength: 2, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false'}), head = h('p', {class: 'where'});
+    const grid = h('div', {class: 'hexes', tabindex: 0, 'data-focus': true, role: 'application', 'aria-label': `The bytes of ${g.name}`}), one = h('input', {id: 'byte', type: 'text', maxlength: 2, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false'}); one.setAttribute('aria-label', 'This byte');
+    const change = (i, b) => { undo.push([i, data[i]]); data[i] = b; dirty = true; };
     const see = (b) => (b === 32 ? '\u00a0' : b < 32 || b === 127 ? '·' : X.toText(String.fromCharCode(b)) || '·');
-    const tell = () => X.say(`Byte ${hex(at, 4)} is ${hex(data[at])}${data[at] > 32 && data[at] < 127 ? `, "${String.fromCharCode(data[at])}"` : ''}. F1 explains the keys.`);
+    const tell = () => X.say(`Offset: ${at}, hex ${at.toString(16)}${dirty ? '   changed' : ''}`);
     const paint = () => {
       const page = Math.floor(at / size) * size, rows = [];
       for (let r = page; r < Math.min(page + size, data.length); r += cols) {
         const cell = (i, p) => h('span', {class: i === at ? (p === pane ? 'cur' : 'also') : null, 'data-i': i, 'data-p': p}, i < data.length ? (p === 'hex' ? hex(data[i]) : see(data[i])) : p === 'hex' ? '  ' : ' ');
         const all = [...Array(cols).keys()].map((i) => r + i);
-        rows.push(h('div', null, h('b', null, hex(r, 4)), h('span', {class: 'hx'}, all.map((i) => cell(i, 'hex'))), h('span', {class: 'tx'}, all.map((i) => cell(i, 'text')))));
+        rows.push(h('div', null, h('span', {class: 'hx'}, [...Array(cols / 4).keys()].map((g4) => h('i', null, all.slice(g4 * 4, g4 * 4 + 4).map((i) => cell(i, 'hex'))))), h('span', {class: 'tx'}, all.map((i) => cell(i, 'text')))));
       }
       grid.replaceChildren(...rows); one.value = hex(data[at]);
-      head.replaceChildren(h('b', null, full), h('span', null, `Page ${Math.floor(at / size) + 1} of ${Math.ceil(data.length / size)}`), h('span', null, dirty ? 'Changed' : `${X.commas(data.length)} bytes`));
     };
     const go = (n) => { at = Math.max(0, Math.min(data.length - 1, n)); half = 0; paint(); tell(); };
     grid.addEventListener('click', (e) => { const s = e.target.closest('[data-i]'); if (s && +s.dataset.i < data.length) { pane = s.dataset.p; go(+s.dataset.i); } });
-    one.addEventListener('input', () => { if (/^[0-9a-f]{2}$/i.test(one.value)) { data[at] = parseInt(one.value, 16); dirty = true; if (at < data.length - 1) at++; paint(); one.select(); tell(); } });
+    one.addEventListener('input', () => { if (/^[0-9a-f]{2}$/i.test(one.value)) { change(at, parseInt(one.value, 16)); if (at < data.length - 1) at++; paint(); one.select(); tell(); } });
     const save = () => X.attempt(() => { D.write(full, data.map((c) => String.fromCharCode(c)).join('')); dirty = false; X.fileSaved(full); return true; });
     const search = async (again) => {
-      if (!again || !last) { const s = await X.ask({title: 'Search', label: 'Bytes to find, like 1A DF 3 "yellow" 0D 0A', value: last}); if (!s) return; last = s; }
+      if (!again || !last) { const s = await X.ask({title: 'Search', label: 'Enter search string, like 1A DF "yellow" 0D 0A', value: last}); if (!s) return; last = s; }
       const want = []; let bad = false;
       for (const m of last.match(/"[^"]*"|\S+/g) || []) { if (m[0] === '"') want.push(...X.toBytes(m.replace(/"/g, '')).split('').map((c) => c.charCodeAt(0))); else if (/^[0-9a-f]{1,2}$/i.test(m)) want.push(parseInt(m, 16)); else bad = true; }
-      if (bad || !want.length) { X.beep(); X.say('Write bytes as hex, and words in "quotes".'); return; }
-      for (let k = 1; k <= data.length; k++) { const s = (at + k) % data.length; if (want.every((b, i) => data[s + i] === b)) { go(s); X.say(`Found at ${hex(s, 4)}.`); return; } }
-      X.beep(); X.say('Not found.');
+      if (bad || !want.length) { X.beep(); X.say('Write bytes in hex, and words in "quotes"'); return; }
+      for (let k = 1; k <= data.length; k++) { const s = (at + k) % data.length; if (want.every((b, i) => data[s + i] === b)) { go(s); return; } }
+      X.beep(); X.say('Not found');
     };
-    const ask = async () => { if (!dirty) { X.close(v); return; } const a = await X.letters('Save', 'Save changes (yn)?', [{key: 'Y', label: 'Yes', value: 'y'}, {key: 'N', label: 'No', value: 'n'}], 'y'); if (a === 'n' || (a === 'y' && save())) X.close(v); };
-    const other = () => { pane = pane === 'hex' ? 'text' : 'hex'; half = 0; paint(); X.focus(); X.say(pane === 'hex' ? 'Editing the hex side.' : 'Editing the text side.'); };
-    const v = {title: 'Hex editor', full: true, el: h('section', {class: 'sheet', 'aria-label': 'Hex editor'}, head, h('div', {class: 'scroll'}, grid), h('p', {class: 'byte'}, h('label', {for: 'byte'}, 'This byte'), one)), help: 'Type to change bytes. Tab goes to the other side. Enter saves and leaves, Esc leaves without saving.', closed: done,
-      buttons: [{key: 'Enter', label: 'Save and leave', class: 'main', act: () => { if (!dirty || save()) X.close(v); }}, {key: 'F2', label: 'Search', act: () => search()}, {key: 'F3', label: 'Search again', act: () => search(true)}, {key: 'Tab', label: 'Other side', act: other}, {key: 'PgUp', label: 'Page back', act: () => go(at - size)}, {key: 'PgDn', label: 'Next page', act: () => go(at + size)}, {key: 'F10', label: 'Leave', act: ask}, X.back('Leave without saving')],
+    const back = () => { const u = undo.pop(); if (!u) { X.beep(); return; } data[u[0]] = u[1]; dirty = undo.length > 0; go(u[0]); };
+    const ask = async () => { if (!dirty) { X.close(v); return; } const a = await X.letters('Save', `Save changes to ${g.name}?`, [{key: 'Y', label: 'Yes', value: 'y'}, {key: 'N', label: 'No', value: 'n'}], 'y'); if (a === 'n' || (a === 'y' && save())) X.close(v); };
+    const other = () => { pane = pane === 'hex' ? 'text' : 'hex'; half = 0; paint(); X.focus(); X.say(pane === 'hex' ? 'typing in hex' : 'typing in text'); };
+    const explain = () => X.tell('Hex editor', 'The left side shows each byte as two hex digits, the right side as a character. Type on either side to change it.\n\nArrows, PgUp, PgDn, Home and End move. Tab changes sides.\nF2 searches: hex digits with spaces, and words in quotes, like 1A DF 3 "yellow" 0D 0A. F3 searches again.\nF9 takes back the last change. Enter saves and leaves. F10 asks first. Esc leaves without saving.');
+    const v = {title: 'Hex editor', head: ['File', g.name], full: true, el: h('section', {class: 'sheet', 'aria-label': 'Hex editor'}, h('div', {class: 'scroll'}, grid), h('p', {class: 'byte'}, h('label', {for: 'byte'}, 'This byte'), one)), help: 'Offset: 0, hex 0', closed: done,
+      buttons: [{key: 'F1', label: 'Help', act: explain}, {key: 'F2', label: 'Search', act: () => search()}, {key: 'F3', label: 'Repeat', act: () => search(true)}, {key: 'F9', label: 'Undo', act: back}, {key: 'F10', label: 'Quit', act: ask}, {key: '◄┘', label: 'Save', say: 'Save and leave', act: () => { if (!dirty || save()) X.close(v); }}, {key: 'Tab', label: 'other side', act: other}, {key: 'PgUp', label: 'page', say: 'Page back', act: () => go(at - size)}, {key: 'PgDn', label: 'page', say: 'Next page', act: () => go(at + size)}],
       keys: (k, e) => {
         const field = e?.target === one;
-        if (k === 'Escape') X.close(v); else if (k === 'Enter') v.buttons[0].act(); else if (k === 'F2') search(); else if (k === 'F3') search(true); else if (k === 'F10') ask();
-        else if (k === 'F1') X.tell('Hex editor', 'The left side shows each byte as two hex digits, the right side as a character.\n\nArrows, PgUp, PgDn, Home and End move. Tab changes sides.\nF2 searches: hex digits with spaces, and words in quotes, like 1A DF 3 "yellow" 0D 0A. F3 searches again.\nEnter saves and leaves. Esc leaves without saving. F10 asks first.');
+        if (k === 'Escape') X.close(v); else if (k === 'Enter') v.buttons[5].act(); else if (k === 'F9') back(); else if (k === 'F2') search(); else if (k === 'F3') search(true); else if (k === 'F10') ask();
+        else if (k === 'F1') explain();
         else if (field) return false;
         else if (k === 'Tab' && !e?.shiftKey) other();
         else if (k === 'ArrowRight') go(at + 1); else if (k === 'ArrowLeft') go(at - 1); else if (k === 'ArrowDown') { if (at + cols < data.length) go(at + cols); } else if (k === 'ArrowUp') { if (at >= cols) go(at - cols); }
         else if (k === 'PageDown') go(at + size); else if (k === 'PageUp') go(at - size); else if (k === 'Home') go(0); else if (k === 'End') go(data.length - 1);
-        else if (pane === 'hex' && /^[0-9a-f]$/i.test(k)) { const n = parseInt(k, 16); data[at] = half ? (data[at] & 0xf0) | n : (n << 4) | (data[at] & 15); dirty = true; if (half) go(at + 1); else { half = 1; paint(); } }
-        else if (pane === 'text' && k.length === 1) { data[at] = X.toBytes(k).charCodeAt(0); dirty = true; go(at + 1); }
+        else if (pane === 'hex' && /^[0-9a-f]$/i.test(k)) { const n = parseInt(k, 16); change(at, half ? (data[at] & 0xf0) | n : (n << 4) | (data[at] & 15)); if (half) go(at + 1); else { half = 1; paint(); } }
+        else if (pane === 'text' && k.length === 1) { change(at, X.toBytes(k).charCodeAt(0)); go(at + 1); }
         else return false;
         return true;
       }};
@@ -110,68 +135,107 @@
   };
 
   // ---- printing, on paper that scrolls out in the window ----
+  // His printer files hold a name on one line and the codes on the next, like <27>E.
   let printer = 'AUTOMAXX.PDF';
-  const readPrinter = (name) => X.toText(D.read(`C:\\MAXX\\${name}`)).split('\n').filter((l) => l.trim() && !l.trim().startsWith(';')).map((l) => { const i = l.lastIndexOf(','); return {label: l.slice(0, i).trim(), codes: l.slice(i + 1).trim().replace(/\s+/g, ' ')}; }).filter((o) => o.label && /^\d+( \d+)*$/.test(o.codes)).slice(0, 9);
-  const CODES = {'27 69': {bold: true}, '27 70': {bold: false}, 15: {small: true}, 18: {small: false}, '27 87 49': {wide: true}, '27 87 48': {wide: false}, '27 40 115 51 66': {bold: true}, '27 40 115 48 66': {bold: false}, '27 38 107 50 83': {small: true}, '27 38 107 48 83': {small: false}, '27 64': 'reset'};
-  X.printFile = (path) => {
-    const g = D.get(path); if (!X.isText(g.node.b)) stop(`${g.name} is not a text file, and the printer would only make a mess of it.`);
-    const lines = X.toText(g.node.b).replace(/\n$/, '').split('\n');
-    let opts = [], on = {}, at = 0, row = 0, sheet = 1, timer = null, set = {page: 0, left: 0, tab: 8, port: 1};
-    const paper = h('div', {class: 'paper', tabindex: 0, 'data-focus': true, role: 'log', 'aria-label': 'The paper coming out of the printer'}), box = h('div', {class: 'printer'}), info = h('p', {class: 'where'});
-    const load = (name) => { try { opts = readPrinter(name); printer = name; } catch { opts = []; X.beep(); X.say('Could not open file.'); } paint(); };
-    const paint = () => {
-      info.replaceChildren(h('b', null, g.name), h('span', null, `Setup ${printer}`), h('span', null, `Page length ${set.page || 'off'}`), h('span', null, `Left margin ${set.left}`), h('span', null, `Tab width ${set.tab}`), h('span', null, `Lpt${set.port}`), h('span', null, timer ? `Printing page ${sheet}` : at && at < lines.length ? 'Suspended' : at ? 'Done' : 'Ready'));
-      box.replaceChildren(...opts.map((o, i) => h('button', {type: 'button', title: `Sends ${o.codes}`, onclick: () => { send(o); paper.focus(); }}, h('b', null, String(i + 1)), ` ${o.label}`)));
+  X.readPrinter = (text) => {
+    const l = text.split('\n'), out = [];
+    for (let i = 0; i + 1 < l.length && out.length < 200; i++) if (l[i].trim() && !/^<\d+>/.test(l[i]) && /^<\d+>/.test(l[i + 1])) out.push({label: l[i].trim(), codes: l[++i].trim()});
+    return out;
+  };
+  const CODES = {'<27>M': {small: true}, '<27>P': {small: false}, '<15>': {small: true}, '<18>': {small: false}, '<27>x<1>': {draft: false}, '<27>x<0>': {draft: true}, '<27>W<1>': {wide: true}, '<27>W<0>': {wide: false}, '<27>E': {bold: true}, '<27>F': {bold: false}, '<27>G': {bold: true}, '<27>H': {bold: false},
+    '<27>-<1>': {under: true}, '<27>-<0>': {under: false}, '<27>4': {italic: true}, '<27>5': {italic: false}, '<27>p<1>': {prop: true}, '<27>p<0>': {prop: false}, '<10>': 'line', '<12>': 'page', '<27>@': 'reset'};
+  const laser = (c) => { // what the letters after a laser printer's codes ask for
+    if (c === '<27>E') return 'reset'; if (CODES[c] === 'page') return 'page';
+    const on = {}, num = (l) => new RegExp(`(-?[\\d.]+)${l}`, 'i').exec(c.replace(/<27>&l\S*?O/i, ''))?.[1];
+    if (/<27>\(s/.test(c)) { if (num('b') != null) on.bold = +num('b') > 0; if (num('h') != null) on.small = +num('h') > 14; if (num('v') != null) { on.small = +num('v') < 10; on.wide = +num('v') > 13; } const ps = /\(s([01])P/i.exec(c); if (ps) on.prop = ps[1] === '1'; const s = /v([01])s/i.exec(c); if (s) on.italic = s[1] === '1'; }
+    if (/&k0S/.test(c)) on.small = false; if (/&k2/.test(c)) on.small = true; if (/&dD/.test(c)) on.under = true; if (/&d@/.test(c)) on.under = false;
+    return Object.keys(on).length ? on : null;
+  };
+  X.printText = (name, text, start = true) => {
+    const lines = text.replace(/\n$/, '').split('\n');
+    let opts = [], on = {}, at = 0, row = 0, sheet = 1, timer = null, set = {page: 0, left: 0, tab: 8, port: 1}, menu = 0;
+    const paper = h('div', {class: 'paper', tabindex: 0, 'data-focus': true, role: 'log', 'aria-label': 'The paper coming out of the printer'}), box = h('div', {class: 'printer', role: 'group', 'aria-label': 'Print menu'});
+    const load = (n) => { try { opts = X.readPrinter(X.toText(D.read(`C:\\MAXX\\${n}`))); printer = n; if (!opts.length) { X.beep(); X.say('That file has no printer codes in it'); } } catch { opts = []; X.say('Could not open file'); } menu = 0; paint(); };
+    const go = (f, focus = true) => () => { f(); if (focus && X.top() === v) paper.focus(); };
+    const pages = () => Math.max(1, Math.ceil(opts.length / 5)), five = () => opts.slice(menu * 5, menu * 5 + 5), turn = (n) => { menu = (menu + n + pages()) % pages(); paint(); };
+    const row1 = (k, label, f) => h('button', {type: 'button', onclick: f}, `${k} ${label}`);
+    const paint = () => box.replaceChildren(
+      h('header', null, h('span', null, 'MENUs: ', h('button', {type: 'button', 'aria-label': 'The five before', onclick: go(() => turn(-1))}, '←'), ',', h('button', {type: 'button', 'aria-label': 'The next five', onclick: go(() => turn(1))}, '→')), h('span', null, `MENU ${menu + 1} of ${pages()}`)),
+      h('div', null, h('p', null, ` PDF file: ${X.split(printer)[0]}`), h('hr'), DO.map(([k, label, f]) => row1(k, label, go(f, k !== 'F5'))), five().map((o, i) => row1(`F${(i + 6) % 10}`, o.label, go(() => send(o)))), h('hr'), h('p', null, ` Print File: ${name}`), h('p', {class: 'state'}, timer ? ` printing page ${sheet}` : at && at < lines.length ? ' suspended' : at ? ' printed' : ' ready')),
+      ...SET.map(([k, label, f, value]) => h('button', {type: 'button', onclick: go(f)}, `<${k}>${label}: ${value()}`)));
+    const send = (o) => {
+      const hp = opts.some((x) => /<27>[(&]/.test(x.codes)), c = hp ? laser(o.codes) : CODES[o.codes];
+      if (c === 'reset') on = {}; else if (c === 'page') eject(); else if (c === 'line') paper.append(h('div', null, '\u00a0')); else if (c) Object.assign(on, c);
+      X.say(`${o.label} is sent to the printer${c ? '' : '. This paper doesn\'t show what it does'}`);
     };
-    const send = (o) => { const hp = opts.some((x) => x.codes.startsWith('27 40')), c = hp && o.codes === '27 69' ? 'reset' : CODES[o.codes]; if (c === 'reset') on = {}; else if (c) Object.assign(on, c); X.say(`Sent to the printer: ${o.label}.${c ? '' : ' This paper doesn\'t show what that one does.'}`); };
     const eject = () => { paper.append(h('hr')); row = 0; sheet++; };
     const line = () => {
-      if (at >= lines.length) { halt(); eject(); X.say(`${g.name} is printed.`); return; }
+      if (at >= lines.length) { halt(); eject(); X.say(`${name} is printed`); return; }
       let t = lines[at++];
       if (t.includes('\f')) { eject(); t = t.replace(/\f/g, ''); }
-      t = t.replace(/\t/g, () => ' '.repeat(set.tab));
+      let c = 0; t = [...t].map((x) => { const s = x === '\t' ? ' '.repeat(set.tab - c % set.tab) : x; c += s.length; return s; }).join('');
       paper.append(h('div', {class: Object.keys(on).filter((k) => on[k]).join(' ')}, ' '.repeat(set.left) + t || '\u00a0'));
-      if (++row >= (set.page || 56)) eject();
+      if (++row >= (set.page || 60)) eject();
       paper.scrollTop = paper.scrollHeight;
     };
     const halt = () => { clearInterval(timer); timer = null; paint(); };
     const begin = () => {
       if (timer) return;
       if (at >= lines.length) { at = 0; row = 0; sheet = 1; }
-      X.say('Printing. F2 suspends it.');
+      X.say('Printing');
       if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { while (at < lines.length) line(); line(); return; }
       timer = setInterval(line, 70); paint();
     };
-    const number = async (k, title, label, min, max) => { const s = await X.ask({title, label, value: String(set[k]), max: 3}); if (s === null) return; if (!/^\d+$/.test(s) || +s < min || +s > max) { X.beep(); X.say(`A number from ${min} to ${max}, please.`); return; } set[k] = +s; paint(); };
-    const v = {title: 'Print', full: true, el: h('section', {class: 'sheet', 'aria-label': 'Print'}, info, box, paper), help: 'F1 starts printing. The numbers send printer codes first.', closed: () => clearInterval(timer),
-      buttons: [{key: 'F1', label: 'Begin', class: 'main', act: begin}, {key: 'F2', label: 'Suspend', act: () => { halt(); X.say('Suspended. F1 goes on.'); }}, {key: 'F3', label: 'Cancel', act: () => { at = lines.length; halt(); at = 0; row = 0; sheet = 1; paper.append(h('hr')); paint(); X.say('Cancelled.'); }}, {key: 'F4', label: 'Reset', act: () => { on = {}; set = {page: 0, left: 0, tab: 8, port: 1}; paint(); X.say('The printer is as it was when switched on.'); }},
-        {key: 'F5', label: 'Load setup', act: async () => { const all = D.live(D.dir('C', ['MAXX']) || {c: []}).filter((n) => X.matches('*.PDF', n.n)); if (!all.length) { X.beep(); X.say('There are no printer setup files in C:\\MAXX.'); return; } const o = await X.choose({title: 'Printer setup', options: all.map((n) => ({label: n.n, help: 'A printer definition file.'}))}); if (o) { load(o.label); X.say(`${o.label} is loaded.`); } }},
-        {key: 'P', label: 'Page length', act: () => number('page', 'Page length', 'Lines on a page. 0 leaves it to the printer.', 0, 200)}, {key: 'L', label: 'Left margin', act: () => number('left', 'Left margin', 'Spaces before each line', 0, 60)}, {key: 'T', label: 'Tab width', act: () => number('tab', 'Tab width', 'Spaces for each tab', 1, 40)}, {key: 'D', label: 'Device', act: () => { set.port = set.port % 3 + 1; paint(); X.say(`Printing goes to Lpt${set.port}. All three lead to this window.`); }}, X.back()],
-      keys: (k) => { if (k === 'Escape') { X.close(v); return true; } if (/^[1-9]$/.test(k)) { if (opts[k - 1]) send(opts[k - 1]); return true; } const b = v.buttons.find((x) => x.key.toLowerCase() === k.toLowerCase()); if (!b) return false; b.act(); return true; }};
-    load(printer); X.open(v);
+    const cancel = () => { halt(); if (at) paper.append(h('hr')); at = 0; row = 0; sheet = 1; paint(); X.say('Printing is cancelled'); };
+    const change = async () => {
+      const all = D.live(D.dir('C', ['MAXX']) || {c: []}).filter((n) => X.matches('*.PDF', n.n)); if (!all.length) { X.beep(); X.say('There are no .PDF files in C:\\MAXX'); return; }
+      const o = await X.choose({title: 'PDF files', options: all.map((n) => ({label: n.n, help: 'printer definition file'}))}); if (o) { load(o.label); if (opts.length) X.say(`${o.label} is loaded`); }
+    };
+    const number = async (k, title, label, min, max) => { const s = await X.ask({title, label, value: String(set[k]), max: 3}); if (s === null) return; if (!/^\d+$/.test(s) || +s < min || +s > max) { X.beep(); X.say(`Enter a number from ${min} to ${max}`); return; } set[k] = +s; paint(); };
+    const DO = [['F1', 'BEGIN/RESUME printing', begin], ['F2', 'SUSPEND printing', () => { if (timer) { halt(); X.say('Suspended. F1 goes on'); } }], ['F3', 'CANCEL printing', cancel], ['F4', 'RESET to power-up', () => { on = {}; set = {page: 0, left: 0, tab: 8, port: 1}; paint(); X.say('The printer is reset'); }], ['F5', 'LOAD PDF file', change]];
+    const pad = (n) => String(n).padStart(3);
+    const SET = [['P', 'age length', () => number('page', 'Page length', 'Enter lines on a page (0 is up to the printer)', 0, 200), () => `${pad(set.page)} lines`], ['L', 'eft margin', () => number('left', 'Left margin', 'Enter left margin', 0, 60), () => `${pad(set.left)} chars`],
+      ['T', 'ab width  ', () => number('tab', 'Tab width', 'Enter tab width', 1, 40), () => `${pad(set.tab)} chars`], ['D', 'evice     ', () => { set.port = set.port % 3 + 1; paint(); X.say(`Lpt${set.port} leads to this window too`); }, () => `Lpt${set.port}`]];
+    const v = {title: 'Print', head: ['PRINT', name], full: true, el: h('section', {class: 'sheet printing', 'aria-label': 'Print'}, paper, box), help: 'F1 prints on the paper here, not on your own printer', closed: () => clearInterval(timer), buttons: [X.back('Quit')],
+      keys: (k) => {
+        if (k === 'Escape') X.close(v); else if (k === 'ArrowLeft') turn(-1); else if (k === 'ArrowRight') turn(1);
+        else if (/^F([1-9]|10)$/.test(k)) { const n = +k.slice(1); if (n < 6) DO[n - 1][2](); else if (five()[n - 6]) send(five()[n - 6]); }
+        else { const s = SET.find((x) => x[0] === k.toUpperCase()); if (!s) return false; s[2](); }
+        return true;
+      }};
+    load(printer); X.open(v); if (start) begin();
   };
+  X.printFile = (path) => { const g = D.get(path); if (!X.isText(g.node.b)) stop(`${g.name} is not a text file, so the printer can't print it`); X.printText(g.name, X.toText(g.node.b), false); };
 
-  // ---- attributes, date and time, encryption ----
+  // ---- Props: attributes, date, time and stamp, kept with Go. Encrypt works at once ----
   const utilities = async (f) => {
-    const l = f.chosen(), o = await X.choose({title: `Utilities for ${f.words(l)}`, options: [{key: 'A', label: 'Attribute', help: 'Read-only, hidden, system and archive.'}, {key: 'D', label: 'Date & time', help: 'Change the date and time stamp.'}, {key: 'E', label: 'Encrypt', help: 'Scramble files with a key. The same key again puts them right.'}]});
-    if (o?.key === 'A') {
-      const NAMES = {R: 'Read-only', H: 'Hidden', S: 'System', A: 'Archive'}, now = l[0].node.a || '';
-      const boxes = Object.entries(NAMES).map(([k, n], i) => { const b = h('input', {type: 'checkbox', name: k, 'data-focus': i === 0}); b.checked = now.includes(k); return h('p', {class: 'tick'}, h('label', null, b, ` ${n}`)); });
-      const go = () => { const a = boxes.map((p) => p.querySelector('input')).filter((b) => b.checked).map((b) => b.name).join(''); l.forEach((r) => { r.node.a = a; }); D.save(); X.close(v); f.again(l[0].name, 'The attributes are set.'); };
-      const v = {title: 'Attribute', el: X.frame('Attribute', h('div', {class: 'words'}, boxes)), help: `For ${f.words(l)}. Read-only files can't be changed or erased.`, buttons: [{key: 'F10', label: 'Set', class: 'main', act: go}, X.back('Cancel')], keys: (k) => { if (k === 'F10' || k === 'Enter') go(); else if (k === 'Escape') X.close(v); else return false; return true; }};
-      X.open(v);
-    } else if (o?.key === 'D') {
-      const s = await X.ask({title: 'Date & time', label: 'Year-month-day hour:minute', value: l[0].node.t.replace('T', ' '), max: 16});
-      if (s === null) return;
-      const m = /^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})$/.exec(s.trim()), d = m && new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5]);
-      if (!m || d.getMonth() !== m[2] - 1 || +m[4] > 23 || +m[5] > 59 || +m[1] < 1980) stop('Write it like 1990-11-10 03:41. DOS starts in 1980.');
-      l.forEach((r) => { r.node.t = X.now(d); }); D.save(); f.again(l[0].name, 'The date and time are set.');
-    } else if (o?.key === 'E') {
-      const key = await X.ask({title: 'Encrypt', label: 'Enter key> up to 56 characters', max: 56});
-      if (!key) return;
-      let n = 0;
-      for (const r of l) { D.write(f.path(r.name), X.scramble(r.node.b, key), {t: r.node.t}); n++; X.fileSaved(f.path(r.name)); }
-      f.again(l[0].name, `${n} file${n === 1 ? '' : 's'} run through the key. The same key again puts ${n === 1 ? 'it' : 'them'} back. It's only for show, so don't trust it with real secrets.`);
+    const l = f.chosen(), set = {}; let at = 0;
+    for (;;) {
+      const o = await X.choose({title: 'Props', at, options: [{key: 'A', label: 'Attributes', help: 'modify file(s) attributes'}, {key: 'D', label: 'Date', help: 'modify file(s) creation date'}, {key: 'T', label: 'Time', help: 'modify file(s) creation time'}, {key: 'S', label: 'Stamp', help: 'stamp file(s) with the current time and date'}, {key: 'E', label: 'Encryt', help: 'encrypt or decrypt file(s)'}, {key: 'G', label: 'Go', help: 'make the changes'}]});
+      if (!o) return;
+      at = 5;
+      const was = l[0].node, bad = (m) => { X.beep(); X.say(m); at = 'ADTSEG'.indexOf(o.key); return new Promise((r) => setTimeout(r, 1600)); };
+      if (o.key === 'A') {
+        const s = await X.ask({title: 'Attributes', label: 'Enter attributes [rhsa.]', value: set.a ?? [...'RHSA'].map((x) => ((was.a || '').includes(x) ? x.toLowerCase() : '.')).join(''), max: 4});
+        if (s !== null) { if (/^[rhsa.]{0,4}$/i.test(s)) set.a = s; else await bad('Use the letters r, h, s and a, and . for none'); }
+      } else if (o.key === 'D') {
+        const s = await X.ask({title: 'Date', label: 'Enter date mm-dd-yy', value: set.d ?? `${was.t.slice(5, 7)}-${was.t.slice(8, 10)}-${was.t.slice(2, 4)}`, max: 10});
+        const m = /^(\d{1,2})[-/](\d{1,2})[-/](\d{2}|\d{4})$/.exec(s?.trim() || ''), y = m && (m[3].length === 4 ? +m[3] : +m[3] + (+m[3] < 80 ? 2000 : 1900)), d = m && new Date(y, m[1] - 1, +m[2]);
+        if (s !== null) { if (m && d.getMonth() === m[1] - 1 && y >= 1980) set.d = X.showDate(X.now(d)), set.day = X.now(d).slice(0, 10); else await bad('Write it like 11-10-90. DOS starts in 1980'); }
+      } else if (o.key === 'T') {
+        const s = await X.ask({title: 'Time', label: 'Enter time hh:mm:ss', value: set.h ?? `${was.t.slice(11, 16)}:00`, max: 8}), m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(s?.trim() || '');
+        if (s !== null) { if (m && +m[1] < 24 && +m[2] < 60) set.h = `${m[1].padStart(2, '0')}:${m[2]}:${m[3] || '00'}`; else await bad('Write it like 03:41:00'); }
+      } else if (o.key === 'S') { const n = X.now(); set.day = n.slice(0, 10); set.d = X.showDate(n); set.h = `${n.slice(11, 16)}:00`; }
+      else if (o.key === 'G') {
+        if (!Object.keys(set).length) return;
+        l.forEach(({node}) => { if (set.a !== undefined) node.a = set.a.toUpperCase().replace(/\./g, ''); node.t = `${set.day || node.t.slice(0, 10)}T${set.h?.slice(0, 5) || node.t.slice(11, 16)}`; });
+        D.save(); f.again(l[0].name, `${f.words(l)} changed`); return;
+      } else {
+        const key = await X.ask({title: 'Encrypt', label: 'Enter key>', max: 56});
+        if (!key) continue;
+        for (const r of l) { D.write(f.path(r.name), X.scramble(r.node.b, key), {t: r.node.t}); X.fileSaved(f.path(r.name)); }
+        f.again(l[0].name, `${f.words(l)} run through the key. The same key again puts ${l.length === 1 ? 'it' : 'them'} back`); return;
+      }
     }
   };
 
@@ -238,12 +302,12 @@
     for (const e of X.unzip(D.read(from))) {
       if (e.name.endsWith('/')) continue;
       const n = X.fitName(e.name.split('/').pop()), p = D.join(to.drive, to.parts, n);
-      if (D.get(p).node && await X.letters('Unpack', `${n} is there already. Overwrite it (yn)? [n]`, [{key: 'Y', label: 'Yes', value: 'y'}, {key: 'N', label: 'No', value: 'n'}], 'n') !== 'y') { X.print(`  Skipping: ${n}`); continue; }
+      if (D.get(p).node && await X.letters('Unpack', `${n} is there already. Overwrite it?`, [{key: 'Y', label: 'Yes', value: 'y'}, {key: 'N', label: 'No', value: 'n'}], 'n') !== 'y') { X.print(`  Skipping: ${n}`); continue; }
       D.write(p, await e.read(), {t: e.t}); X.fileSaved(p); X.print(`  Unpacking: ${n}`);
     }
   };
   const zipTagged = async (f) => {
-    const l = f.chosen(), line = await X.ask({title: 'Zip', label: `PKZIP command line, for ${f.words(l)}`, value: `-a ${X.split(l[0].name)[0]}.ZIP`});
+    const l = f.chosen(), line = await X.ask({title: 'Zip', label: 'PKZIP', value: `-a ${X.split(l[0].name)[0]}.ZIP`});
     if (!line) return;
     const w = line.trim().split(/\s+/).filter((x) => !x.startsWith('-')); if (!w.length) stop('PKZIP needs a name for the ZIP file.');
     const name = X.cleanName(zipName(w[0]));
@@ -251,28 +315,36 @@
     try { D.write(f.path(name), await X.zip(l.map((r) => r.node))); } finally { document.getElementById('message').classList.remove('wait'); }
     f.again(name, `${name} is made.`);
     if (!X.config.erase) return;
-    if (await X.letters('Zip', `${f.words(l)} packed in ${name}. Erase the original${l.length === 1 ? '' : 's'} (yn)? [n]`, [{key: 'Y', label: 'Yes', value: 'y'}, {key: 'N', label: 'No', value: 'n'}], 'n') === 'y') { l.forEach((r) => D.erase(f.dir(), r.node)); f.again(name, 'Packed, and the originals are erased.'); }
+    if (await X.letters('Zip', `${name} is made. Erase the original file${l.length === 1 ? '' : 's'}?`, [{key: 'Y', label: 'Yes', value: 'y'}, {key: 'N', label: 'No', value: 'n'}], 'n') === 'y') { l.forEach((r) => D.erase(f.dir(), r.node)); f.again(name, 'Packed, and the originals are erased.'); }
   };
 
-  // ---- XDIR: a note for every file and directory ----
+  // ---- XtenDIR: a note for every file and directory ----
   X.xdir = () => new Promise((done) => {
-    const w = D.here(), all = D.live(D.dir(w.drive, w.parts)).slice().sort((a, b) => (!!b.c - !!a.c) || (a.n < b.n ? -1 : 1)), rows = [];
-    all.forEach((n, i) => { const id = `note-${i}`, input = h('input', {id, type: 'text', value: n.w || '', maxlength: 60, autocomplete: 'off', 'data-focus': i === 0, oninput: () => { if (input.value) n.w = input.value; else delete n.w; D.save(); }}); rows.push(input); });
-    const v = {title: 'Extended directory', full: true, el: h('section', {class: 'sheet', 'aria-label': 'Extended directory'}, h('p', {class: 'where'}, h('b', null, D.path(w.drive, w.parts))), h('div', {class: 'scroll notes'}, all.length ? all.map((n, i) => h('p', null, h('label', {for: `note-${i}`}, n.n, h('small', null, D.isDir(n) ? '<DIR>' : X.commas(D.size(n)))), rows[i])) : h('p', {class: 'empty'}, 'There is nothing in this directory to write notes about.'))),
-      help: 'Write a note about each file. The notes are kept as you type.', closed: done, buttons: [X.back('Done')],
-      keys: (k, e) => { const i = rows.indexOf(e?.target), to = (n) => rows[Math.max(0, Math.min(rows.length - 1, n))]?.focus(); if (k === 'Escape') X.close(v); else if (k === 'Enter' || k === 'ArrowDown') to(i + 1); else if (k === 'ArrowUp') to(i - 1); else if (k === 'F1') X.tell('XDIR', 'A note goes with its file when the file is moved or renamed. ↑ ↓ and Enter go from note to note, and Esc leaves.'); else return false; return true; }};
-    X.open(v);
+    const w = D.here(), all = D.live(D.dir(w.drive, w.parts)).slice().sort((a, b) => (!!b.c - !!a.c) || (a.n < b.n ? -1 : 1)), rows = [], about = h('dl', {class: 'about'});
+    const tell = (n) => {
+      const on = [['R', 'read only'], ['H', 'hidden'], ['S', 'system'], ['A', 'archive']].filter(([x]) => (n.a || '').includes(x)).map((x) => x[1]).join(', '), t = new Date(n.t);
+      about.replaceChildren(...[['name', n.n], ['size', D.isDir(n) ? 'directory' : `${D.size(n)} bytes`], ['attributes', on || 'none'], ['last updated', `${t.toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'})} at ${X.showTime(n.t).trim().replace(/([ap])$/, ' $1m')}`]].flatMap(([a, b]) => [h('dt', null, `${a}:`), h('dd', null, b)]));
+    };
+    all.forEach((n, i) => { const input = h('input', {id: `note-${i}`, type: 'text', value: n.w || '', maxlength: 60, autocomplete: 'off', 'data-focus': i === 0, onfocus: () => tell(n), oninput: () => { if (input.value) n.w = input.value; else delete n.w; D.save(); }}); rows.push(input); });
+    const help = () => X.tell('XDIR', 'Write a note about each file. The notes are kept as you type.\n\n↑ ↓ and Enter go from note to note. Esc leaves.\nA note goes with its file when the file is moved or renamed.');
+    const v = {title: 'Extended directory', head: ['Path', D.path(w.drive, w.parts)], full: true, el: h('section', {class: 'sheet xdir', 'aria-label': 'Extended directory'}, about, h('div', {class: 'scroll', tabindex: all.length ? null : 0}, all.length ? all.map((n, i) => h('p', null, h('label', {for: `note-${i}`}, n.n), rows[i])) : h('p', null, 'No files')), h('p', {class: 'made'}, 'XtenDIR  V1A   Copyright (C) 1986 The Computer Enhancement Group')),
+      help: '', closed: done, buttons: [{key: 'F1', label: 'Help', act: help}, X.back('Quit')],
+      keys: (k, e) => { const i = rows.indexOf(e?.target), to = (n) => rows[Math.max(0, Math.min(rows.length - 1, n))]?.focus(); if (k === 'Escape') X.close(v); else if (k === 'Enter' || k === 'ArrowDown') to(i + 1); else if (k === 'ArrowUp') to(i - 1); else if (k === 'F1') help(); else return false; return true; }};
+    if (all.length) tell(all[0]); X.open(v);
   });
 
   // ---- system information ----
   X.system = () => {
-    const c = X.config, n = navigator, ua = n.userAgent || '', yes = (b) => (b ? 'on' : 'off');
+    const c = X.config, n = navigator, ua = n.userAgent || '';
     const browser = /Firefox\/[\d]+/.exec(ua)?.[0] || /Edg\/[\d]+/.exec(ua)?.[0].replace('Edg', 'Edge') || /(CriOS|Chrome)\/[\d]+/.exec(ua)?.[0].replace('CriOS', 'Chrome') || (/Version\/([\d.]+).*Safari/.exec(ua) ? `Safari ${/Version\/([\d.]+)/.exec(ua)[1]}` : 'A web browser');
-    const rows = (l) => h('dl', null, l.map(([a, b]) => [h('dt', null, a), h('dd', null, String(b))]));
-    const files = (d) => { let k = 0; D.walk(d, (x) => { if (!D.isDir(x)) k++; }); return k; };
-    X.tell('System information', h('div', {class: 'words info'},
-      h('h3', null, 'This computer'), rows([['Browser', browser.replace('/', ' ')], ['Screen', `${screen.width} by ${screen.height}`], ['Window', `${innerWidth} by ${innerHeight}`], ['Processors', n.hardwareConcurrency || 'not told'], ['Pointer', window.matchMedia?.('(pointer: coarse)').matches ? 'finger' : 'mouse'], ['Kept in this browser', D.saved ? 'yes' : 'no'], ...D.drives().map((d) => [`Drive ${d}:`, `${X.commas(D.free(d))} of ${X.commas(D.total(d))} bytes free, ${files(d)} files`])]),
-      h('h3', null, 'AUTOMAXX'), rows([['Menu file', c.dat], ['Menus', X.menus.menus.length], ['Macros', Object.keys(X.macros).length], ['File manager', yes(c.files)], ['Erasing', yes(c.erase)], ['Way to DOS', yes(c.dos)], ['Quit', yes(c.quit)], ['Security mode', yes(c.secure)], ['Activity log', yes(c.log)], ['Dark screen after', c.blank >= 60 ? 'never' : `${c.blank} minutes`], ['DOS buffer', `${c.buffer} KB`], ['Starting order', c.sort]])));
+    const rows = (l) => h('dl', null, l.map(([a, b]) => [h('dt', null, `${a}:`), h('dd', null, String(b))])), all = D.drives();
+    const switches = [['color', D.state.look.mode !== 'bw'], ['quit', c.quit], ['DOS gateway', c.dos], ['file manager', c.files], ['erase', c.erase], ['eXec', c.dos], ['track', c.log], ['secure', c.secure]];
+    const v = {title: 'System information', full: true, el: h('section', {class: 'sheet info', 'aria-label': 'System information', tabindex: 0, 'data-focus': true},
+      h('section', null, h('h3', null, '< System Information >'), rows([['Browser', browser.replace('/', ' ')], ['Processors', n.hardwareConcurrency || 'not told'], [`${all.length} Logical Drives`, all.map((d) => `${d}:`).join(' ')], ...all.map((d) => [`Drive ${d}`, `${X.commas(D.free(d))} of ${X.commas(D.total(d))} bytes free`]), ['Screen', `${screen.width} by ${screen.height}, this window ${innerWidth} by ${innerHeight}`], ['Mouse', window.matchMedia?.('(pointer: coarse)').matches ? 'a finger' : 'present'], ['Kept in this browser', D.saved ? 'yes' : 'no']])),
+      h('section', null, h('h3', null, '< AUTOMAXX configuration >'), h('p', null, 'parameters:'), rows([['menu data path', c.dat], ['menus', X.menus.menus.length], ['macros', Object.keys(X.macros).length], ['sort', c.sort.toUpperCase()], ['screen save', c.blank >= 60 ? 'never' : `${c.blank} minute(s)`], ['search attribute', c.attr], ['DOS buffer', `${c.buffer}k`]]),
+        h('p', null, 'Switches:'), h('p', {class: 'switches'}, switches.map(([t, b], i) => [i > 0 && ' ♦ ', b ? h('b', null, t) : t])), h('p', {class: 'switches', style: 'text-align:right'}, h('b', null, 'enabled'), ' disabled'))),
+      help: 'Strike any key to continue', buttons: [X.back('continue')], keys: (k) => { if (/^(Tab|Shift|Arrow|Page)/.test(k)) return false; X.close(v); return true; }};
+    X.open(v);
   };
 
   // ---- the dark screen, and the clock that moves down it ----
@@ -293,19 +365,19 @@
 
   // ---- putting it all on the menus ----
   Object.assign(X.programs, {CALC: () => X.calculator(), CALENDAR: () => X.calendar(), XDIR: () => X.xdir()});
-  const accessories = () => X.commands('Accessories', [
-    {key: 'C', label: 'Calculator', help: 'Pops up over whatever you are doing.', act: () => X.calculator()}, {key: 'L', label: 'caLendar', help: 'A whole year on one screen.', act: () => X.calendar()},
-    {key: 'X', label: 'eXtended Dir', help: 'Write a note about each file in this directory.', act: () => X.xdir()}, {key: 'M', label: 'Macros', help: 'Play one of the macros in your menu file.', act: () => X.pickMacro()}, {key: 'P', label: 'Pick colors', help: 'Change the colors of the screen.', act: () => X.colors()}]);
+  const calc = {key: 'C', label: 'Calculator', help: 'access pop-up calculator', act: () => X.calculator()}, cal = {key: 'L', label: 'caLendar', help: 'display a calendar for the year', act: () => X.calendar()}, xd = {key: 'X', label: 'Xdir', help: 'write a note about each file', act: () => X.xdir()};
+  const viewer = async () => { const n = await X.ask({title: 'View', label: 'Enter file to view', value: 'README.TXT', max: 60}); if (n) X.attempt(() => { if (!D.get(n).node) stop('File not found'); return X.edit(n, {look: true}); }); };
+  const accessories = () => X.commands('Accessories', [calc, cal, {key: 'V', label: 'View', help: 'view a file', act: viewer}, xd, {key: 'M', label: 'Macros', help: 'play one of the macros in the menu file', act: () => X.pickMacro()}, {key: 'S', label: 'Setup', help: 'change the colors', act: () => X.colors()}]);
   const add = (list, c, before) => { const i = list.findIndex((x) => x.key === before); list.splice(i < 0 ? list.length : i, 0, c); };
-  add(X.mainCommands, {key: 'A', label: 'Accessories', help: 'Calculator, calendar and the other desk accessories.', act: accessories}, 'B');
-  add(X.mainCommands, {key: 'S', label: 'Sysinf', help: 'About this browser and the pretend disks.', act: () => X.system()}, 'V');
-  add(X.altCommands, {key: 'C', label: 'Calculator', help: 'Pops up over whatever you are doing.', act: () => X.calculator()}, 'D');
-  add(X.altCommands, {key: 'L', label: 'caLendar', help: 'A whole year on one screen.', act: () => X.calendar()}, 'M');
-  add(X.altCommands, {key: 'X', label: 'eXtended Dir', help: 'Write a note about each file in this directory.', act: () => X.xdir()}, 'Q');
+  add(X.mainCommands, {key: 'A', label: 'Accessories', help: 'access desk accessories', act: accessories}, 'B');
+  add(X.mainCommands, {key: 'S', label: 'Sysinf', help: 'system information', act: () => X.system()}, 'V');
+  add(X.altCommands, calc, 'D');
+  add(X.altCommands, cal, 'M');
+  add(X.altCommands, xd, 'Q');
   X.fileCommands.push(
-    {key: 'H', label: 'Hexed', help: 'Change the bytes of a file.', act: (f) => { const r = f.file(); return X.hexEdit(f.path(r.name)); }},
-    {key: 'P', label: 'Print', help: 'Print a text file, on paper in a window.', act: (f) => X.printFile(f.path(f.file().name))},
-    {key: 'U', label: 'Util', help: 'Attributes, date and time, and encryption.', act: utilities},
-    {key: 'Z', label: 'Zip', help: 'Pack the tagged files in a ZIP file.', act: zipTagged});
-  X.helpTopics.splice(3, 0, ['The other tools', ['In the file manager:', 'H  hex editor\nP  print, on paper in a window\nU  attributes, date and time, encryption\nZ  pack files in a ZIP', 'V on a ZIP file shows what is inside. PKZIP and PKUNZIP work at the DOS prompt too, and the ZIP files are real ones.', 'Encryption scrambles a file with a key, and the same key again puts it back. It is there to show how it worked, so don\'t trust it with real secrets.', 'The calculator, the calendar and the extended directory are on the Alt menu, and behind A on the menu screen.', 'After three minutes without a touch the screen goes dark, and half a minute later a clock comes on. Any key brings everything back.']]);
+    {key: 'H', label: 'Hexed', help: 'hexadecimal editor', act: (f) => { const r = f.file(); return X.hexEdit(f.path(r.name)); }},
+    {key: 'P', label: 'Print', help: 'print file', act: (f) => X.printFile(f.path(f.file().name))},
+    {key: 'U', label: 'Util', help: 'modify file attributes, date, or time', act: utilities},
+    {key: 'Z', label: 'Zip', help: 'file compression', act: zipTagged});
+  X.helpTopics.splice(3, 0, ['Printing, ZIP files and the clock', ['Print shows the paper in the window. It never reaches a real printer.', 'V on a ZIP file shows what is inside. PKZIP and PKUNZIP work at the DOS prompt too, and the ZIP files are real ones.', 'Encryption scrambles a file with a key, and the same key again puts it back.', 'After three minutes without a touch the screen goes dark, and half a minute later a clock comes on. Any key brings everything back.']]);
 })();

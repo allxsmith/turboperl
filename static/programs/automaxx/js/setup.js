@@ -5,34 +5,41 @@
   // The sixteen colors a PC could show.
   const PC = [['Black', '#000000'], ['Blue', '#0000aa'], ['Green', '#00aa00'], ['Cyan', '#00aaaa'], ['Red', '#aa0000'], ['Magenta', '#aa00aa'], ['Brown', '#aa5500'], ['Light gray', '#aaaaaa'],
     ['Dark gray', '#555555'], ['Light blue', '#5555ff'], ['Light green', '#55ff55'], ['Light cyan', '#55ffff'], ['Light red', '#ff5555'], ['Light magenta', '#ff55ff'], ['Yellow', '#ffff55'], ['White', '#ffffff']];
-  const PARTS = {desk: ['Desk top', 1], win: ['Windows', 1], text: ['Words in windows', 15], title: ['Titles and keys', 14], bar: ['Bar and keys', 3], pick: ['The picked line', 15]};
-  const BW = {desk: 0, win: 0, text: 7, title: 15, bar: 7, pick: 7};
-  const SCHEMES = [['Blue, as it was', {}], ['Night watch', {desk: 0, win: 0, text: 10, title: 14, bar: 2, pick: 10}], ['Amber', {desk: 0, win: 6, text: 15, title: 14, bar: 14, pick: 14}], ['Red alert', {desk: 0, win: 4, text: 15, title: 14, bar: 7, pick: 15}], ['Plum', {desk: 5, win: 5, text: 15, title: 11, bar: 11, pick: 15}]];
+  // Which color each part of the screen starts with: the ones the 1990 program came with.
+  const PARTS = {desk: ['Dots on the desk top', 15], bar: ['Top line and date line', 1], clock: ['The clock', 4], edge: ['Border of a menu', 1], head: ['Title of a menu', 12], win: ['Inside a menu', 3], pick: ['The option at the arrow', 15], text: ['File names and messages', 14], trim: ['Lines, frames and commands', 3]};
+  const BW = {desk: 7, bar: 0, clock: 7, edge: 7, head: 0, win: 0, pick: 15, text: 7, trim: 7};
+  const SCHEMES = [['As it was in 1990', {}], ['Night watch', {desk: 2, bar: 0, clock: 2, edge: 2, head: 10, win: 0, pick: 15, text: 10, trim: 2}], ['Amber', {desk: 6, bar: 6, clock: 14, edge: 6, head: 14, win: 0, pick: 15, text: 14, trim: 6}], ['Red alert', {desk: 4, bar: 4, clock: 14, edge: 4, head: 14, win: 7, pick: 4, text: 15, trim: 12}], ['Plum', {desk: 13, bar: 5, clock: 11, edge: 5, head: 11, win: 7, pick: 5, text: 15, trim: 13}]];
   const light = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const ink = (hex) => (light(hex) > 0.18 ? '#000000' : '#ffffff');
   const contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   X.applyLook = () => {
     const look = D.state.look, bw = look.mode === 'bw' || !X.config.color, s = document.documentElement.style;
     const c = Object.fromEntries(Object.entries(PARTS).map(([k, [, d]]) => [k, PC[bw ? BW[k] : +(look[k] ?? d)][1]]));
-    // Words nobody could read are never drawn, whatever was picked.
-    if (contrast(c.text, c.win) < 4.5) c.text = ink(c.win);
-    if (contrast(c.title, c.win) < 4.5) c.title = ink(c.win);
-    for (const [k, v] of Object.entries(c)) s.setProperty(`--${k}`, v);
-    s.setProperty('--bar-ink', ink(c.bar)); s.setProperty('--pick-ink', ink(c.pick)); s.setProperty('--desk-ink', ink(c.desk));
+    const on = (color, ground, least = 4.5) => (contrast(color, ground) >= least ? color : ink(ground)); // words nobody could read are never drawn
+    const set = {'--bar': c.bar, '--clock': c.clock, '--edge': c.edge, '--win': c.win, '--trim': c.trim, '--ink': ink(c.win), '--pick': on(c.pick, c.win, 2.5), '--text': on(c.text, '#000000'), '--trim-ink': ink(c.trim),
+      '--bar-ink': on(bw ? '#aaaaaa' : '#55ffff', c.bar), '--date': on(bw ? '#aaaaaa' : '#55ff55', c.bar), '--line': on(bw ? '#555555' : '#5555ff', c.edge, 1.5), '--head': on(bw ? '#aaaaaa' : c.head, '#000000')};
+    if (contrast(c.trim, '#000000') < 3) set['--trim'] = '#aaaaaa';
+    for (const [k, v] of Object.entries(set)) s.setProperty(k, v);
+    const dots = (d, w, tall, color) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${tall}' shape-rendering='crispEdges'><path d='${d}' fill='${color}'/></svg>`)}")`;
+    s.setProperty('--dither', dots('M0 0h1v1H0zM2 1h1v1H2z', 4, 2, c.desk)); s.setProperty('--shade', dots('M0 0h2v2H0zM2 2h2v2H2z', 4, 4, set['--trim']));
   };
+  // A small copy of the two screens, so the colors can be seen while they are picked.
+  X.preview = () => h('div', {class: 'preview', 'aria-hidden': 'true'},
+    h('div', {class: 'menus'}, h('section', {class: 'window menu'}, h('h2', null, '[ MENU of MENUs ]'), h('div', {class: 'box'}, h('ol', {class: 'list'}, ['APPLICATION PROGRAMS', 'COMMUNICATION', 'DOS COMMANDS'].map((t, i) => h('li', null, h('span', {class: `row${i ? '' : ' on'}`}, h('i', null, i ? ' ' : '►'), h('span', null, `F${i + 1}`), h('em', null, t)))))), h('p', {class: 'edge'}, '[ Menu 1 of 7 ]'))),
+    h('p', null, 'AUTOMAXX.DAT    8,178  11-10-90'));
   X.colors = () => new Promise((done) => {
     const old = {...D.state.look}; let ok = false;
     const el = h('div', {class: 'body'});
     const paint = () => {
       const look = D.state.look;
-      el.replaceChildren(h('p', {class: 'actions'}, SCHEMES.map(([n, c], i) => h('button', {type: 'button', 'data-focus': i === 0, onclick: () => { D.state.look = Object.fromEntries(Object.entries(c).map(([k, v]) => [k, String(v)])); X.applyLook(); paint(); X.focus(); X.say(n); }}, n))),
-        ...Object.entries(PARTS).map(([k, [label, d]]) => {
+      el.replaceChildren(h('p', {class: 'actions'}, SCHEMES.map(([n, c], i) => h('button', {type: 'button', 'data-focus': i === 0, onclick: () => { D.state.look = Object.fromEntries(Object.entries(c).map(([k, v]) => [k, String(v)])); X.applyLook(); paint(); X.focus(); X.say(n); }}, n))), X.preview(),
+        h('div', {class: 'swatches'}, Object.entries(PARTS).map(([k, [label, d]]) => {
           const s = h('select', {id: `c-${k}`, value: +(look[k] ?? d), onchange: () => { look[k] = s.value; X.applyLook(); X.say(`${label}: ${PC[s.value][0]}.`); }}, PC.map(([n], i) => h('option', {value: i}, n)));
           return h('p', {class: 'field'}, h('label', {for: `c-${k}`}, label), s);
-        }), h('p', {class: 'note'}, 'If two colors are too close to read, the words turn black or white instead.'));
+        })), h('p', {class: 'note'}, 'If two colors are too close to read, the words turn black or white instead.'));
     };
     delete D.state.look.mode; X.applyLook(); paint();
-    const v = {title: 'Colors', full: true, el: h('section', {class: 'sheet form', 'aria-label': 'Colors'}, h('h2', null, 'Pick your own colors'), el), help: 'The screen changes as you pick. F10 keeps the colors, Esc puts the old ones back.',
+    const v = {title: 'AUTOMAXX SETUP: colors', full: true, left: true, el: h('section', {class: 'sheet form', 'aria-label': 'Colors'}, el), help: 'F10 keeps the colors, Esc puts the old ones back',
       closed: () => { if (!ok) { D.state.look = old; X.applyLook(); } D.save(); done(); },
       buttons: [{key: 'F10', label: 'Keep these', class: 'main', act: () => { ok = true; X.close(v); }}, X.back('Cancel')], keys: (k) => { if (k === 'F10') { ok = true; X.close(v); } else if (k === 'Escape') X.close(v); else return false; return true; }};
     X.open(v);
@@ -48,10 +55,10 @@
       h('h3', null, 'Switches'), tick('color', 'Show it in color'), tick('menu', 'Show the menus'), tick('files', 'Allow the file manager'), tick('erase', 'Allow erasing in the file manager'), tick('dos', 'Allow the way to DOS'), tick('quit', 'Allow quitting to DOS'),
       tick('clock', 'Show the clock when the screen goes dark'), tick('secure', 'Security mode: reach other menus only through options'), tick('log', 'Write down which options are used, in AUTOMAXX.LOG'),
       h('h3', null, 'Settings'), line('blank', 'Minutes before the screen goes dark', '60 means never.', 'number', {min: 1, max: 60}), line('sort', 'Starting order of the files', 'spnaseag: sort, primary name ascending, secondary extension ascending, go.', 'text', {maxlength: 8}),
-      line('macro', 'Keys to press when AUTOMAXX starts', 'f opens the file manager. \\0 goes to the second menu.', 'text', {maxlength: 60}), line('dat', 'The menu file', null, 'text', {maxlength: 80}),
+      line('macro', 'Keys to press when AUTOMAXX starts', '!f in MENU.BAT, so f here, starts it as a file manager. \\0 goes to the second menu.', 'text', {maxlength: 60}), line('dat', 'The menu file', null, 'text', {maxlength: 80}),
       h('p', {class: 'note'}, 'This writes the automaxx line in C:\\MAXX\\MENU.BAT, which you can also change by hand.'));
     const save = () => X.attempt(() => { if (/\s/.test(c.macro)) throw new X.Oops('Use {space} for a space in the keys.'); X.writeConfig(c); X.datChanged(); X.close(v); X.say('The settings are kept.'); });
-    const v = {title: 'Settings', full: true, el: h('section', {class: 'sheet form', 'aria-label': 'Settings'}, h('h2', null, 'Settings'), body), help: 'F10 keeps the settings, Esc leaves them as they were.',
+    const v = {title: 'Settings, kept in MENU.BAT', full: true, left: true, el: h('section', {class: 'sheet form', 'aria-label': 'Settings'}, body), help: 'F10 keeps the settings, Esc leaves them as they were.',
       buttons: [{key: 'F10', label: 'Keep these', class: 'main', act: save}, X.back('Cancel')], keys: (k) => { if (k === 'F10') save(); else if (k === 'Escape') X.close(v); else return false; return true; }};
     X.open(v);
   };
@@ -74,14 +81,14 @@
   X.exportSetup = () => {
     const text = packed(), area = h('textarea', {id: 'pack', readonly: true, rows: 5, 'data-focus': true, value: text});
     const copy = async () => { try { await navigator.clipboard.writeText(text); X.say('Copied. Paste it somewhere safe.'); } catch { area.focus(); area.select(); X.say('It is all selected. Copy it with your browser.'); } };
-    const v = {title: 'Export', el: X.frame('Export your setup', h('p', null, 'This is everything: menus, files, macros and colors. Save it as a file, or copy it and paste it into Import somewhere else.'), h('label', {for: 'pack'}, 'Your setup'), area), help: 'If saving a file does nothing here, use Copy.',
+    const v = {title: 'Export', el: X.wide(X.frame('Export your setup', h('p', null, 'This is everything: menus, files, macros and colors. Save it as a file, or copy it and paste it into Import somewhere else.'), h('label', {for: 'pack'}, 'Your setup'), area)), help: 'If saving a file does nothing here, use Copy.',
       buttons: [{key: 'S', label: 'Save as a file', act: () => { X.download('automaxx-setup.json', text, 'application/json'); X.say('Saving automaxx-setup.json. If nothing happens here, use Copy.'); }}, {key: 'C', label: 'Copy', act: copy}, X.back('Close')],
       keys: (k, e) => { if (k === 'Escape') X.close(v); else if (e.ctrlKey || e.metaKey) return false; else if (/^s$/i.test(k)) v.buttons[0].act(); else if (/^c$/i.test(k)) copy(); else return false; return true; }};
     X.open(v);
   };
   X.importSetup = () => {
     const area = h('textarea', {id: 'pack', rows: 5, 'data-focus': true, spellcheck: 'false'});
-    const v = {title: 'Import', el: X.frame('Import a setup', h('label', {for: 'pack'}, 'Choose the file you exported, or paste what you copied here'), area), help: 'Nothing changes until you say yes.',
+    const v = {title: 'Import', el: X.wide(X.frame('Import a setup', h('label', {for: 'pack'}, 'Choose the file you exported, or paste what you copied here'), area)), help: 'Nothing changes until you say yes.',
       buttons: [{label: 'Choose a file', act: async () => { const [f] = await chooseFile('.json,application/json'); if (f) take(await f.text()); }}, {key: 'F10', label: 'Use what I pasted', act: () => { if (area.value.trim()) take(area.value); else { X.beep(); X.say('Paste a setup first.'); } }}, X.back('Cancel')],
       keys: (k) => { if (k === 'Escape') X.close(v); else if (k === 'F10') v.buttons[1].act(); else return false; return true; }};
     X.open(v);
@@ -100,8 +107,8 @@
     } catch (e) { X.oops(e); return; }
     if (n) { X.settle(); X.say(`${n} file${n === 1 ? '' : 's'} brought in to ${D.path(D.state.drive, D.state.cwd[D.state.drive])}`); }
   };
-  X.fileCommands.push({key: 'I', label: 'bring In', help: 'Put a copy of a file from your computer on the pretend disk.', act: () => X.bringIn()},
-    {key: 'G', label: 'Get out', help: 'Save the file at the marker to your computer.', act: (f) => { const r = f.file(); X.download(r.name, bytesOf(r.node.b), 'application/octet-stream'); X.say(`Saving ${r.name} to your computer, if this browser allows it here.`); }});
+  X.fileCommands.push({key: 'K', label: 'Keep a copy of a file from my computer', help: 'Put a copy of a file from your computer on the pretend disk.', act: () => X.bringIn()},
+    {key: 'G', label: 'Get out to my computer', help: 'Save the file at the marker to your computer.', act: (f) => { const r = f.file(); X.download(r.name, bytesOf(r.node.b), 'application/octet-stream'); X.say(`Saving ${r.name} to your computer, if this browser allows it here.`); }});
 
   X.reset = async () => {
     if (await X.letters('Start over', 'Put everything back the way it was the first time? Your menus, files, macros and colors here will be gone.', [{key: 'Y', label: 'Yes, start over', value: 'y'}, {key: 'N', label: 'No, keep it all', value: 'n'}], 'n') !== 'y') return;
@@ -115,33 +122,65 @@
       {key: 'C', label: 'Colors', help: 'Pick your own colors.', act: () => X.colors()},
       {key: 'E', label: 'Export', help: 'Save all of it as one file, or copy it.', act: () => X.exportSetup()},
       {key: 'I', label: 'Import', help: 'Bring in a setup you exported.', act: () => X.importSetup()},
-      {key: 'R', label: 'Start over', help: 'Put the sample menus and files back.', act: () => X.reset()}]);
-    const v = {title: 'Your setup', el: X.frame('Your setup', h('p', null, X.savedWords()), L.el), help: L.help, buttons: [X.back('Close')], keys: (k) => (k === 'Escape' ? (X.close(v), true) : L.keys(k))};
+      {key: 'T', label: 'sTart over', help: 'Put the sample menus and files back.', act: () => X.reset()}]);
+    const v = {title: 'Your setup', el: X.wide(X.frame('Your setup', h('p', null, X.savedWords()), L.el)), help: L.help, buttons: [X.back('Close')], keys: (k) => (k === 'Escape' ? (X.close(v), true) : L.keys(k))};
     X.open(v);
   };
 
-  // ---- help ----
+  // ---- help: his manual, and a few pages about what is different here ----
   X.helpTopics = [
-    ['The menus', ['Each window is a menu of up to eight options, and you can have fifty menus. The arrow points at the current option.', '↑ ↓ and Space move the arrow. Enter runs the option. 1 to 8 and F1 to F8 run one directly.', '← → , PgUp PgDn, F9 and F10 turn to the other menus. Home goes to the first and End to the last.', '+ runs an option and comes straight back afterwards.', '/ opens the commands. C, F, L and X are the quick ones: change directory, files, drive and DOS.', 'By touch, tap an option. The keys along the bottom do the rest.']],
-    ['Making your own menus', ['Choose Change the menus. Pick a menu, then add an option: give it a name and say what it does. An option can open a program, go to another menu, open a file or run DOS commands.', 'The form writes a plain text file, C:\\MAXX\\AUTOMAXX.DAT, in the format of the 1990 manual. The first character of a line says what it is:', '%  a menu title\n*  an option\n+  a DOS command to run\n>  the menu to go to\n?  a password to ask for\n&  a question to ask; the answers are &1, &2\n@  times to run at, like @13:15\n!  keys to press\n^  a macro, like ^A "keys"\n$  another menu file to load\n;  a comment', 'A line with +menu at the end brings you back to the menu. Without it, you stay at the DOS prompt.', 'Options with a time run only while this page is open.', 'Passwords are here to show how it worked. Anyone using this browser can read them, so don\'t use a real one.']],
-    ['The file manager', ['Press F on the menu. Enter opens a directory, runs a program or shows a text file.', 'Space tags a file. Copy, move and erase work on the tagged files, or on the one at the marker when none is tagged.', 'B backup copy     C change directory\nDel erase or wipe  E edit\nF filter by mask   L change drive\nM move             N find a name\nO copy             R rename\nS sort             T tag many\nV view             X DOS command\nTab unerase        Ins new file\nI bring a file in  G get a file out', '/ lists every command.', 'Erased files can be brought back with Tab, until newer ones push them out. Wiped files can\'t.']],
-    ['The directory tree', ['C opens it. The arrows move, and a letter jumps to the next directory that starts with it. Enter selects.', 'Ins makes a directory inside the current one, Del removes an empty one, F2 renames it and Tab changes the drive. The 1990 program used Ctrl with M, R and N, but browsers keep most of those.', 'Ctrl and Enter selects a directory without leaving the tree.']],
-    ['DOS', ['X opens a prompt. DIR, CD, MD, RD, COPY, MOVE, REN, DEL, TYPE, ECHO, CLS, VER, TREE, ATTRIB, VOL, LABEL, DATE, TIME and WHEREIS work, and so do batch files. HELP lists them.', '↑ and ↓ bring back what you typed. PgUp and PgDn scroll. Tap an old command to put it back on the line. Alt and W saves the output in SAVE-DOS.TXT.', 'Enter on an empty line, or Esc, goes back.', 'It is a pretend DOS on a pretend disk. It can\'t run real DOS programs or reach your computer.']],
-    ['The Alt menu', ['Hold Alt and press a letter, or press Alt by itself to see the list. Where the browser or a Mac keeps Alt for itself, use ` or the button at the top.']],
+    ['The menus', ['↑ ↓ and Space move the arrow. Enter runs the option, and so does a click or a tap. 1 to 8 and F1 to F8 run one directly.', '← → , PgUp PgDn, F9 and F10 turn to the other menus. Home goes to the first and End to the last.', '/ opens the commands. C, F, L and X work without it: change directory, files, drive and DOS. The right mouse button opens the commands too, and closes whatever is open.', 'Alt with a letter works anywhere: Alt H is help. Where the browser or a Mac keeps Alt for itself, press ` for the same list, or use ALT menu at the bottom.', 'By touch, everything along the bottom is a button.']],
+    ['Making your own menus', ['Choose Change the menus. Pick a menu, then add an option: give it a name and say what it does. An option can open a program, go to another menu, open a file or run DOS commands.', 'The form writes C:\\MAXX\\AUTOMAXX.DAT, in his own format. Menu_Creation, above, explains it.', 'His own sample menus are on the disk as SAMPLE.DAT, and "The sample menus from 1990" shows them. Most of their options run programs that aren\'t on this disk.', 'Options with a time (@) run only while this page is open.', 'Passwords are here to show how it worked. Anyone using this browser can read them, so don\'t use a real one.']],
+    ['The file manager', ['With no file tagged, a command works on the file at the marker. The 1990 one asked you to tag it first.', 'A click or a tap tags a file, and a double click runs or reads it.', 'Extra commands, behind /:', 'Tab  unerase           Ins  new file\nK    a file from your computer\nG    a file to your computer', 'Erased files can be brought back with Tab, until newer ones push them out. Wiped files can\'t.', 'In the tree, Ins, Del and F2 do the work of Ctrl with M, R and N, because browsers keep some of those.']],
+    ['DOS', ['DIR, CD, MD, RD, COPY, MOVE, REN, DEL, TYPE, ECHO, CLS, VER, TREE, ATTRIB, VOL, LABEL, DATE, TIME and WHEREIS work, and so do batch files. HELP lists them.', '↑ and ↓ bring back what you typed, like the grey - and + keys. PgUp and PgDn scroll. Alt and W saves the output in SAVE-DOS.TXT.', 'It is a pretend DOS on a pretend disk. It can\'t run real DOS programs or reach your computer.', 'Encryption is there to show how it worked, so don\'t trust it with real secrets.']],
     ['Keeping your setup', ['Everything you make is kept in this browser, on this device. Private windows forget it, and so does clearing the browser\'s data.', 'Your setup has Export and Import, to keep a copy or move it to another computer, and Start over, to put the samples back.']],
   ];
   X.help = () => {
     if (X.top().title === 'Help') return;
-    const words = h('div', {class: 'words help'}), tabs = [];
-    const pick = (i) => { const [t, ps] = X.helpTopics[i]; words.replaceChildren(h('h3', null, t), ...ps.map((p) => (p.includes('\n') ? h('pre', null, p) : h('p', null, p)))); tabs.forEach((b, n) => { b.classList.toggle('on', n === i); if (n === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); words.scrollTop = 0; at = i; };
-    let at = 0;
-    X.helpTopics.forEach(([t], i) => tabs.push(h('button', {type: 'button', 'data-focus': i === 0, onclick: () => pick(i)}, t)));
-    const step = (n) => { pick((at + n + tabs.length) % tabs.length); tabs[at].focus(); };
-    const v = {title: 'Help', full: true, el: h('section', {class: 'sheet helps', 'aria-label': 'Help'}, h('h2', null, 'Help'), h('nav', {'aria-label': 'Topics'}, tabs), words), help: 'Pick a topic. PgUp and PgDn scroll. Esc goes back.',
-      buttons: [X.back()], keys: (k) => { if (k === 'Escape') X.close(v); else if (k === 'ArrowDown' || k === 'ArrowRight') step(1); else if (k === 'ArrowUp' || k === 'ArrowLeft') step(-1); else if (k === 'PageDown') words.scrollTop += words.clientHeight * 0.9; else if (k === 'PageUp') words.scrollTop -= words.clientHeight * 0.9; else return false; return true; }};
-    pick(0); X.open(v);
+    const topics = [...X.manual, ['This web version', X.helpTopics]], ours = topics.length - 1;
+    const words = h('div', {class: 'scroll', tabindex: -1}), count = h('span'), tabs = [];
+    let at = 0, page = 0;
+    const marked = (t) => t.split(/([\u0001-\u0003])/).reduce((a, x) => { if (/^[\u0001-\u0003]$/.test(x)) a.now = x; else if (x) a.push(a.now === '\u0002' ? h('b', null, x) : a.now === '\u0003' ? h('u', null, x) : x); return a; }, []);
+    // On a phone his paragraphs are set again to fit. Tables and drawings keep their lines, and slide sideways.
+    const narrow = (p) => {
+      let mode = '\u0001';
+      return p.split(/\n[ \u0001]*\n/).map((block) => {
+        const start = mode, all = block.match(/[\u0001-\u0003]/g), plain = block.replace(/[\u0001-\u0003]/g, '').split('\n').filter((l) => l.trim());
+        if (all) mode = all[all.length - 1];
+        const drawn = plain.length > 1 && (/[│║╟┌└╔╚]/.test(block) || plain.some((l) => /\S {3,}\S/.test(l) || /^\s*[*•-] /.test(l)));
+        if (!plain.length) return null;
+        return h('p', {class: drawn ? 'drawn' : null}, ...marked(start + (drawn ? block.replace(new RegExp(`^ {0,${Math.min(...plain.map((l) => /^ */.exec(l)[0].length))}}`, 'gm'), '') : block.trim().replace(/\s*\n\s*/g, ' '))));
+      }).filter(Boolean);
+    };
+    const paint = () => {
+      const p = topics[at][1][page];
+      words.replaceChildren(at === ours ? h('pre', {class: 'ownwords'}, h('u', null, ` ${p[0]} `), '\n\n', p[1].join('\n\n')) : h('pre', null, ...(innerWidth <= 760 ? narrow(p) : marked(p))));
+      words.scrollTop = 0; count.textContent = `screen ${page + 1} of ${topics[at][1].length}`;
+      tabs.forEach((b, n) => { b.classList.toggle('on', n === at); b.tabIndex = n === at ? 0 : -1; b.toggleAttribute('data-focus', n === at); if (n === at) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    };
+    const pick = (i, n = 0) => { at = (i + topics.length) % topics.length; page = n; paint(); tabs[at].focus({preventScroll: true}); tabs[at].scrollIntoView?.({block: 'nearest', inline: 'nearest'}); };
+    const turn = (n) => { const all = topics[at][1].length; if (page + n < 0 || page + n >= all) { X.beep(); return; } page += n; paint(); };
+    topics.forEach(([t], i) => tabs.push(h('button', {type: 'button', onclick: () => pick(i)}, t)));
+    const v = {title: 'Help', full: true, el: h('section', {class: 'sheet helps', 'aria-label': 'Help'}, h('nav', {'aria-label': 'Topics'}, tabs.slice(0, ours)), h('p', {class: 'ours'}, 'New: ', tabs[ours]), words,
+        h('p', {class: 'cyan'}, h('button', {type: 'button', 'data-page': true, onclick: () => turn(-1)}, 'PgUp-previous'), count, h('button', {type: 'button', 'data-page': true, onclick: () => turn(1)}, 'PgDn-next'))),
+      help: '', buttons: [X.back('Quit help')],
+      keys: (k) => { if (k === 'Escape') X.close(v); else if (k === 'ArrowDown') pick(at + 1); else if (k === 'ArrowUp') pick(at - 1); else if (k === 'ArrowRight') pick(at === ours ? 0 : Math.min(ours, at + 5)); else if (k === 'ArrowLeft') pick(Math.max(0, at - 5)); else if (k === 'PageDown') turn(1); else if (k === 'PageUp') turn(-1); else if (k === 'Home') pick(0); else if (k === 'End') pick(ours); else return false; return true; }};
+    paint(); X.open(v);
   };
-  X.version = () => X.tell('Version', h('div', {class: 'words'},
-    h('p', null, h('strong', null, 'AUTOMAXX on the web')), h('p', null, 'A new program that works the way the 3.41 manual says the original did. None of the original\'s code is in it.'),
-    h('p', null, 'AUTOMAXX, "The Ultimate DOS Environment", is copyright 1986 to 1990 by The Computer Enhancement Group.')));
+  // His license screen, without the address it gave, and with a word on what this is.
+  X.version = () => new Promise((done) => {
+    const v = {title: 'Version', full: true, el: h('section', {class: 'sheet info', 'aria-label': 'Version', tabindex: 0, 'data-focus': true},
+      h('section', null, h('h3', null, '< This web version >'), h('p', null, 'A new program that looks and works like AUTOMAXX 3.41. It was drawn from the screens of the real one. None of the original\'s code is in it. The help pages, the sample menus and the printer files are his own.')),
+      h('section', null, h('h3', null, '< The original, 1990 >'), h('pre', null, h('strong', null, 'AUTOMAXX (R) v3.41 (c) Copyright 1986-1990 The Computer Enhancement Group.'), `
+All rights reserved Worldwide.
+
+You may use AUTOMAXX for "a THIRTY day evaluation period." This software is being marketed as shareware which means that each user must pay a license fee for use beyond the evaluation period. Licensed users receive the latest version, a printed manual, and a custom install program. Site licenses are available. The license fee is based on the following table:
+`), h('pre', {class: 'art'}, `
+   1 -  10 copies  $45 ea.     151 - 250 copies  $30 ea.
+  11 -  50 copies  $40 ea.     251 - 500 copies  $25 ea.
+  51 - 150 copies  $35 ea.     501 -     copies  $17 ea.
+`), h('p', null, 'That was 1990. Nothing here is for sale.'))),
+      help: 'press any key to resume', closed: done, buttons: [X.back('resume')], keys: (k) => { if (/^(Tab|Shift|Arrow|Page)/.test(k)) return false; X.close(v); return true; }};
+    X.open(v);
+  });
 })();

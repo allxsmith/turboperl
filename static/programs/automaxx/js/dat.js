@@ -26,7 +26,9 @@
   X.parseDat = (text) => {
     const file = {head: [], menus: [], problems: []};
     let menu = null, option = null;
+    let over = false; // a # ends the file, as in his SAMPLE.DAT
     text.split('\n').forEach((raw, i) => {
+      if (over || raw.trim()[0] === '#') { over = true; return; }
       const line = raw.trim(), k = line[0], v = '+;!^'.includes(k) ? line.slice(1).trimEnd() : line.slice(1).trim();
       if (!line) return;
       const bad = (m) => file.problems.push(`Line ${i + 1}: ${m}`);
@@ -72,7 +74,7 @@
         if (s.k === '$') load(s.v);
         if (s.k !== '^') return;
         const m = /^\s*([A-Za-z])\s*"(.*)"\s*$/.exec(s.v);
-        if (m) all.macros[m[1].toUpperCase()] = m[2]; else all.problems.push(`A macro looks like ^A "keys", not ^${s.v}`);
+        if (m) { if (m[2]) all.macros[m[1].toUpperCase()] ??= m[2]; } else all.problems.push(`A macro looks like ^A "keys", not ^${s.v}`);
       });
       extra(file.head);
       for (const m of file.menus) {

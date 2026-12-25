@@ -24,8 +24,8 @@
   // One of the site's own programs, in a window.
   X.site = (title, src) => new Promise((done) => {
     const base = document.querySelector('meta[name=programs]')?.content || '../';
-    const v = {title, full: true, el: h('section', {class: 'sheet', 'aria-label': title}, h('h2', null, title), h('iframe', {src: base + src, title, 'data-focus': true})),
-      help: 'This is one of the programs on the site, running in a window.', buttons: [X.back('Close the program')], closed: done, keys: (k) => (k === 'Escape' ? (X.close(v), true) : false)};
+    const v = {title, full: true, el: h('section', {class: 'sheet', 'aria-label': title}, h('iframe', {src: base + src, title, 'data-focus': true})),
+      help: '', buttons: [X.back('Close the program')], closed: done, keys: (k) => (k === 'Escape' ? (X.close(v), true) : false)};
     X.open(v);
   });
 
@@ -178,10 +178,11 @@
     return undefined;
   };
 
-  const show = (help) => {
+  const HELLO = ['AUTOMAXX v3.41 (c) Copyright 1986-90 The Computer Enhancement Group.', '', 'You are in the command interpreter.  Enter any DOS executable command, or', 'use the UP and DOWN keys to recall previous commands.  Full editing', 'and reentry of DOS commands is supported.  Use PgUp and PgDn to scroll and', 'recall screen output.  To exit press ESC.', ''];
+  const show = (help, quiet) => {
     if (view) return view;
     const input = h('input', {id: 'dos', type: 'text', 'data-focus': true, 'aria-label': 'DOS command', maxlength: 128, autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'go'});
-    const mark = h('label', {for: 'dos'}), out = h('div', {class: 'out', role: 'log', 'aria-label': 'What DOS printed', tabindex: '-1'});
+    const mark = h('label', {for: 'dos'}, '>'), path = h('p', {class: 'path'}), out = h('div', {class: 'out', role: 'log', 'aria-label': 'What DOS printed', tabindex: '-1'});
     let at = past.length, homes = 0;
     const line = h('div', {class: 'line'}, mark, input);
     const recall = (n) => { at = Math.max(0, Math.min(past.length, at + n)); input.value = past[at] || ''; input.setSelectionRange(input.value.length, input.value.length); };
@@ -195,10 +196,11 @@
       if (await job([cmd]) === 'menu') X.close(view);
       return undefined;
     };
+    if (!seen.length && !quiet) seen.push(...HELLO.map((text) => ({text})));
     view = {
-      title: 'DOS', full: true, out, input, el: h('section', {class: 'sheet dos', 'aria-label': 'DOS', onclick: (e) => { if (view?.waiting) view.waiting(); else if (e.target === out && !String(getSelection())) input.focus(); }}, out, line),
-      help: help || 'Type a command and press Enter. HELP lists them. Esc or an empty line goes back.',
-      shown: () => { mark.textContent = prompt(); line.hidden = !!view.waiting; paint(); },
+      title: 'DOS', head: ['AUTOMAXX', 'command interpreter'], full: true, left: true, out, input, el: h('section', {class: 'sheet dos', 'aria-label': 'DOS', onclick: (e) => { if (view?.waiting) view.waiting(); else if (e.target === out && !String(getSelection())) input.focus(); }}, out, path, line),
+      help: help || 'HELP lists the commands',
+      shown: () => { path.textContent = `Path: ${prompt().slice(0, -1)}`; path.hidden = line.hidden = !!view.waiting; paint(); },
       buttons: () => (view.waiting ? [{key: 'Enter', label: 'Continue', act: () => view?.waiting?.()}] : [
         {key: 'Enter', label: 'Run', act: send}, {key: '↑', label: 'Last command', act: () => recall(-1)}, {key: '↓', label: 'Next', act: () => recall(1)},
         {key: 'Alt W', label: 'Save the output', act: () => keep()}, X.back(X.config.quit ? 'Back to AUTOMAXX' : 'Back')]),
@@ -233,16 +235,17 @@
     return end;
   };
   X.dosBusy = () => !!busy;
-  X.dos = () => { if (!X.config.dos) { X.beep(); X.say('The way to DOS is switched off in MENU.BAT.'); return; } show(); };
+  X.dos = () => { if (!X.config.dos) { X.beep(); X.say('Access denied: DOS is switched off in MENU.BAT'); return; } show(); };
   // For a menu option: what comes up on the screen starts clean, and MENU at the end comes straight back.
   X.runCommands = async (lines, {stay} = {}) => {
     if (busy) { X.beep(); X.say('DOS is still busy with something else.'); return; }
-    show('Working.'); C.CLS();
+    show('Working', true); C.CLS();
     let end = await job(lines);
     if (stay && end !== 'menu' && view) { await wait(); end = 'menu'; }
     if (!view) return;
     if (end === 'menu') { X.close(view); return; }
-    view.help = 'You are at the DOS prompt. Type MENU, or press Esc, to go back to AUTOMAXX.'; X.settle();
+    view.help = 'Type MENU, or press Esc, to go back to AUTOMAXX'; X.settle();
   };
+  X.goodbye = (words) => { if (!X.config.dos) { X.beep(); X.say('Access denied: DOS is switched off in MENU.BAT'); return; } show('Type MENU, or press Esc, to go back to AUTOMAXX', true); C.CLS(); print(words); X.settle(); };
   X.runFile = (path) => X.runCommands([path], {stay: true});
 })();
