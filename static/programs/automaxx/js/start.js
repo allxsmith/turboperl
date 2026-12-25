@@ -2,7 +2,7 @@
 (() => {
   const X = window.MAXX, D = X.disk;
   const first = !D.load();
-  if (first) { D.state = X.fresh(); D.saveNow(); }
+  if (first) { D.state = X.fresh(); D.saveNow(); } else if (D.state.v !== 2) X.upgrade();
   X.startMenu(); X.applyLook();
   if (!D.saved) X.savedChanged();
   if (X.config.macro) X.play(X.config.macro);

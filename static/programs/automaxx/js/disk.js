@@ -233,14 +233,14 @@ window.MAXX = {};
       if (n.w) o.w = text(n.w, 60);
       return o;
     };
-    const out = {v: 1, drives: {}, cwd: {}, drive: 'C', look: {}};
+    const out = {v: s.v === 2 ? 2 : 1, drives: {}, cwd: {}, drive: 'C', look: {}};
     for (const d of ['A', 'C']) {
       const from = s.drives[d] || {root: {c: []}};
       out.drives[d] = {label: text(from.label, 11) || '', root: node({...from.root, c: from.root?.c || []}, 0)};
       out.cwd[d] = Array.isArray(s.cwd?.[d]) ? s.cwd[d].map(String) : [];
     }
     if (s.drive === 'A') out.drive = 'A';
-    for (const [k, v] of Object.entries(s.look || {})) if (/^\w{1,12}$/.test(k) && /^(\d{1,2}|bw)$/.test(v)) out.look[k] = v;
+    if (out.v === 2) for (const [k, v] of Object.entries(s.look || {})) if (/^\w{1,12}$/.test(k) && /^(\d{1,2}|bw)$/.test(v)) out.look[k] = v;
     const was = D.state; D.state = out;
     for (const d of ['A', 'C']) if (!D.dir(d, out.cwd[d])) out.cwd[d] = [];
     D.state = was;

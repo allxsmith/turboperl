@@ -120,6 +120,8 @@
       +cd c:\letters
       +menu
       !fspsdsnag
+  *The sample menus from 1990
+      >MENU of MENUs
   *Leave you at the DOS prompt
       +ver
       +echo Type MENU to come back.
@@ -135,15 +137,18 @@
       >Main Menu
 
 ; Ctrl and a letter plays these keys, wherever you are.
-^L "\0\0"
-^E "{alt+d}echo Hello from a macro{enter}"
+^A "\0\0"
+^E "{alt+d}echo Hello from a macro\|"
+
+; His own sample menus come after these.
+$c:\maxx\sample.dat
 `;
 
   const readme = `Welcome to AUTOMAXX on the web.
 
-This is a new program that works the way the manual for
-AUTOMAXX 3.41 (1990) says the old one did. It is not the old
-program itself.
+This is a new program that looks and works like AUTOMAXX 3.41
+from 1990. It was drawn from the real one, but it is not the
+old program itself.
 
 Drive C: and drive A: are pretend disks. They live in this
 browser and nowhere else, and nothing on your own computer
@@ -158,45 +163,23 @@ THREE THINGS TO TRY
 
 2. Move some files.
    Press F for the file manager. Tag two or three files with
-   the space bar, press O to copy, and pick a directory from
-   the tree.
+   the space bar, press O to copy, then pick a drive, and a
+   directory from the tree.
 
 3. Type a DOS command.
    Press X, then type DIR and press <Enter>.
 
 Press Esc to leave this file.
 `;
-  const help = `This file is where the 1990 program kept its online manual.
-On the web, press Alt and H, or the Help button.
-`;
-  const macros = `SOME USEFUL MACROS
-
-A macro is a letter with some keys tied to it. Put it on a
-line of its own in AUTOMAXX.DAT, then hold Ctrl and press the
-letter. Browsers keep some Ctrl letters for themselves, so
-there is also a list of your macros: press Alt, then M.
-
-  ^L "\\0\\0"          go on two menus (\\0 is F10)
-  ^S "fspddg"        file manager, latest files first
-  ^B "ftbt"          file manager, tag files up to here
-
-\\1 to \\9 and \\0 are the function keys F1 to F10. For the
-other keys, this web version uses names in braces:
-{enter} {esc} {tab} {space} {up} {down} {left} {right}
-{home} {end} {pgup} {pgdn} {del} {ins} {alt+c}
-`;
-  // The printer files. The old layout isn't in the pages of the manual we have, so this one is ours:
-  // a name, a comma, then the codes to send, 27 being Esc.
-  const pdf = (rows) => `; name of the option, then the codes to send\n${rows.map(([a, b]) => `${a}, ${b}`).join('\n')}\n`;
-  const epson = pdf([['Emphasized on', '27 69'], ['Emphasized off', '27 70'], ['Condensed on', '15'], ['Condensed off', '18'], ['Double width on', '27 87 49'], ['Double width off', '27 87 48']]);
-  const laser = pdf([['Emphasized on', '27 40 115 51 66'], ['Emphasized off', '27 40 115 48 66'], ['Condensed on', '27 38 107 50 83'], ['Condensed off', '27 38 107 48 83'], ['Reset the printer', '27 69']]);
+  const help = 'The online manual. Press Alt and H, or choose Help, to read it.\n';
+  const his = X.original;
 
   const f = (n, text, t, more) => ({n, t, b: X.toBytes(text), ...more});
   const exe = (n, runs, t, size) => ({n, t, r: runs, b: `MZ\x90\x00Stand-in made for the web version. Runs: ${runs}.\r\n`.padEnd(size, '\x00')});
   const d = (n, t, ...c) => ({n, t, c});
 
   X.fresh = () => ({
-    v: 1, drive: 'C', cwd: {C: ['MAXX'], A: []}, look: {},
+    v: 2, drive: 'C', cwd: {C: ['MAXX'], A: []}, look: {},
     drives: {
       A: {label: 'SPARE DISK', root: d('', '1990-11-10T09:00',
         f('README.TXT', 'The disk in drive A: is small, 360 KB, like the real ones.\nUse it to try copying from one drive to another.\n', '1990-11-10T09:05'),
@@ -207,21 +190,21 @@ other keys, this web version uses names in braces:
         f('CONFIG.SYS', 'FILES=20\nBUFFERS=20\n', '1990-11-10T08:10'),
         f('README.TXT', readme, X.now()),
         d('MAXX', '1990-11-10T08:15',
-          exe('AUTOMAXX.EXE', 'AUTOMAXX', '1990-11-10T03:41', 110592),
+          exe('AUTOMAXX.EXE', 'AUTOMAXX', '1990-11-01T03:41', 73036),
           f('AUTOMAXX.DAT', X.SAMPLE, X.now()),
-          f('SAMPLE.DAT', X.SAMPLE, '1990-11-10T03:41'),
-          f('AUTOMAXX.HLP', help, '1990-11-10T03:41'),
-          f('MACROS.DOC', macros, '1990-11-10T03:41'),
-          f('MENU.BAT', 'echo off\nautomaxx %1 t=spnaseag s=3\nautotemp\n', '1990-11-10T03:41'),
-          exe('ED.EXE', 'ED', '1990-11-10T03:41', 18944),
-          exe('CALC.COM', 'CALC', '1990-11-10T03:41', 7310),
+          f('SAMPLE.DAT', his['SAMPLE.DAT'], '1990-11-01T03:41'),
+          f('AUTOMAXX.HLP', help, '1990-11-01T03:41'),
+          f('MACROS.DOC', his['MACROS.DOC'], '1990-11-01T03:41'),
+          f('MENU.BAT', 'echo off\nautomaxx %1 t=spnaseag s=3\nautotemp\n', '1990-11-10T09:12'),
+          exe('ED.EXE', 'ED', '1990-11-01T03:41', 19664),
+          exe('CALC.COM', 'CALC', '1990-11-01T03:41', 21666),
           exe('CALENDAR.COM', 'CALENDAR', '1990-11-10T03:41', 4822),
-          exe('XDIR.EXE', 'XDIR', '1990-11-10T03:41', 14208),
-          exe('SETUP.EXE', 'SETUP', '1990-11-10T03:41', 16890),
-          exe('ENCRYPT.EXE', 'ENCRYPT', '1990-11-10T03:41', 9216),
-          f('AUTOMAXX.PDF', epson, '1990-11-10T03:41'),
-          f('EPSON-FX.PDF', epson, '1990-11-10T03:41'),
-          f('HP-LASER.PDF', laser, '1990-11-10T03:41')),
+          exe('XDIR.EXE', 'XDIR', '1990-11-01T03:41', 16474),
+          exe('SETUP.EXE', 'SETUP', '1990-11-01T03:41', 11308),
+          exe('ENCRYPT.EXE', 'ENCRYPT', '1990-11-01T03:41', 7942),
+          f('AUTOMAXX.PDF', his['EPSON-FX.PDF'], '1990-11-01T03:41'),
+          f('EPSON-FX.PDF', his['EPSON-FX.PDF'], '1990-11-01T03:41'),
+          f('HP-LASER.PDF', his['HP-LASER.PDF'], '1990-11-01T03:41')),
         d('PROGRAMS', '1990-11-10T08:20',
           exe('PEGS.EXE', 'PEGS', '1990-11-10T08:20', 12288),
           exe('NOTEPAD.EXE', 'NOTEPAD', '1990-11-10T08:20', 2048),
@@ -245,4 +228,11 @@ other keys, this web version uses names in braces:
           f('SECRET.TXT', 'THE SECRET PLAN\n\n1. Leave at four on Fridays.\n2. Tell nobody.\n', '1990-11-02T16:02', {a: 'R'})))},
     },
   });
+  // Someone who came on the first day has an older disk. Its program files, and menus nobody changed, become the ones of 1990. Their own work stays.
+  X.upgrade = () => {
+    const get = (l, n) => l?.c?.find((x) => x.n === n), now = X.fresh().drives.C.root, was = X.disk.state.drives.C.root, dir = get(was, 'MAXX');
+    for (const n of get(now, 'MAXX').c) { const o = get(dir, n.n); if (o && !o.c && (o.t === '1990-11-10T03:41' || (n.n === 'AUTOMAXX.DAT' && o.b.length === 3226))) Object.assign(o, n); }
+    const r = get(was, 'README.TXT'); if (r?.b.length === 816) Object.assign(r, get(now, 'README.TXT'));
+    X.disk.state.v = 2; X.disk.saveNow();
+  };
 })();
