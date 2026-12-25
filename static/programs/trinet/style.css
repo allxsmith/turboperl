@@ -111,14 +111,14 @@ dialog .note { font-size: 14px; color: #333; }
 /* The map page, after his main.css */
 .map .body { background: #fbfaf8; color: #4f4a4a; font-family: Helvetica, Arial, sans-serif; height: calc(100% - 32px); padding: 10px 14px; }
 .map h3 { margin: 4px 0 8px; font-size: 22px; color: #4f4a4a; }
-.map .logo { float: right; height: 27px; margin: 2px 0 0 10px; }
+.map .logo { float: right; height: 27px; margin: 2px 12px 0 10px; }
 .map a, .map .link { color: #1a608d; }
 .link { background: none; border: 0; padding: 0 2px; text-decoration: underline; cursor: pointer; min-height: 24px; }
 .mapbox { display: flex; border: 2px solid #1a608d; border-radius: 4px; height: min(480px, 62vh); clear: both; }
 .mapdiv { flex: 1; min-width: 0; background: #dfe8ec; }
 .mapnav { width: 260px; display: flex; flex-direction: column; border-left: 2px solid #1a608d; background: #fff; }
 .mapnav ol { flex: 1; overflow: auto; margin: 0; padding: 8px 6px 8px 48px; font-weight: bold; }
-.mapnav ol .link { text-align: left; font-weight: bold; text-decoration: none; padding: 3px 0; min-height: calc(var(--tap) - 4px); }
+.mapnav ol .link { text-align: left; vertical-align: top; font-weight: bold; text-decoration: none; padding: 3px 0; min-height: calc(var(--tap) - 4px); }
 .mapnav .bases { display: flex; justify-content: center; gap: 8px; padding: 6px; border-top: 1px solid #ccc; }
 .mapnav .bases button { flex: 1; min-height: var(--tap); border: 2px solid #bbb; background: #fff; border-radius: 3px; }
 .mapnav .bases button[aria-pressed=true] { border-color: #1a608d; font-weight: bold; }

@@ -68,6 +68,7 @@
 		var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'});
 		var sat = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}', {maxZoom: 19, maxNativeZoom: 16, attribution: 'Imagery: U.S. Geological Survey'});
 		map = L.map(box, {layers: [options.satellite ? sat : osm], preferCanvas: true});
+		map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
 		[['Satellite', sat, osm], ['Standard', osm, sat]].forEach(function (b) {
 			bases.append(el('button', {type: 'button', text: b[0], 'aria-pressed': String(map.hasLayer(b[1])), onclick: function () {
 				map.removeLayer(b[2]); map.addLayer(b[1]);
