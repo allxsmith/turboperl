@@ -65,7 +65,7 @@ function text(chunk) {
   const out = [];
   let kind;
   chunk.forEach((l, i) => {
-    const k = i && depth(l) >= base + 4 && l.trim().length < 48 && depth(chunk[0]) < base + 4 ? 'pre' : 'p';
+    const k = i && depth(l) >= base + 4 && l.trim().length < 48 && depth(chunk[0]) < base + 4 && !(kind === 'p' && /,$/.test(chunk[i - 1])) && !(/,$/.test(chunk[0]) && i) ? 'pre' : 'p';
     if (k !== kind) out.push({t: k, lines: []});
     kind = k;
     out[out.length - 1].lines.push(l);
