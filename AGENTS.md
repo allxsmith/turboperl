@@ -54,7 +54,7 @@ It is a Docusaurus 3 site, so pages are Markdown and the moving parts are React.
 
 ## The AUTOMAXX look
 
-The menu is drawn after the screens of version 3.41. To see the real thing, run it on its page, `/software/automaxx`. Colors, borders and fonts live in one place, the top of `src/css/custom.css`. Use the variables and never type a color into a component. AUTOMAXX on the web keeps its own copy at the top of `static/programs/automaxx/style.css`, so change both together.
+The menu is drawn after the screens of version 3.41. To see the real thing, run it on its page, `/software/automaxx`. Colors, borders and fonts live in one place, the top of `src/css/custom.css`. Use the variables and never type a color into a component. AUTOMAXX on the web has its own set at the top of `static/programs/automaxx/style.css`.
 
 **Colors.** These come from the 16 colors a DOS screen had.
 
@@ -69,6 +69,17 @@ The menu is drawn after the screens of version 3.41. To see the real thing, run 
 | `--dos-green` | `#55ff55` light green | The date line |
 | `--dos-light-cyan` | `#55ffff` light cyan | The title line at the top |
 | black | `#000000` | Commands, the help lines, the ground of the desktop |
+
+**The real screens.** AUTOMAXX on the web (`/demo`) follows version 3.41 as it looks in an emulator. These are its exact colors, for anything that should look like the original:
+
+| Part | Color |
+| --- | --- |
+| The desk | black with white dots, the DOS `░` pattern |
+| Top line and date line | `#0000aa` blue, with `#55ffff` and `#55ff55` words. The clock is black on `#aa0000` |
+| A menu | black words on `#00aaaa` cyan, a wide `#0000aa` border, `[ Title ]` in `#ff5555` on black, set into the edges |
+| The picked option | the same line in white, with a `►`. No bar behind it |
+| Messages | `#ffff55` yellow on black |
+| Command windows and the file manager | black with thin `#00aaaa` lines. The picked line is black on cyan, and hot letters are yellow |
 
 **Windows**
 

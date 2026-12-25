@@ -2,6 +2,7 @@
 (() => {
   const X = window.MAXX, D = X.disk, {h} = X;
   let at = 0, list, view, box;
+  const SELECT = 'Select menu option or press / for commands';
 
   X.reload = () => {
     X.config = X.readConfig();
@@ -17,29 +18,23 @@
   };
   X.datChanged = () => { X.reload(); draw(); X.applyLook(); };
 
-  const draw = () => {
+  const window_ = (title, inside, edge) => h('section', {class: 'window menu', 'aria-label': title}, h('h2', null, `[ ${title} ]`), h('div', {class: 'box'}, inside), edge);
+  const draw = (keepAt = 0) => {
     const m = X.menus.menus[at];
     if (!X.config.menu) {
-      list = X.list([{key: 'F', label: 'File manager', act: () => X.files(), help: 'The menus are switched off in MENU.BAT, so AUTOMAXX is a file manager only.'}]);
-      box.replaceChildren(X.frame('AUTOMAXX', list.el));
+      list = X.list([{key: 'F', label: 'File manager', act: () => X.files()}], {plain: true});
+      box.replaceChildren(window_('AUTOMAXX', list.el));
     } else if (!m) {
       list = X.list([
         {key: '1', label: 'Put the sample menus back', help: 'Copies SAMPLE.DAT over your menu file.', act: () => X.attempt(() => { D.write(X.config.dat, X.toBytes(X.SAMPLE)); X.datChanged(); X.settle(); })},
-        {key: '2', label: 'Make a first menu yourself', help: 'Opens the form for making menus.', act: () => X.editMenus()}]);
-      box.replaceChildren(X.frame('No menus yet', h('p', null, `There are no menus in ${X.config.dat}.`), list.el));
+        {key: '2', label: 'Make a first menu yourself', help: 'Opens the form for making menus.', act: () => X.editMenus()}], {plain: true});
+      box.replaceChildren(window_('No menus yet', [h('p', null, `There are no menus in ${X.config.dat}.`), list.el]));
     } else {
-      list = X.list(m.options.map((o, i) => ({key: `F${i + 1}`, label: o.name, help: describe(o), tail: o.steps.some((s) => s.k === '>') ? '»' : o.steps.some((s) => s.k === '@') ? o.steps.find((s) => s.k === '@').v.split(/\s+/)[0].replace('@', '') : '', o})), {pick: (x) => run(x.o)});
-      const frame = X.frame(m.title, m.options.length ? list.el : h('p', null, 'This menu has no options yet. Choose Change the menus to add some.'), h('p', {class: 'edge'}, `Menu ${at + 1} of ${X.menus.menus.length}`));
-      frame.removeAttribute('role');
+      list = X.list(m.options.map((o, i) => ({key: `F${i + 1}`, label: o.name, o})), {pick: (x) => run(x.o), plain: true, at: keepAt});
+      const frame = window_(m.title, m.options.length ? list.el : h('p', null, 'This menu has no options yet. Choose Change the menus to add some.'), h('p', {class: 'edge'}, `[ Menu ${at + 1} of ${X.menus.menus.length} ]`));
       box.replaceChildren(frame);
     }
     view.title = m?.title || 'AUTOMAXX';
-  };
-  const describe = (o) => {
-    const go = o.steps.find((s) => s.k === '>'), cmds = o.steps.filter((s) => s.k === '+' && !/^\s*(menu|pause|beep)\s*$/i.test(s.v)).map((s) => s.v.trim()), t = o.steps.filter((s) => s.k === '@').map((s) => s.v.replace(/@/g, '')).join(' ');
-    const first = o.steps.some((s) => s.k === '?') ? 'Asks for a password. ' : '';
-    const what = cmds.length ? `Runs ${cmds[0]}${cmds.length > 1 ? ' and more' : ''}` : go ? `Goes to ${go.v}` : o.steps.some((s) => s.k === '!') ? 'Plays back some keys' : o.steps.some((s) => s.k === '+') ? 'Runs a DOS command' : 'Does nothing yet';
-    return `${first}${what}${t ? `, by itself at ${t.replace(/ +/g, ' and ')}` : ''}.`;
   };
   const show = (n) => { const all = X.menus.menus.length; if (!all) return; at = (n + all) % all; draw(); X.settle(); };
   X.showMenu = (n) => { X.close(X.stack[1]); show(n); };
@@ -53,9 +48,9 @@
     const go = async () => { if (batch.length) await X.runCommands(batch.splice(0), {stay}); };
     for (const s of o.steps) {
       if (s.k === '?') {
-        const p = await X.ask({title: 'Password', label: 'This option asks for a password.', secret: true});
+        const p = await X.ask({title: 'Password', label: 'Enter Password', secret: true});
         if (p === null) return;
-        if (p.trim().toUpperCase() !== s.v.toUpperCase()) { X.beep(); X.say('That is not the password.'); return; }
+        if (p.trim().toUpperCase() !== s.v.toUpperCase()) { X.beep(); X.say('Invalid password'); return; }
       } else if (s.k === '&') {
         const v = await X.ask({title: o.name, label: s.v || 'Your answer'});
         if (v === null) return;
@@ -86,42 +81,52 @@
   const noQuit = () => { if (X.config.quit) return false; X.beep(); X.say('Quitting to DOS is switched off in MENU.BAT.'); return true; };
   X.quit = () => {
     if (noQuit()) return;
-    X.close(X.stack[1]); X.dos();
-    X.say('You have left AUTOMAXX. Type MENU, or press Esc, to come back.');
+    X.close(X.stack[1]);
+    X.goodbye(`Good-bye from AUTOMAXX at ${new Date().toLocaleTimeString('en-US').toLowerCase()}.  Type menu to return.`);
   };
+  // "Select DRIVE", on the bottom lines: press the letter, or move to it and press Enter.
+  X.askDrive = () => new Promise((done) => {
+    const all = D.drives(); let i = all.indexOf(D.state.drive), got = null;
+    const row = h('div', {class: 'drives'});
+    const pick = (d) => { got = d; X.close(v); };
+    const paint = () => row.replaceChildren(...all.map((d, n) => h('button', {type: 'button', 'data-item': true, class: n === i ? 'on' : null, 'data-focus': n === i, tabindex: n === i ? 0 : -1, 'aria-label': `Drive ${d}, ${D.state.drives[d].label}`, onclick: () => pick(d)}, d)));
+    const go = (n) => { i = (i + n + all.length) % all.length; paint(); X.focus(); };
+    const v = {title: 'Select DRIVE', el: h('section', {class: 'dock', role: 'dialog', 'aria-label': 'Select DRIVE'}, h('p', null, 'Select DRIVE'), row), help: '', closed: () => done(got), buttons: [X.back('Cancel')],
+      keys: (k) => { const d = k.toUpperCase(); if (all.includes(d)) pick(d); else if (k === 'ArrowRight' || k === ' ') go(1); else if (k === 'ArrowLeft') go(-1); else if (k === 'Enter') pick(all[i]); else if (k === 'Escape') X.close(v); else return false; return true; }};
+    paint(); X.open(v);
+  });
   const drive = async () => {
-    const o = await X.choose({title: 'Logged drive', at: D.drives().indexOf(D.state.drive), options: D.drives().map((d) => ({key: d, label: `Drive ${d}:`, tail: D.state.drives[d].label, help: `${X.commas(D.free(d))} bytes free on drive ${d}.`}))});
-    if (o) { D.state.drive = o.key; D.save(); X.settle(); X.say(`The current drive is ${o.key}:`); }
-    return !!o;
+    const d = await X.askDrive();
+    if (d) { D.state.drive = d; D.save(); X.settle(); }
+    return !!d;
   };
   X.pickDrive = drive;
-  X.chdir = async () => { const p = await X.tree(); if (p) { X.attempt(() => D.go(p.drive, p.parts)); X.settle(); X.say(`The current directory is ${D.path(p.drive, p.parts)}`); } };
-  X.bw = () => { D.state.look.mode = D.state.look.mode === 'bw' ? undefined : 'bw'; if (!D.state.look.mode) delete D.state.look.mode; D.save(); X.applyLook(); X.say(D.state.look.mode ? 'Black and white.' : 'Color.'); };
+  X.chdir = async () => { const p = await X.tree(); if (p) { X.attempt(() => D.go(p.drive, p.parts)); X.settle(); } };
+  X.bw = () => { D.state.look.mode = D.state.look.mode === 'bw' ? undefined : 'bw'; if (!D.state.look.mode) delete D.state.look.mode; D.save(); X.applyLook(); };
 
-  // The commands behind /, in the manual's order. tools.js adds its own.
+  // The commands behind /, in his order and his words. tools.js adds its own.
   X.mainCommands = [
-    {key: 'B', label: 'BW/CO', help: 'Change between color and black and white.', act: () => X.bw()},
-    {key: 'C', label: 'ChDir', help: 'Change directory, on the tree.', act: () => X.chdir()},
-    {key: 'D', label: 'Dos shell', help: 'Type DOS commands and see what they say.', act: () => X.dos()},
-    {key: 'F', label: 'Files', help: 'The file manager.', act: () => X.files()},
-    {key: 'H', label: 'Help', help: 'How everything works.', act: () => X.help()},
-    {key: 'L', label: 'Logged', help: 'Change the current drive.', act: () => drive()},
-    {key: 'Q', label: 'Quit', help: 'Leave AUTOMAXX for the DOS prompt.', act: () => X.quit()},
-    {key: 'R', label: 'Rebuild tree', help: 'Read the disk again and write the tree file.', act: () => X.rebuild()},
-    {key: 'V', label: 'Version', help: 'What this is, and whose.', act: () => X.version()},
-    {key: 'W', label: 'Whereis', help: 'Find a file anywhere on the drive.', act: () => X.findFile()},
-    {key: 'X', label: 'eXecute', help: 'Run a DOS command.', act: () => X.dos()},
+    {key: 'B', label: 'BW/CO', help: 'toggle between black & white and multi-colors', act: () => X.bw()},
+    {key: 'C', label: 'ChDir', help: 'change directory on current drive', act: () => X.chdir()},
+    {key: 'D', label: 'Dos shell', help: 'DOS command interpreter', act: () => X.dos()},
+    {key: 'F', label: 'Files', help: 'enter file manager and DOS shell', act: () => X.files()},
+    {key: 'H', label: 'Help', help: 'access online manual', act: () => X.help()},
+    {key: 'L', label: 'Logged', help: 'change logged drive', act: () => drive()},
+    {key: 'R', label: 'Rebuild tree', help: 'force a rebuild of tree data file', act: () => X.rebuild()},
+    {key: 'V', label: 'Version', help: 'display license and copyright screen', act: () => X.version()},
+    {key: 'W', label: 'Where', help: 'find files on current disk', act: () => X.findFile()},
+    {key: 'Q', label: 'Quit', help: 'exit AUTOMAXX and return to DOS', act: () => X.quit()},
   ];
   X.altCommands = [
-    {key: 'D', label: 'Dos gateway', help: 'Type DOS commands and see what they say.', act: () => X.dos()},
-    {key: 'H', label: 'Help', help: 'How everything works.', act: () => X.help()},
-    {key: 'M', label: 'Macros', help: 'Play one of the macros in your menu file.', act: () => X.pickMacro()},
-    {key: 'R', label: 'Rebuild tree', help: 'Read the disk again and write the tree file.', act: () => X.rebuild()},
-    {key: 'V', label: 'Volume label', help: 'Give the disk a name.', act: () => X.volume()},
-    {key: 'W', label: 'Where is file finder', help: 'Find a file anywhere on the drive.', act: () => X.findFile()},
-    {key: 'Q', label: 'Quit automaxx', help: 'Leave AUTOMAXX for the DOS prompt.', act: () => X.quit()},
+    {key: 'D', label: 'Dos', help: 'DOS command interpreter', act: () => X.dos()},
+    {key: 'H', label: 'Help', help: 'access online manual', act: () => X.help()},
+    {key: 'M', label: 'Macros', help: 'play one of the macros in your menu file', act: () => X.pickMacro()},
+    {key: 'Q', label: 'Quit', help: 'exit AUTOMAXX and return to DOS', act: () => X.quit()},
+    {key: 'R', label: 'Rebuild tree', help: 'force a rebuild of tree data file', act: () => X.rebuild()},
+    {key: 'V', label: 'Volume', help: 'change the volume label', act: () => X.volume()},
+    {key: 'W', label: 'Where is', help: 'find files on current disk', act: () => X.findFile()},
   ];
-  X.altMenu = () => { if (X.top().title !== '<alt> Commands') X.commands('<alt> Commands', X.altCommands); };
+  X.altMenu = () => { if (X.top().title !== 'ALT menu') X.commands('ALT menu', X.altCommands); };
   X.altKey = (l) => { const c = X.altCommands.find((x) => x.key === l); if (!c) return false; c.act(); return true; };
   X.pickMacro = async () => {
     const all = Object.entries(X.macros).sort();
@@ -130,31 +135,33 @@
     if (o) await X.play(o.v);
   };
   X.volume = async () => {
-    const d = D.state.drive, v = await X.ask({title: 'Volume label', label: `Name for the disk in drive ${d}:`, value: D.state.drives[d].label, max: 11});
-    if (v !== null) { D.state.drives[d].label = v.trim().toUpperCase(); D.save(); X.settle(); X.say('The disk has its new name.'); }
+    const d = D.state.drive, v = await X.ask({title: 'Volume label', label: `Rename volume ${D.state.drives[d].label || '(no label)'} to:`, max: 11});
+    if (v?.trim()) { D.state.drives[d].label = v.trim().toUpperCase(); D.save(); X.settle(); X.say(`Drive ${d}: is ${D.state.drives[d].label} now`); }
   };
 
   const commands = () => X.commands('Commands', X.mainCommands);
+  const bar = (id) => document.getElementById(id);
   X.drawBar = () => {
-    const root = X.stack.length === 1, now = [...X.stack].reverse().find((v) => v.full) || X.top();
-    const items = root ? [
-      {key: '/', label: 'Commands', act: commands}, {key: 'F', label: 'File manager', act: () => X.files()}, {key: 'X', label: 'DOS', act: () => X.dos()},
-      {label: 'Alt menu', act: () => X.altMenu()}, {key: 'H', label: 'Help', act: () => X.help()}, {label: 'Your setup', act: () => X.setup()},
-    ] : [{label: 'Alt menu', act: () => X.altMenu()}, {key: 'Alt H', label: 'Help', act: () => X.help()}];
-    const bar = document.getElementById('bar');
-    bar.replaceChildren(h('strong', null, root ? 'AUTOMAXX' : now.title), ...items.map(X.button));
-    bar.toggleAttribute('inert', !root && !X.top().full);
+    const root = X.stack.length === 1 || !X.stack.some((v, i) => i && v.full), now = [...X.stack].reverse().find((v) => v.full) || X.top(), w = D.here();
+    const [name, words] = now.head || ['', now.title];
+    bar('bar').className = root ? 'root' : 'dark';
+    bar('title').replaceChildren(...(root ? ['AUTOMAXX v3.41 on the web', h('span', {class: 'long', style: 'color: inherit'}, ' (c) 1986-90 The Computer Enhancement Group.')] : [name && h('span', null, `${name}: `), words]).filter(Boolean));
+    bar('time').hidden = !!now.alone;
+    bar('status').hidden = !root; bar('hint').hidden = !root;
+    bar('status').replaceChildren(h('span', null, new Date().toLocaleDateString('en-US', {weekday: innerWidth < 480 ? 'short' : 'long', month: innerWidth < 480 ? 'short' : 'long', day: 'numeric', year: 'numeric'}).replace(',', ' ')), h('span', null, D.path(w.drive, w.parts)));
+    bar('hint').textContent = X.stack.length > 1 ? '\u00a0' : 'Press  <alt> H  for Help';
   };
 
   X.startMenu = () => {
     X.reload();
     box = h('div', {class: 'menus'});
     view = {
-      el: box, title: 'AUTOMAXX', full: true, help: () => list.help(),
+      el: box, title: 'AUTOMAXX', full: true, help: () => (X.config.menu && X.menus.menus.length ? SELECT : 'Press / for commands'), right: commands,
       buttons: () => {
         const many = X.menus.menus.length > 1 && !X.config.secure && X.config.menu;
-        return [many && {key: '◄', label: 'Previous', say: 'Previous menu', act: () => show(at - 1)}, many && {key: '►', label: 'Next', say: 'Next menu', act: () => show(at + 1)},
-          at > 0 && !X.config.secure && {key: 'Home', label: 'First', say: 'First menu', act: () => show(0)}, X.config.menu && {label: 'Change the menus', class: 'main', act: () => X.editMenus()}];
+        return [{key: '/', label: 'Commands', act: commands}, {key: 'F', label: 'File manager', act: () => X.files()}, {key: 'X', label: 'eXecute DOS', act: () => X.dos()}, {label: 'ALT menu', act: () => X.altMenu()}, {key: 'H', label: 'Help', act: () => X.help()},
+          many && {label: '◄ Previous', say: 'Previous menu', act: () => show(at - 1)}, many && {label: 'Next ►', say: 'Next menu', act: () => show(at + 1)},
+          X.config.menu && {label: 'Change the menus', class: 'main', act: () => X.editMenus()}, {label: 'Your setup', class: 'main', act: () => X.setup()}];
       },
       keys: (k, e) => {
         const turn = !X.config.secure && X.config.menu, n = /^F[1-8]$/.test(k) ? +k.slice(1) : /^[1-8]$/.test(k) ? +k : 0, m = X.menus.menus[at];
@@ -166,6 +173,7 @@
         else if (k === 'End' && turn) show(X.menus.menus.length - 1);
         else if (n && m && X.config.menu) { if (!m.options[n - 1]) return false; list.to(n - 1); run(m.options[n - 1]); }
         else if (list.keys(k, e)) return true;
+        else if (/^x$/i.test(k)) X.dos();
         else { const c = X.mainCommands.find((x) => x.key === k.toUpperCase()); if (!c) return false; c.act(); }
         return true;
       },
@@ -249,7 +257,7 @@
         spot.replaceChildren(field('o-value', 'Which menu', value), row);
       } else if (k === 'program') { value = choice(PROGRAMS, PROGRAMS.some(([p]) => p === v) ? v : 'pegs'); spot.replaceChildren(field('o-value', 'Which program', value)); }
       else if (k === 'file') { value = text(v || 'c:\\readme.txt', 100); spot.replaceChildren(field('o-value', 'Where the file is', value, 'A name that isn\'t there yet starts a new file.')); }
-      else if (k === 'keys') { value = text(v || '', 128); spot.replaceChildren(field('o-value', 'The keys', value, '\\1 to \\9 and \\0 are F1 to F10. Others go in braces: {enter} {esc} {down} {alt+c}')); }
+      else if (k === 'keys') { value = text(v || '', 128); spot.replaceChildren(field('o-value', 'The keys', value, '\\1 to \\9 and \\0 are F1 to F10, \\| is Enter and \\[ is Esc. MACROS.DOC on drive C: lists the rest.')); }
       else {
         value = h('textarea', {rows: 4, value: v || '', spellcheck: 'false', autocapitalize: 'off'});
         spot.replaceChildren(field('o-value', k === 'lines' ? 'The lines, as they stand in the file' : 'The commands, one to a line', value, k === 'lines' ? '+ command, > menu, ? password, @ time, & question, ! keys' : 'Like DIR C:\\LETTERS or TYPE C:\\README.TXT'),
