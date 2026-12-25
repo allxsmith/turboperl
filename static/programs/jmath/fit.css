@@ -21,8 +21,8 @@ div#uipanel { float: none; box-sizing: border-box; height: auto; flex: none; dis
   #run { flex: 1; }
   #uipanel .group:first-of-type { order: 1; width: 100%; }
   #wsname, #select { flex: 1; width: 0; }
-  #uipanel .group ~ .group { flex: 1; }
-  #uipanel .group ~ .group input { flex: 1; padding: 0 4px; }
+  #uipanel .group ~ .group { flex: 1 0 auto; }
+  #uipanel .group ~ .group input { flex: 1; padding: 0 6px; }
   #uipanel input, #uipanel select, textarea#input, textarea#output { font-size: 16px; }
   #panes, #panes.down { min-height: 420px; }
   #panes.down { grid-template-rows: 55fr 45fr; }
