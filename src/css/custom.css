@@ -174,6 +174,7 @@ blockquote p::after { content: '”'; }
 .maxx-open:hover { background: var(--dos-yellow); color: #000; }
 [data-theme='dark'] .maxx-open { background: var(--dos-yellow); color: #000; }
 @media (max-width: 760px) { .maxx { font-size: 16px; } .maxx-desk { padding: 16px 8px 24px; min-height: 0; } .maxx-window { padding: 0 14px; } .maxx-panel { padding: 10px 2px; } .maxx .maxx-row { gap: 6px; padding: 9px 6px; } .maxx .maxx-title { font-size: 1rem; } }
+@media (max-height: 800px) { .maxx-dialog .maxx .maxx-hint { display: none; } .maxx-dialog .maxx-message { padding-bottom: 10px; } }
 @media (hover: none) { .maxx .maxx-hint { display: none; } .maxx-message { padding-bottom: 12px; } }
 @media (max-width: 560px) { .maxx-date { display: none; } .maxx-foot { justify-content: center; } }
 
