@@ -7,12 +7,15 @@ var SQL, db, have = {}, parts = {};
 var coming = {};
 function get(file) { return new Promise(function (ok, bad) { coming[file] = [ok, bad]; postMessage({want: file}); }); }
 async function fetchPart(name) {
-	var blob = new Blob([await get('data/' + name + '.bin')]), head = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
-	if (head[0] === 0x1f && head[1] === 0x8b) {
-		if (typeof DecompressionStream === 'undefined') throw new Error('This browser is too old to unpack the data. A version from 2023 or later will do.');
-		blob = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
-	}
-	return new Uint8Array(await blob.arrayBuffer());
+	var bytes = new Uint8Array(await get('data/' + name + '.bin'));
+	if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return bytes;
+	if (typeof DecompressionStream === 'undefined') throw new Error('This browser is too old to unpack the data. A version from 2023 or later will do.');
+	// gzip keeps the full size in its last four bytes
+	var out = new Uint8Array(new DataView(bytes.buffer).getUint32(bytes.length - 4, true)), at = 0;
+	var gz = new DecompressionStream('gzip'), writer = gz.writable.getWriter(), reader = gz.readable.getReader(), r;
+	writer.write(bytes).catch(function () {}); writer.close().catch(function () {});
+	while (!(r = await reader.read()).done) { out.set(r.value, at); at += r.value.length; }
+	return out;
 }
 async function start() {
 	var both = await Promise.all([get('lib/sql-wasm.wasm').then(function (b) { return initSqlJs({wasmBinary: b}); }), fetchPart('core')]);

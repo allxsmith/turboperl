@@ -26,8 +26,9 @@
 			var res = await fetch(file), total = +res.headers.get('content-length') || 0, got = 0, chunks = [];
 			if (!res.ok) throw new Error('The data could not be loaded (' + res.status + '). Please try again.');
 			for (var reader = res.body.getReader(), r; !(r = await reader.read()).done;) { chunks.push(r.value); got += r.value.length; if (/bin$/.test(file)) loading(got, total); }
-			var data = await new Blob(chunks).arrayBuffer();
-			worker.postMessage({file: file, data: data}, [data]);
+			var data = new Uint8Array(got), at = 0;
+			chunks.forEach(function (c) { data.set(c, at); at += c.length; });
+			worker.postMessage({file: file, data: data.buffer}, [data.buffer]);
 		} catch (e) { worker.postMessage({file: file, error: /loaded/.test(e.message) ? e.message : 'The data could not be loaded. Please check the connection and try again.'}); }
 	}
 	function say(text) { $('status').textContent = text; }
