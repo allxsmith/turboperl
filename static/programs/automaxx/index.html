@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>AUTOMAXX on the web</title>
+<meta name="description" content="AUTOMAXX re-created for the browser from its 1990 manual: menus you write yourself, and a file manager over a pretend disk.">
+<!-- Where the other programs in static/programs live, seen from this page. -->
+<meta name="programs" content="../">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="maxx">
+  <header id="bar" role="toolbar" aria-label="Commands"></header>
+  <main id="desk"></main>
+  <footer id="foot">
+    <div id="keys" role="toolbar" aria-label="Keys"></div>
+    <p id="message" role="status">Starting.</p>
+  </footer>
+</div>
+<div id="blank" hidden><p id="clock"></p></div>
+<noscript>AUTOMAXX on the web needs JavaScript.</noscript>
+<script src="js/disk.js"></script>
+<script src="js/sample.js"></script>
+<script src="js/dat.js"></script>
+<script src="js/screen.js"></script>
+<script src="js/dos.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/files.js"></script>
+<script src="js/setup.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/start.js"></script>
+</body>
+</html>
