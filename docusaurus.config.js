@@ -44,10 +44,11 @@ export default {
       ],
     },
     footer: {
-      copyright: 'Made by his family, with a lot of pride. The software and the quotes are his.',
+      copyright: 'Made by his family, with a lot of pride. The software is his.',
     },
     prism: {
-      theme: themes.github,
+      // vsLight with its bright red a shade darker, so it reads on the grey behind it.
+      theme: {...themes.vsLight, styles: themes.vsLight.styles.map((x) => (x.style.color === 'rgb(255, 0, 0)' ? {...x, style: {color: '#c00000'}} : x))},
       darkTheme: themes.vsDark,
       additionalLanguages: ['perl'],
     },
