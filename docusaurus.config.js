@@ -20,7 +20,7 @@ export default {
   onBrokenAnchors: 'throw',
   i18n: {defaultLocale: 'en', locales: ['en']},
   headTags: preview ? [{tagName: 'script', attributes: {}, innerHTML: "if(!location.hash)history.replaceState(null,'','#/')"}, {tagName: 'meta', attributes: {name: 'claude:search', content: 'Preview of a website about one programmer\'s software, from a 1990 DOS shell to a Connect Four engine, with several of the programs running in the page. The front page looks like a blue DOS file manager; pick a program to read its page, or open the timeline. Also a software museum, tribute site or portfolio.'}}] : [],
-  plugins: ['./plugins/software.js', ...(preview ? ['./plugins/one-file.js'] : [])],
+  plugins: ['./plugins/software.js', './plugins/manual.js', ...(preview ? ['./plugins/one-file.js'] : [])],
   presets: [
     ['classic', /** @type {import('@docusaurus/preset-classic').Options} */ ({
       docs: {routeBasePath: 'software', sidebarPath: './sidebars.js', editUrl: repo ? `${repo}/edit/main/` : undefined},

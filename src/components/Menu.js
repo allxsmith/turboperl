@@ -32,6 +32,7 @@ function build({items, groups}) {
     {name: 'Timeline', help: 'Year by year, from 1986 to today.', to: '/timeline'},
     {name: 'About the Computer Enhancement Group', help: 'The group, and the man behind it.', to: '/about'},
     {name: 'Add a program', help: 'One command asks a few questions and writes the page.', to: '/add'},
+    {name: 'The AUTOMAXX manual', help: 'All 46 pages from 1990, to read right here.', to: '/manual'},
     {name: 'Front page', help: 'Back to the start.', to: '/'},
   ]);
   return windows;
