@@ -6,6 +6,7 @@ year: "2012"
 sidebar_position: 2012.02
 when: "December 2012"
 lang: "JavaScript, canvas"
+runs: true
 ---
 
 <Facts />
@@ -14,8 +15,30 @@ A map of every U.S. county drawn straight onto the page, with a list of 2010 cen
 
 > I used an "Albers" projection to project the map -- gives the USA the look everyone is used to ...
 
+<Program src="heatmap" name="Census Heatmap" height={680} />
+
+Point at a county for its number. Click to zoom in six times, and click again to come back. The numbers beside the color bar show the county they belong to.
+
+## What we changed
+
+This is his own page, saved from turboperl.com, and nearly all of it is as he wrote it. Some files it needed were not saved, so these stand in:
+
+- **The county outlines and names** come from his [DCMaps](/software/dcmaps), stretched to fit.
+- **The data** is what the two programs share: 20 of his 108 maps work, on weather, cancer and health. The others are at the end of the list, under "Files not saved".
+- **Small screens:** the map shrinks to fit, and clicks still land on the right county.
+
+[Read his page as he wrote it](pathname:///programs/heatmap/original.txt).
+
+## How it works
+
+Each county gets its color from its place in line, not from its number, so one giant county cannot wash out the rest:
+
+```js
+fipsColor[o[i].fips] = gradientColor(Math.floor(1280*i/o.length));
+```
+
 ## What we have, and what we are still looking for
 
-**Found:** The announcement.
+**Found:** The whole page, in a version he was still adding to after 2014.
 
-**Still looking for:** The page. A 2014 log shows it was still being visited.
+**Still looking for:** His outlines file, `county800x540.090.js`, and 88 data files, the 2010 census ones among them.

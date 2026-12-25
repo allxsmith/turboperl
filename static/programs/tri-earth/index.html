@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRI to Earth</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <label>Show <select id="layer">
+    <option value="TRI_US">All facilities</option>
+    <option value="TRI_Mercury">Released mercury</option>
+    <option value="TRI_Dioxins">Released dioxins</option>
+    <option value="TRI_Carcinogens">Released 10,000 pounds or more of carcinogens to the air</option>
+    <option value="TRI_US3D">3D view: pounds released, by state</option>
+    <option value="TRI_AZ3D">3D view: Arizona</option>
+  </select></label>
+  <label>Go to <select id="place"></select></label>
+  <span class="zoom"><button type="button" id="in" aria-label="Zoom in">+</button><button type="button" id="out" aria-label="Zoom out">&minus;</button></span>
+</header>
+<main>
+  <canvas id="map" tabindex="0" role="application" aria-label="Map. Arrow keys move it, plus and minus zoom."></canvas>
+  <div id="title"></div>
+  <div id="card" hidden><button type="button" id="close" aria-label="Close">&times;</button><div id="text" aria-live="polite"></div></div>
+</main>
+<p id="status" role="status"></p>
+<noscript>This map needs JavaScript.</noscript>
+<script src="app.js"></script>
+</body>
+</html>

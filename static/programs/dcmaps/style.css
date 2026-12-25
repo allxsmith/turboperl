@@ -1,0 +1,113 @@
+/* The colors, borders and lettering are the applet's own. The layout bends for small screens. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: #000; font: 15px/1.35 "Times New Roman", Times, "Liberation Serif", serif; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid #0000aa; outline-offset: 2px; }
+
+#app { position: relative; max-width: 1180px; margin: 0 auto; padding: 6px 8px 0; display: grid; gap: 4px 8px;
+  grid-template: "head" "z" "map" "y" "x" "pick" "tree" "status" / minmax(0, 1fr); }
+header { grid-area: head; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.tick { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #00f; }
+.tick input { width: 20px; height: 20px; margin: 0; accent-color: #415f99; }
+.history { display: inline-flex; }
+.history button { width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.history button:disabled { cursor: default; }
+.history canvas { width: 34px; height: 32px; image-rendering: pixelated; vertical-align: middle; }
+.plain { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 14px; cursor: pointer; text-decoration: none; color: #000;
+  font: 14px/1.2 Arial, "Liberation Sans", sans-serif; background: #e0dfe3; border: 2px solid; border-color: #fff #716f64 #716f64 #fff; outline-offset: 1px; box-shadow: 0 0 0 1px #9d9da1; }
+.plain:active { border-color: #716f64 #fff #fff #716f64; }
+
+/* sliders */
+.axis { min-width: 0; }
+.axis.z { grid-area: z; } .axis.y { grid-area: y; } .axis.x { grid-area: x; }
+.title { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 32px; padding: 2px 4px; border: 1px solid transparent; background: none; text-align: center; }
+.assign .title { border-color: #f00; cursor: pointer; min-height: 44px; }
+.row { display: flex; align-items: center; gap: 10px; }
+.row .tick { flex: none; min-width: 32px; justify-content: center; }
+.slider { position: relative; flex: 1; min-width: 0; height: 64px; margin: 0 26px; touch-action: pan-y; }
+.bar { position: absolute; left: 0; right: 0; top: 22px; height: 20px; cursor: grab; }
+.seg { position: absolute; top: 0; bottom: 0; border: 1px solid #000; }
+.handle { position: absolute; top: -12px; bottom: -12px; width: 44px; margin-left: -22px; padding: 0; border: 0; background: none; cursor: ew-resize; touch-action: none; }
+.handle::before { content: ""; position: absolute; left: 20px; width: 5px; top: 8px; bottom: 8px; background: #000; }
+.mark, .pct { position: absolute; font-size: 14px; line-height: 16px; white-space: nowrap; transform: translateX(-50%); }
+.mark { top: 2px; padding: 0 2px; border: 1px solid transparent; background: none; cursor: pointer; }
+.mark::after { content: ""; position: absolute; inset: -6px -4px -2px; }
+.mark.on { border-color: #00c800; }
+.pct { top: 45px; pointer-events: none; }
+
+/* map */
+#mapBox { grid-area: map; min-width: 0; background: #000; line-height: 0; }
+#map { width: 100%; aspect-ratio: 737 / 489; display: block; touch-action: pan-x pan-y; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+#over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#balloon { position: absolute; max-width: min(430px, calc(100% - 12px)); padding: 6px 12px 8px; background: #ffffe1; border: 1px solid #000; border-radius: 10px; font-size: 14px; line-height: 1.25; pointer-events: none; z-index: 2; }
+#balloon table { border-collapse: collapse; }
+#balloon td { vertical-align: top; padding: 0; }
+#balloon td:first-child { text-align: right; padding: 0 5px 0 8px; white-space: nowrap; }
+
+/* tree */
+#tree { grid-area: tree; min-width: 0; border: 1px solid #000; height: 420px; overflow: auto; font: 14px/1.25 Helvetica, Arial, "Liberation Sans", sans-serif; }
+#list button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 4px 8px; border: 0; background: none; text-align: left; cursor: pointer; }
+#list button:hover { background: #ffffe1; }
+#list button:focus-visible { outline-offset: -3px; }
+#list .item { padding-left: 34px; }
+#list .item[aria-pressed="true"] { background: #c0c0c0; }
+#list .gone { padding: 6px 8px 6px 34px; color: #666; }
+.box { position: relative; flex: none; width: 13px; height: 13px; border: 1px solid #000; background: linear-gradient(#000, #000) center / 100% 1px no-repeat, #aeffff; }
+[aria-expanded="false"] > .box { background: linear-gradient(#000, #000) center / 100% 1px no-repeat, linear-gradient(#000, #000) center / 1px 100% no-repeat, #aeffff; }
+#pick { grid-area: pick; padding: 8px 10px; background: #ffffe1; border: 1px solid #000; border-radius: 10px; }
+#pick p { margin: 0 0 6px; }
+#pick div { display: flex; flex-wrap: wrap; gap: 8px; }
+#status { grid-area: status; min-height: 20px; margin: 2px 0; font-size: 14px; }
+#foot { max-width: 1180px; margin: 0 auto; padding: 6px 10px; background: #eeeeff; }
+#foot img { vertical-align: middle; }
+
+/* windows */
+#legend, #dialog { padding: 0; color: #000; background: #d4d0c8; border: 1px solid #66667e; box-shadow: inset 0 0 0 1px #fff, 0 0 0 2px #a8a9bb, 0 0 0 3px #66667e; font: 14px/1.3 Arial, "Liberation Sans", sans-serif; }
+#legend { position: relative; grid-column: 1; margin: 4px; z-index: 3; overflow-x: auto; }
+#legend h2, #dialog h2 { display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 5px 8px; font-size: 14px; color: #fff; background: #415f99; }
+#legend p { margin: 6px 8px; }
+#legend table { border-collapse: collapse; margin: 0 8px 8px; }
+#legend th, #legend td { border: 1px solid #000; padding: 2px 6px; font-weight: 400; text-align: right; white-space: nowrap; }
+#legend tr:last-child td { border-color: transparent; }
+#legend i { display: inline-block; width: 20px; height: 11px; margin-right: 10px; float: left; margin-top: 3px; }
+#dialog { width: min(560px, calc(100vw - 20px)); }
+#dialog::backdrop { background: rgba(0, 0, 0, .35); }
+#dialog h2 button { width: 44px; height: 32px; margin: -2px -4px -2px 0; font-weight: 700; color: #000; background: #e0dfe3; border: 2px solid; border-color: #fff #716f64 #716f64 #fff; cursor: pointer; }
+#dialog .body { padding: 6px 16px; }
+.fields { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: center; padding: 12px; border: 1px solid #9c9c9e; box-shadow: 1px 1px 0 #fff; }
+.fields label { text-align: right; }
+.fields input { min-height: 44px; width: 100%; padding: 4px 6px; font-size: 16px; border: 2px solid; border-color: #716f64 #fff #fff #716f64; background: #fff; }
+#dlgError { min-height: 1.3em; margin: 8px 0 0; color: #a00000; }
+#dialog footer { display: flex; justify-content: flex-end; gap: 8px; padding: 8px 12px; border-top: 1px solid #9d9da1; }
+#dialog footer button { min-width: 80px; min-height: 44px; background: #e0dfe3; border: 2px solid; border-color: #fff #716f64 #716f64 #fff; box-shadow: 0 0 0 1px #716f64; cursor: pointer; }
+
+/* room for his own arrangement: tree on the left, one slider on each side of the map */
+@media (min-width: 820px) {
+  #app { grid-template: "head z ." auto "tree map y" auto ". x ." auto "pick pick pick" auto "status status status" auto / clamp(190px, 20vw, 236px) minmax(0, 1fr) 128px; }
+  #toData { display: none; }
+  .axis.z .slider, .axis.x .slider { max-width: 640px; margin-inline: auto; width: calc(100% - 110px); flex: none; }
+  .axis.x .row { justify-content: center; }
+  .axis.x .row .tick { position: absolute; margin-left: calc(-1 * min(640px, 100% - 110px) - 70px); }
+  .axis.x .row { position: relative; }
+  #tree { height: 0; min-height: 100%; }
+  #list button { min-height: 28px; padding-block: 3px; }
+  #list .item { padding-left: 29px; }
+  #list .gone { padding: 4px 8px 4px 29px; }
+  .axis.y { display: grid; grid-template-columns: 30px 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .axis.y .title { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: -.18em; font: 13px/1 "Courier New", Courier, "Liberation Mono", monospace; padding: 0; min-height: 0; overflow: hidden; }
+  .axis.y .row { display: contents; }
+  .axis.y .tick { grid-column: 2; grid-row: 2; justify-content: flex-start; min-width: 0; padding-left: 38px; }
+  .axis.y .slider { grid-column: 2; grid-row: 1; width: auto; height: auto; margin: 12px 0; touch-action: none; }
+  .axis.y .bar { left: 38px; right: auto; width: 20px; top: 0; bottom: 0; height: auto; }
+  .axis.y .seg { left: 0; right: 0; top: auto; }
+  .axis.y .handle { left: -12px; right: -12px; width: auto; height: 44px; margin: 0; margin-bottom: -22px; top: auto; cursor: ns-resize; }
+  .axis.y .handle::before { left: 8px; right: 8px; width: auto; top: 20px; bottom: auto; height: 5px; }
+  .axis.y .mark, .axis.y .pct { transform: translateY(50%); }
+  .axis.y .mark { left: 60px; top: auto; }
+  .axis.y .pct { left: auto; right: calc(100% - 34px); top: auto; }
+  #legend { position: absolute; left: 4px; bottom: 60px; margin: 0; touch-action: none; }
+  #legend h2 { cursor: move; }
+}
+@media (min-width: 820px) and (pointer: coarse) { #list button { min-height: 44px; } }

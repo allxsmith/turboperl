@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="format-detection" content="telephone=no" />
+		<meta name="Subject" content="Heatmap for Census County data">
+		<meta name="Description" content="Heatmap webtoy. Interesting maps for Census County data.">
+
+		<title>Heatmap webtoy</title>
+		
+		<link rel="stylesheet" href="fit.css">
+		<script src="stand-ins.js"></script>
+		<script src="county.js"></script>
+
+		<style>
+			body {
+				margin: 0px;
+				padding: 0px;
+			}
+			
+			#mapCanvas {
+				border: 1px solid #9C9898;
+			}
+		</style>
+		<script>
+
+			var w, h, zoomed=false, mousedown=false, dragPt;
+			var canvas, context;
+			var imgData;
+			
+			window.onload = function(){
+				canvas = document.getElementById("mapCanvas");
+				context = canvas.getContext("2d");
+				w = canvas.width;
+				h = canvas.height;
+  				
+				canvas.addEventListener('mousemove', on_canvas_move, false);
+			//	canvas.addEventListener('mousedown', on_canvas_down, false);
+			//	canvas.addEventListener('mouseup', on_canvas_up, false);
+				canvas.addEventListener('click', on_canvas_click, false);
+								
+			//	zoomMap(w/8000,h/5400,0,0,0,0);		// scale to canvas
+			
+				clearMap();
+				drawMap();
+				if(typeof(Storage)!=="undefined" && localStorage.dataset) {
+					dataset = JSON.parse(localStorage.dataset);
+				} else { // start with this dataset				
+					dataset = {unit:" F", flag:1.5, file: "MeanAnnualTemperatureF.txt",	dec:1, title:"Mean Annual Temperature F"};					
+				}
+				drawDataset(dataset);
+			};
+			
+			function drawMap() {
+				for (var i=0; i<county.length; i++)
+					drawPolygon(county[i].Pts,"#000","lightgray");
+			}
+			
+			//	ctx is hidden large canvas for zoomed map
+			//	mouse drag on canvas determines x,y
+			//	var imgData = context.getImageData(x, y, width, height);
+			//	context.putImageData(imgData,0, 0);
+			
+			function clearMap() {
+				context.rect(0,0,w,h);
+				context.fillStyle = "black";
+   				context.fill();
+			}
+
+			function zoomMap(Fx,Fy,Ox,Oy,Tx,Ty) {
+				for (var i=0; i<county.length; i++) {
+					var pts = county[i].Pts;
+					for (var j=0; j < pts.length; j++) {
+						pts[j][0] = Fx*(pts[j][0]-Ox) + Tx;
+						pts[j][1] = Fy*(pts[j][1]-Oy) + Ty;
+					}
+				}
+			}
+						
+			function on_canvas_down(ev) {
+ 			//	console.log('mousedown:  x=' + ev.offsetX + ' y=' + ev.offsetY);
+ 				mousedown = true;
+ 				dragPt = [ev.offsetX, ev.offsetY];
+ 			}
+ 			
+			function on_canvas_up(ev) {
+ 				mousedown = false;
+ 			//	console.log('mouseup:  x=' + ev.offsetX + ' y=' + ev.offsetY);
+ 			//	return;
+ 				if (ev.offsetX==dragPt[0] && ev.offsetY==dragPt[1]) return;
+ 				clearMap();
+ 				zoomMap(1,1,dragPt[0],dragPt[1],ev.offsetX,ev.offsetY);
+ 				drawMap();
+ 			}
+ 					
+			function on_canvas_click(ev) {
+				if (dataset.flag == '3')
+					return;
+ 				if (!zoomed) {
+ 					zoomMap(6,6,mapX(ev), mapY(ev),w/2,h/2);
+ 					zoom = {fx:6, fy:6, x:mapX(ev), y:mapY(ev)};
+ 				} else
+ 					zoomMap(1/zoom.fx,1/zoom.fy,w/2,h/2,zoom.x,zoom.y);
+
+ 				zoomed = !zoomed;	
+ 				
+  				if (!dataset) {
+					clearMap();
+ 					drawMap();
+ 				} else {
+ 					if (zoomed) {
+ 						if (!imgData) imgData = context.getImageData(0, 0, w, h);
+						clearMap();
+ 						drawDataset(dataset);
+ 					} else {
+ 						if (imgData) context.putImageData(imgData,0, 0);
+ 						else {
+							clearMap();
+ 							drawDataset(dataset);
+ 						}
+ 					}
+ 				}
+			}
+ 			
+
+			function on_canvas_move(ev) {
+				for (var i=0; i<oLegend.length; i++) {
+					if (point_in_Rect(oLegend[i].r,[mapX(ev),mapY(ev)])) {
+						showInfo(oLegend[i].fips);
+						return;
+					}
+				}
+				
+   				for (var i=0; i<county.length; i++) {
+   					if (point_in_Poly(county[i].Pts,[mapX(ev),mapY(ev)]))
+    					break;  // Note: This logic assumes VA cities preceed VA counties.
+				}
+				showInfo((i < county.length) ? county[i].fips : undefined);
+			}
+
+
+			function showInfo(fips) {
+				if (!fips) {
+					document.getElementById('info').innerHTML = '';
+					return;
+				}
+				if (dataset) {
+					var prefix = (dataset.unit == '$') ? '$ ' : '';
+					var suffix = (dataset.unit == '$') ? ''  : dataset.unit;
+					var stfips = fips.substr(0,2)+'000';
+					var co = (fips    in fipsData) ? prefix + numformat(fipsData[fips],dataset.dec)      + suffix : 'No Data';
+					var st = (stfips  in fipsData) ? prefix + numformat(fipsData[stfips],dataset.dec)    + suffix : 'No data';
+					var us = ('00000' in fipsData) ? prefix + numformat(fipsData['00000'],dataset.dec)   + suffix : 'No data';
+					document.getElementById('info').innerHTML = '<table><tr>'
+					 +  '<td width="20"> &nbsp; </td>'
+					 +  '<td width="200">' + fipsName[fips]   + '</td>'
+					 +  '<td width="200">' + fipsName[stfips] + '</td>'
+					 +  '<td width="200"> United States   </td>'
+					 +  '</tr>'
+					 +  '<tr>'
+					 +  '<td width="20"> &nbsp; </td>'
+					 +  '<td>' + co + '</td>'
+					 +  '<td>' + st + '</td>'
+					 +  '<td>' + us + '</td>'
+					 +  '</tr></table>';
+				} else {
+					document.getElementById('info').innerHTML = '<table><tr>'
+					 +  '<td width="20"> &nbsp; </td>'
+					 +  '<td>' + fipsName[fips] + '</td>'
+					 +  '</tr></table>';
+				}
+			}
+			
+			var oLegend = [];
+			function drawLegend(flag,o) {
+				oLegend = [];
+				if (flag == '2')	// no legend needed
+					return;
+				var ctx = canvas.getContext("2d");
+				var w = canvas.width;
+				var h = canvas.height;
+				var x = w - 20;
+				var y = h - 210;
+				
+				var gradient=ctx.createLinearGradient(x,y,x,y+200);
+				if (flag == '1') {
+					gradient.addColorStop(   0,"red");
+					gradient.addColorStop( 1/4,"yellow");
+					gradient.addColorStop( 2/4,"green");
+					gradient.addColorStop( 3/4,"cyan");
+					gradient.addColorStop(   1,"blue");
+				} else if (flag == '1.5') {
+					gradient.addColorStop(   0,"red");
+					gradient.addColorStop( 1/5,"yellow");
+					gradient.addColorStop( 2/5,"green");
+					gradient.addColorStop( 3/5,"cyan");
+					gradient.addColorStop( 4/5,"blue");
+					gradient.addColorStop(   1,"magenta");
+				} else {
+					gradient.addColorStop(0,"white");
+					gradient.addColorStop(1,"black");
+				}
+				ctx.fillStyle=gradient;
+				ctx.fillRect(x,y,18,200);
+				
+				ctx.font="10px Verdana";
+				ctx.textAlign="right"; 
+				ctx.textBaseline="middle";
+				ctx.fillStyle = 'white';
+
+				var i = [o.length-1,Math.floor(0.75*o.length),Math.floor(0.50*o.length),Math.floor(0.25*o.length),0];
+				ctx.fillText(numformat2(o[i[0]].value),x-2,y);
+				ctx.fillText(numformat2(o[i[1]].value),x-2,y+50);
+				ctx.fillText(numformat2(o[i[2]].value),x-2,y+100);
+				ctx.fillText(numformat2(o[i[3]].value),x-2,y+150);
+				ctx.fillText(numformat2(o[i[4]].value),x-2,y+200);
+
+				oLegend[0] = {fips:o[i[0]].fips, r:[x-30,y-5,    30,10]};
+				oLegend[1] = {fips:o[i[1]].fips, r:[x-30,y-5+50, 30,10]};
+				oLegend[2] = {fips:o[i[2]].fips, r:[x-30,y-5+100,30,10]};
+				oLegend[3] = {fips:o[i[3]].fips, r:[x-30,y-5+150,30,10]};
+				oLegend[4] = {fips:o[i[4]].fips, r:[x-30,y-5+200,30,10]};
+			
+			}
+			
+			
+			function numformat2(x) {
+				var u = x.toString().split(".");
+				var x1 = u[0];
+				var x2 = (u[1] !== undefined) ? '.' + x.toFixed(1).split(".")[1] : '';
+				return commify(x1) + x2;
+			};
+			
+						
+			function numformat(x,decPlaces) {
+				if (typeof x === "string") x = parseFloat(x);
+				x = (decPlaces !== undefined) ? x.toFixed(decPlaces).split(".") : x.toString().split(".");
+				var x1 = x[0];
+				var x2 = (x[1] !== undefined) ? '.' + x[1] : '';
+				return (decPlaces === undefined) ? commify(x1) + x2 : ((decPlaces > 0) ? commify(x1) + x2 : commify(x1));
+			};
+
+		
+			function commify(x) {
+				var n = x.length;
+				return (n <= 3) ? x : commify(x.substr(0,n-3))+ ',' + x.substr(n-3,3);
+			};
+
+			
+			function drawPolygon(poly,rgbFill,rgbStroke) {
+				//var canvas = document.getElementById("mapCanvas");
+				//var context = canvas.getContext("2d");
+				context.beginPath();
+				context.moveTo(poly[0][0],poly[0][1]);
+				for (var i=1; i<poly.length; i++)
+					context.lineTo(poly[i][0],poly[i][1]);
+	 			context.closePath();
+				context.lineWidth = 1;
+				context.fillStyle = rgbFill;
+				context.fill();
+				context.strokeStyle = rgbStroke;
+				context.stroke();
+			}
+			
+
+			function point_in_Poly(poly, pt) {
+				var x = pt[0], y = pt[1];
+				for (var i=0, c=false, j=poly.length-1; i < poly.length; j = i++)
+			 		((poly[i][1] > y) != (poly[j][1] > y))
+					&& (x < (poly[j][0] - poly[i][0]) * (y - poly[i][1]) / (poly[j][1] - poly[i][1]) + poly[i][0])
+					&& (c = !c);
+				return c;
+			}
+			
+			
+			function point_in_Rect(r, pt) {
+				var x = pt[0], y = pt[1];
+				return (r[0] <= x && x <= r[0]+r[2] && r[1] <= y && y <= r[1]+r[3]); 
+			}
+			
+			
+			function gradientGray(r) {
+				return 'rgb('+ r + ',' + r + ',' + r +')';
+			}
+
+														
+			function gradientColor(i) {
+				if (i < 256) return gradient({r:255,g:0,b:255},{r:0,g:0,b:255},i/256);	// magenta -> blue
+				i -= 256;
+				if (i < 256) return gradient({r:0,g:0,b:255},{r:0,g:255,b:255},i/256);	// blue -> cyan
+				i -= 256;
+				if (i < 256) return gradient({r:0,g:255,b:255},{r:0,g:255,b:0},i/256);	// cyan -> green
+				i -= 256;
+				if (i < 256) return gradient({r:0,g:255,b:0},{r:255,g:255,b:0},i/256);	// green -> yellow
+				i -= 256;
+				return gradient({r:255,g:255,b:0},{r:255,g:0,b:0},(i % 256)/256);		// yellow -> red
+			}			
+
+
+			function gradient(rgb1,rgb2,alpha) {
+				var r = Math.floor(rgb1.r + alpha * (rgb2.r - rgb1.r));
+				var g = Math.floor(rgb1.g + alpha * (rgb2.g - rgb1.g));
+				var b = Math.floor(rgb1.b + alpha * (rgb2.b - rgb1.b));
+				return  'rgb('+ r + ',' + g + ',' + b +')';
+			}
+			
+			var fipsColor = [];
+			var fipsData = [];
+			var dataset;
+
+			function drawDataset(parms,title) {
+				if (parms == '') return;
+				if (typeof parms == "string") {
+					var a = parms.split(",");
+					dataset = {unit:a[0], flag:a[1], file:a[2], dec:a[3], title:title};
+					imgData = undefined;
+				} else
+					dataset = parms;
+				
+				if(typeof(Storage)!=="undefined") {
+					localStorage.dataset = JSON.stringify(dataset);
+					//console.log(JSON.stringify(dataset));
+				}
+				
+				var o = [];
+				fipsData = [];
+				clearMap();
+				
+				if (dataset.flag == '3') {
+					var imageObj = new Image();
+					imageObj.onload = function() {
+						context.drawImage(imageObj,0,0);
+					};
+      				imageObj.src = 'images/' + dataset.file;
+					document.getElementById('title').innerHTML = dataset.title;
+					document.getElementById('info').innerHTML = '';
+					return;				
+				}
+				
+				$.get('../dcmaps/data/' + dataset.file, function(data) {
+					var a = data.split("\n");
+	
+					for (var i=0; i<a.length; i++) {
+						if (a[i]=='') continue;
+						var b = a[i].split("\t");
+						var fips = b[0];
+						if (fips.length < 5) fips = '0' + fips;
+						fipsData[fips] = parseFloat(b[1]);
+						if (fips.substr(2,3) == '000') continue;
+						o.push({'fips': fips, 'value': fipsData[fips], 'color':b[2]});
+					}
+					document.getElementById('title').innerHTML = dataset.title;
+					document.getElementById('info').innerHTML = '';
+			  		o.sort(function(a,b){return a.value-b.value});
+			  		
+			  		if (dataset.flag == '0') dataset.flag='1.5';
+			  		
+					fipsColor = [];
+		 	   		if (dataset.flag == '1') {
+		 	   			for (var i=0; i<o.length; i++)
+			 	   			fipsColor[o[i].fips] = gradientColor(256+Math.floor(1024*i/o.length));
+			 	   	} else if (dataset.flag == '1.5') {
+		 	   			for (var i=0; i<o.length; i++)
+		 	   				fipsColor[o[i].fips] = gradientColor(Math.floor(1280*i/o.length));
+		 	   		} else if (dataset.flag == '2') {
+		 	   			for (var i=0; i<o.length; i++)
+		 	   				fipsColor[o[i].fips] = o[i].color;
+		 	   		} else {
+		 	   			for (var i=0; i<o.length; i++)
+		 	   				fipsColor[o[i].fips] = gradientGray(Math.floor(256*i/o.length));
+		 	   		} 
+
+					for (var i=0; i<county.length; i++) {
+						var fillColor = county[i].fips in fipsColor ? fipsColor[county[i].fips] : 'black';
+						drawPolygon(county[i].Pts, fillColor, "lightgray");
+					}
+					
+					drawLegend(dataset.flag,o);
+					
+				});
+			
+			}
+
+			function copyArray(src){
+				var length = src.length, result = [];
+				while(length--){
+					result[length] = src[length];
+				}
+				return result;	
+			}
+			
+			function getRotatedPos(x, y, rotation){
+				if(arc.ua.isAndroid2_1){
+					return [x, y];
+				}
+				var theta = rotation * Math.PI / 180;
+				var returnX = x * Math.cos(theta) - y * Math.sin(theta);
+				var returnY = x * Math.sin(theta) + y * Math.cos(theta);
+				return [returnX, returnY];
+			}
+		
+			function getRotatedRect(x, y, width, height, rotation){
+				if(arc.ua.isAndroid2_1){
+					return [x, y, width, height];
+				}
+				var pos0 = getRotatedPos(x, y, rotation),
+				    pos1 = getRotatedPos(x + width, y, rotation),
+				    pos2 = getRotatedPos(x, y + height, rotation),
+				    pos3 = getRotatedPos(x + width, y + height, rotation);
+		
+				var minX = Math.min(pos0[0], pos1[0], pos2[0], pos3[0]),
+				    minY = Math.min(pos0[1], pos1[1], pos2[1], pos3[1]),
+				    maxX = Math.max(pos0[0], pos1[0], pos2[0], pos3[0]),
+				    maxY = Math.max(pos0[1], pos1[1], pos2[1], pos3[1]);
+					
+				return [minX, minY, maxX - minX, maxY - minY];	
+			}
+			
+			function getColorStyle(color){
+				var red = color >> 16;
+				var green = color >> 8 & 0xff;
+				var blue = color & 0xff;
+				return 'rgb(' + red + ', ' + green + ', ' + blue + ')';
+			}
+			
+		</script>
+	</head>
+	<body>
+		<table>
+		<tr>
+			<td>
+				<div id="title" align="center" style="width:800px; font-size:18px"></div>
+			</td>
+			<td align=center>Census County Data</td></tr>
+		<tr>
+			<td><canvas id="mapCanvas" width="800" height="540" role="img" aria-label="Map of the counties of the United States"></canvas></td>
+		
+			<td>
+				<select size=20 aria-label="Data set" onchange="drawDataset(this.options[this.selectedIndex].value,this.options[this.selectedIndex].text)">
+				<option value="" disabled>*** Meteorology ***</option>
+				<option value=" inches,1.5,PrecipitationInches.txt,1">Precipitation Inches</option>
+				<option value="%,1.5,PercentRelativeHumidity.txt,1">Percent Relative Humidity</option>
+				<option value=" F,1.5,MeanAnnualTemperatureF.txt,1">Mean Annual Temperature F</option>
+				<option value="" disabled>*** Human Health Cancer Mortality ***</option>
+				<option value=",0,AllCancersWhiteFemales19701994rateper100000.txt">All Cancers: White Females, 1970-1994 (rate per 100,000)</option>
+				<option value=",0,AllCancersWhiteMales19701994rateper100000.txt">All Cancers: White Males, 1970-1994 (rate per 100,000)</option>
+				<option value=",0,CervixUteriWhiteFemales19701994rateper100000.txt">Cervix uteri: White Females, 1970-1994 (rate per 100,000)</option>
+				<option value=",0,ColonWhiteFemales19701994rateper100000.txt">Colon: White Females, 1970-1994 (rate per 100,000)</option>
+				<option value=",0,ColonWhiteMales19701994rateper100000.txt">Colon: White Males, 1970-1994 (rate per 100,000)</option>
+				<option value=",0,RectumWhiteFemales19701994rateper100000.txt">Rectum: White Females, 1970-1994 (rate per 100,000)</option>
+				<option value=",0,RectumWhiteMales19701994rateper100000.txt">Rectum: White Males, 1970-1994 (rate per 100,000)</option>
+				<option value=",0,ColonCancerMortality1997rateper100000.txt">Colon Cancer Mortality, 1997 (rate per 100,000)</option>
+				<option value=",0,LungCancerMortality1997rateper100000.txt">Lung Cancer Mortality, 1997 (rate per 100,000)</option>
+				<option value="" disabled>*** Human Health Non-Cancer ***</option>
+				<option value=" years,0,LifeExpectancy1997.txt">Life Expectancy, 1997 (Years)</option>
+				<option value=" days,0,UnhealthyDays199730dayaverage.txt">Unhealthy Days, 1997 (30 day average)</option>
+				<option value=",0,DeathsAllcauses1997rateper100000.txt">Deaths, All causes, 1997 (rate per 100,000)</option>
+				<option value=",0,DeathsduetoHeartDisease1997rateper100000.txt">Deaths due to Heart Disease, 1997 (rate per 100,000)</option>
+				<option value=",0,DeathsduetoMotorVehicleInjuries1997rateper100000.txt">Deaths due to Motor Vehicle Injuries, 1997 (rate per 100,000)</option>
+				<option value=",0,DeathsduetoStroke1997rateper100000.txt">Deaths due to Stroke, 1997 (rate per 100,000)</option>
+				<option value=",0,DeathsduetoSuicide1997rateper100000.txt">Deaths due to Suicide, 1997 (rate per 100,000)</option>
+				<option value=",0,Infantdeaths1997.txt">Infant deaths, 1997</option>
+				<option value="" disabled>*** Files not saved ***</option>
+				<option value=",0,Population2011estimate.txt" disabled>Population, 2011 estimate</option>
+				<option value=",0,Population2010April1estimatesbase.txt" disabled>Population, 2010 (April 1) estimates base</option>
+				<option value="%,0,PopulationpercentchangeApril12010toJuly12011.txt" disabled>Population, percent change, April 1, 2010 to July 1, 2011</option>
+				<option value=",0,Population2010.txt" disabled>Population, 2010</option>
+				<option value="%,0,Populationpercentchange2000to2010.txt" disabled>Population, percent change, 2000 to 2010</option>
+				<option value="%,0,Personsunder5yearspercent2011.txt" disabled>Persons under 5 years, percent, 2011</option>
+				<option value="%,0,Personsunder18yearspercent2011.txt" disabled>Persons under 18 years, percent, 2011</option>
+				<option value="%,0,Persons65yearsandoverpercent2011.txt" disabled>Persons 65 years and over, percent, 2011</option>
+				<option value="%,0,Femalepersonspercent2011.txt" disabled>Female persons, percent, 2011</option>
+				<option value="%,0,Whitepersonspercent2011.txt" disabled>White persons, percent, 2011</option>
+				<option value="%,0,Blackpersonspercent2011.txt" disabled>Black persons, percent, 2011</option>
+				<option value="%,0,AmericanIndianandAlaskaNativepersonspercent2011.txt" disabled>American Indian and Alaska Native persons, percent, 2011</option>
+				<option value="%,0,Asianpersonspercent2011.txt" disabled>Asian persons, percent, 2011</option>
+				<option value="%,0,NativeHawaiianandOtherPacificIslanderpersonspercent2011.txt" disabled>Native Hawaiian and Other Pacific Islander persons, percent, 2011</option>
+				<option value="%,0,Personsreportingtwoormoreracespercent2011.txt" disabled>Persons reporting two or more races, percent, 2011</option>
+				<option value="%,0,Minoritypersonspercent2011.txt" disabled>Minority persons, percent, 2011</option>
+				<option value="%,0,PersonsofHispanicorLatinoOriginpercent2011.txt" disabled>Persons of Hispanic or Latino Origin, percent, 2011</option>
+				<option value="%,0,WhitepersonsnotHispanicpercent2011.txt" disabled>White persons not Hispanic, percent, 2011</option>
+				<option value="%,0,Livinginsamehouse1yearoverpercent20072011.txt" disabled>Living in same house 1 year &amp; over, percent, 2007-2011</option>
+				<option value="%,0,Foreignbornpersonspercent20072011.txt" disabled>Foreign born persons, percent, 2007-2011</option>
+				<option value="%,0,LanguageotherthanEnglishspokenathomepercentage520072011.txt" disabled>Language other than English spoken at home, percent age 5+, 2007-2011</option>
+				<option value="%,0,Highschoolgraduateorhigherpercentofpersonsage2520072011.txt" disabled>High school graduate or higher, percent of persons age 25+, 2007-2011</option>
+				<option value="%,0,Bachelorsdegreeorhigherpercentofpersonsage2520072011.txt" disabled>Bachelor's degree or higher, percent of persons age 25+, 2007-2011</option>
+				<option value=",0,Veterans20072011.txt" disabled>Veterans, 2007-2011</option>
+				<option value="$,0,FederalGovernmentexpendituretotalFY2010.txt" disabled>Federal Government expenditure - total FY 2010</option>
+				<option value="$,0,FederalGovernmentexpenditureper1000populationFY2010.txt" disabled>Federal Government expenditure per 1,000 population - FY 2010</option>
+				<option value=" minutes,0,Meantraveltimetoworkminutesworkersage1620072011.txt" disabled>Mean travel time to work (minutes), workers age 16+, 2007-2011</option>
+				<option value=",0,Housingunits2011.txt" disabled>Housing units, 2011</option>
+				<option value="%,0,Homeownershiprate20072011.txt" disabled>Homeownership rate, 2007-2011</option>
+				<option value="%,0,Housingunitsinmultiunitstructurespercent20072011.txt" disabled>Housing units in multi-unit structures, percent, 2007-2011</option>
+				<option value="$,0,Medianvalueofowneroccupiedhousingunits20072011.txt" disabled>Median value of owner-occupied housing units, 2007-2011</option>
+				<option value=",0,Households20072011.txt" disabled>Households, 2007-2011</option>
+				<option value=",0,Personsperhousehold20072011.txt" disabled>Persons per household, 2007-2011</option>
+				<option value="$,0,Percapitamoneyincomeinthepast12months2011dollars20072011.txt" disabled>Per capita money income in the past 12 months (2011 dollars), 2007-2011</option>
+				<option value="$,0,Medianhouseholdincome20072011.txt" disabled>Median household income, 2007-2011</option>
+				<option value="%,0,Personsbelowpovertylevelpercent20072011.txt" disabled>Persons below poverty level, percent, 2007-2011</option>
+				<option value="%,0,Civilianlaborforceunemploymentrate20103.txt" disabled>Civilian labor force unemployment rate 2010</option>
+				<option value=",0,Privatenonfarmestablishments2010.txt" disabled>Private nonfarm establishments, 2010</option>
+				<option value=",0,Privatenonfarmemployment2010.txt" disabled>Private nonfarm employment, 2010</option>
+				<option value="%,0,Privatenonfarmemploymentpercentchange20002010.txt" disabled>Private nonfarm employment, percent change, 2000-2010</option>
+				<option value=",0,Nonemployerestablishments2010.txt" disabled>Nonemployer establishments, 2010</option>
+				<option value=",0,Totalnumberoffirms2007.txt" disabled>Total number of firms, 2007</option>
+				<option value="%,0,Womenownedfirmspercent2007.txt" disabled>Women-owned firms, percent, 2007</option>
+				<option value=",0,Manufacturersshipments20071000.txt" disabled>Manufacturers shipments, 2007 ($1000)</option>
+				<option value="$,0,Merchantwholesalersales20071000.txt" disabled>Merchant wholesaler sales, 2007 ($1000)</option>
+				<option value="$,0,Retailsales20071000.txt" disabled>Retail sales, 2007 ($1000)</option>
+				<option value="$,0,Retailsalespercapita2007.txt" disabled>Retail sales per capita, 2007</option>
+				<option value="$,0,Accommodationandfoodservicessales20071000.txt" disabled>Accommodation and food services sales, 2007 ($1000)</option>
+				<option value=",0,Birthsper1000population2007.txt" disabled>Births per 1,000 population 2007</option>
+				<option value=",0,Buildingpermits2011.txt" disabled>Building permits, 2011</option>
+				<option value=",0,Personspersquaremile2010.txt" disabled>Persons per square mile, 2010</option>
+				<option value=",3,usblockpop2010.png" disabled>Population by Census Block, 2010</option>
+				<option value=",0,AllCancersBlackFemales19701994rateper100000.txt" disabled>All Cancers: Black Females, 1970-1994 (rate per 100,000)</option>
+				<option value=",0,AllCancersBlackMales19701994rateper100000.txt" disabled>All Cancers: Black Males, 1970-1994 (rate per 100,000)</option>
+				<option value=",0,BreastWhiteFemales19701994rateper100000.txt" disabled>Breast: White Females, 1970-1994 (rate per 100,000)</option>
+				<option value=",0,LungtracheabronchusandpleuraWhiteFemales19701994rateper100000.txt" disabled>Lung, trachea, bronchus, and pleura: White Females, 1970-1994 (rate per 100,000)</option>
+				<option value=",0,LungtracheabronchusandpleuraWhiteMales19701994rateper100000.txt" disabled>Lung, trachea, bronchus, and pleura: White Males, 1970-1994 (rate per 100,000)</option>
+				<option value=",0,ProstateglandWhiteMales19701994rateper100000.txt" disabled>Prostate gland: White Males, 1970-1994 (rate per 100,000)</option>
+				<option value=",0,DeathsduetoHomicide1997rateper100000.txt" disabled>Deaths due to Homicide, 1997 (rate per 100,000)</option>
+				<option value=",0,InfantMortality1997rateper1000livebirths.txt" disabled>Infant Mortality, 1997  (rate per 1,000 live births)</option>
+				<option value=" companies,0,ToxicReleasers2011.txt" disabled>Toxic Releasers, 2011 (EPA TRI)</option>
+				<option value=" pounds,0,ToxicAirReleases2011.txt" disabled>Toxic Air Releases, 2011 (EPA TRI)</option>
+				<option value=" pounds,0,ToxicWaterReleases2011.txt" disabled>Toxic Water Releases, 2011 (EPA TRI)</option>
+				<option value=" pounds,0,ToxicLandReleases2011.txt" disabled>Toxic Land Releases, 2011 (EPA TRI)</option>
+				<option value=" pounds,0,TotalReleasesCarcinogens2011.txt" disabled>Total Releases of Carcinogens, 2011 (EPA TRI)</option>
+				<option value=" pounds,0,TotalReleasesMercury2011.txt" disabled>Total Releases of Mercury, 2011 (EPA TRI)</option>
+				<option value=" grams,0,TotalReleasesDioxins2011.txt" disabled>Total Releases of Dioxins, 2011 (EPA TRI)</option>
+				<option value="%,2,PopularVotePercent2012.txt" disabled>2012 Presidential Election: Obama Popular Vote, percent (Obama=blue, Romney=red)</option>
+				<option value="%,2,PopularVotePercent2008.txt" disabled>2008 Presidential Election: Obama Popular Vote, percent (Obama=blue, McCain=red)</option>
+				<option value="%,2,PopularVotePercent2004.txt" disabled>2004 Presidential Election: G.W. Bush Popular Vote, percent (Kerry=blue, Bush=red)</option>
+				<option value="%,2,PopularVotePercent2000.txt" disabled>2000 Presidential Election: G.W. Bush Popular Vote, percent (Gore=blue, Bush=red)</option>
+				<option value="%,2,PopularVotePercent1996.txt" disabled>1996 Presidential Election: Bill Clinton Popular Vote, percent (Clinton=blue, Dole=red)</option>
+				<option value="%,2,PopularVotePercent1992.txt" disabled>1992 Presidential Election: Bill Clinton Popular Vote, percent (Clinton=blue, Bush=red, Perot=yellow)</option>
+				<option value="%,2,PopularVotePercent1988.txt" disabled>1988 Presidential Election: George Bush Popular Vote, percent (Dukakis=blue, Bush=red)</option>
+				<option value="%,2,PopularVotePercent1984.txt" disabled>1984 Presidential Election: Ronald Reagan Popular Vote, percent (Mondale=blue, Reagan=red)</option>
+				<option value="%,2,PopularVotePercent1980.txt" disabled>1980 Presidential Election: Ronald Reagan Popular Vote, percent (Carter=blue, Reagan=red)</option>
+				<option value="%,0,PopularVotePercent2012.txt" disabled>Obama Popular Vote, percent, 2012 Presidential Election</option>
+				<option value="%,0,PopularVotePercent2008.txt" disabled>Obama Popular Vote, percent, 2008 Presidential Election</option>
+				<option value="%,0,PopularVotePercent2004.txt" disabled>G.W. Bush Popular Vote, percent, 2004 Presidential Election</option>
+				<option value="%,0,PopularVotePercent2000.txt" disabled>G.W. Bush Popular Vote, percent, 2000 Presidential Election</option>
+				<option value="%,0,PopularVotePercent1996.txt" disabled>Bill Clinton Popular Vote, percent, 1996 Presidential Election</option>
+				<option value="%,0,PopularVotePercent1992.txt" disabled>Bill Clinton Popular Vote, percent, 1992 Presidential Election</option>
+				<option value="%,0,PopularVotePercent1988.txt" disabled>George Bush Popular Vote, percent, 1988 Presidential Election</option>
+				<option value="%,0,PopularVotePercent1984.txt" disabled>Ronald Reagan Popular Vote, percent, 1984 Presidential Election</option>
+				<option value="%,0,PopularVotePercent1980.txt" disabled>Ronald Reagan Popular Vote, percent, 1980 Presidential Election</option>
+				<option value=",0,TotalViolentCrimeRate2008.txt" disabled>Total Violent Crime Rate, 2008 (rate per 100,000)</option>
+				<option value=",0,TotalViolentCrimes2008.txt" disabled>Total Violent Crimes, 2008</option>
+				<option value=",0,DrugOverdoseDeaths2014.txt" disabled>Drug Overdose Death Rate, 2014 (rate per 100,000)</option>
+				</select>						
+		
+		</td>
+		</tr>
+		</table>
+		<div id="info" ></div>
+	</body>
+</html>

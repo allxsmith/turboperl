@@ -1,0 +1,398 @@
++Air Ambient Concentrations
+CO 8-hr (ppm)(Applicable NAAQS is 9 ppm)	CO8hrppmApplicableNAAQSis9ppm.txt
+Pb QMax (µg/m3)(Applicable NAAQS is 1.5 µg/m3)	PbQMaxgm3ApplicableNAAQSis15gm3.txt
+NO2 AM (ppm)(Applicable NAAQS is 0.053 ppm)	NO2AMppmApplicableNAAQSis0053ppm.txt
+O3 1-hr (ppm)(Applicable NAAQS is 0.12 ppm)	O31hrppmApplicableNAAQSis012ppm.txt
+O3 8-hr (ppm)(Applicable NAAQS is 0.08 ppm)	O38hrppmApplicableNAAQSis008ppm.txt
+PM-10 Wtd AM (µg/m3)(Applicable NAAQS is 50 µg/m3)	PM10WtdAMgm3ApplicableNAAQSis50gm3.txt
+PM-10 24-hr (µg/m3)(Applicable NAAQS is 150 µg/m3)	PM1024hrgm3ApplicableNAAQSis150gm3.txt
+PM-2.5 Wtd AM (µg/m3)(Applicable NAAQS is 15 µg/m3)	PM25WtdAMgm3ApplicableNAAQSis15gm3.txt
+PM-2.5 24-hr (µg/m3)(Applicable NAAQS is 65 µg/m3)	PM2524hrgm3ApplicableNAAQSis65gm3.txt
+SO2 AM (ppm)(Applicable NAAQS is 0.03 ppm)	SO2AMppmApplicableNAAQSis003ppm.txt
+SO2 24-hr (ppm)(Applicable NAAQS is 0.14 ppm)	SO224hrppmApplicableNAAQSis014ppm.txt
++Air Emissions
+Total Air Releases (pounds), 2000	TotalAirReleasespounds2000.txt
+Fugitive Air Releases (pounds), 2000	FugitiveAirReleasespounds2000.txt
+Stack Air Releases (pounds), 2000	StackAirReleasespounds2000.txt
++National Air Toxics Assessment
+1996 Risk Estimates (All Carcinogens)	1996RiskEstimatesAllCarcinogens.txt
+1996 Estimated Noncancer Chronic Hazard Index (27 HAPs)	1996EstimatedNoncancerChronicHazardIndex27HAPs.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for 1,1,2,2-Tetrachloroethane	1996EstimatedAnnualExposureConcentrationsugm3for1122Tetrachloroethane.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for 1,3-Butadiene	1996EstimatedAnnualExposureConcentrationsugm3for13Butadiene.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for 1,3-Dichloropropene	1996EstimatedAnnualExposureConcentrationsugm3for13Dichloropropene.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Acetaldehyde	1996EstimatedAnnualExposureConcentrationsugm3forAcetaldehyde.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Acrolein	1996EstimatedAnnualExposureConcentrationsugm3forAcrolein.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Acrylonitrile	1996EstimatedAnnualExposureConcentrationsugm3forAcrylonitrile.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Arsenic	1996EstimatedAnnualExposureConcentrationsugm3forArsenic.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Benzene	1996EstimatedAnnualExposureConcentrationsugm3forBenzene.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Beryllium	1996EstimatedAnnualExposureConcentrationsugm3forBeryllium.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Cadmium	1996EstimatedAnnualExposureConcentrationsugm3forCadmium.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Carbon Tetrachloride	1996EstimatedAnnualExposureConcentrationsugm3forCarbonTetrachloride.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Chloroform	1996EstimatedAnnualExposureConcentrationsugm3forChloroform.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Chromium	1996EstimatedAnnualExposureConcentrationsugm3forChromium.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Coke Oven Emissions	1996EstimatedAnnualExposureConcentrationsugm3forCokeOvenEmissions.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Diesel Particulate Matter	1996EstimatedAnnualExposureConcentrationsugm3forDieselParticulateMatter.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Ethylene Dibromide	1996EstimatedAnnualExposureConcentrationsugm3forEthyleneDibromide.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Ethylene Dichloride	1996EstimatedAnnualExposureConcentrationsugm3forEthyleneDichloride.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Ethylene Oxide	1996EstimatedAnnualExposureConcentrationsugm3forEthyleneOxide.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Formaldehyde	1996EstimatedAnnualExposureConcentrationsugm3forFormaldehyde.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Hexachlorobenzene	1996EstimatedAnnualExposureConcentrationsugm3forHexachlorobenzene.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Hydrazine	1996EstimatedAnnualExposureConcentrationsugm3forHydrazine.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Lead	1996EstimatedAnnualExposureConcentrationsugm3forLead.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Manganese	1996EstimatedAnnualExposureConcentrationsugm3forManganese.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Mercury	1996EstimatedAnnualExposureConcentrationsugm3forMercury.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Methylene Chloride	1996EstimatedAnnualExposureConcentrationsugm3forMethyleneChloride.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Nickel	1996EstimatedAnnualExposureConcentrationsugm3forNickel.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for PCB	1996EstimatedAnnualExposureConcentrationsugm3forPCB.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for POM (total)	1996EstimatedAnnualExposureConcentrationsugm3forPOMtotal.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Perchloroethylene	1996EstimatedAnnualExposureConcentrationsugm3forPerchloroethylene.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Propylene Dichloride	1996EstimatedAnnualExposureConcentrationsugm3forPropyleneDichloride.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Quinoline	1996EstimatedAnnualExposureConcentrationsugm3forQuinoline.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Trichloroethylene	1996EstimatedAnnualExposureConcentrationsugm3forTrichloroethylene.txt
+1996 Estimated Annual Exposure Concentrations (ug/m3) for Vinyl Chloride	1996EstimatedAnnualExposureConcentrationsugm3forVinylChloride.txt
++Demographic Population
+Population, 2001 estimate	Population2001estimate.txt
+Population percent change, April 1, 2000-July 1, 2001	PopulationpercentchangeApril12000July12001.txt
+Population, 2000	Population2000.txt
+Population Density 2000	PopulationDensity2000.txt
+Population, net change, 1990 to 2000	Populationnetchange1990to2000.txt
+Population, percent change, 1990 to 2000	Populationpercentchange1990to2000.txt
+Population 1997	Population1997.txt
+Population Density 1997	PopulationDensity1997.txt
+Population 1990	Population1990.txt
+Population Density 1990	PopulationDensity1990.txt
+Families 1990	Families1990.txt
+Households 1990	Households1990.txt
+Female persons, percent, 2000	Femalepersonspercent2000.txt
++Demographic Age
+Population under 5 years old, 2000	Populationunder5yearsold2000.txt
+Persons under 5 years old, percent, 2000	Personsunder5yearsoldpercent2000.txt
+Persons under 18 years old, 2000	Personsunder18yearsold2000.txt
+Persons under 18 years old, percent, 2000	Personsunder18yearsoldpercent2000.txt
+Population 65 years old and over, 2000	Population65yearsoldandover2000.txt
+Persons 65 years old and over, percent, 2000	Persons65yearsoldandoverpercent2000.txt
+Percent under 18 years old, 1997	Percentunder18yearsold1997.txt
+Percent 65 to 84 years old, 1997	Percent65to84yearsold1997.txt
+Percent over 84 years old, 1997	Percentover84yearsold1997.txt
+Percent under 5 years old, 1990	Percentunder5yearsold1990.txt
+Percent 65 years and older, 1990	Percent65yearsandolder1990.txt
++Demographic Race/Ethnicity
+White Population, 2000	WhitePopulation2000.txt
+Black Population, 2000	BlackPopulation2000.txt
+American Indian Population, 2000	AmericanIndianPopulation2000.txt
+Asian Population, 2000	AsianPopulation2000.txt
+Hispanic Population, 2000	HispanicPopulation2000.txt
+Native Hawaiian and Other Pacific Islanders Population, 2000	NativeHawaiianandOtherPacificIslandersPopulation2000.txt
+Other Population, 2000	OtherPopulation2000.txt
+Population reporting two or more races, 2000	Populationreportingtwoormoreraces2000.txt
+Percent White, 2000	PercentWhite2000.txt
+Percent Black, 2000	PercentBlack2000.txt
+Percent American Indian, 2000	PercentAmericanIndian2000.txt
+Percent Asian, 2000	PercentAsian2000.txt
+Percent Hispanic, 2000	PercentHispanic2000.txt
+Percent Native Hawaiian and Other Pacific Islander, 2000	PercentNativeHawaiianandOtherPacificIslander2000.txt
+Percent Other, 2000	PercentOther2000.txt
+Percent reporting two or more races, 2000	Percentreportingtwoormoreraces2000.txt
+Percent Black, 1997	PercentBlack1997.txt
+Percent American Indian, 1997	PercentAmericanIndian1997.txt
+Percent Asian, 1997	PercentAsian1997.txt
+Percent Hispanic, 1997	PercentHispanic1997.txt
+Percent White, 1990	PercentWhite1990.txt
+Percent Black, 1990	PercentBlack1990.txt
+Percent American Indian, 1990	PercentAmericanIndian1990.txt
+Percent Asian, 1990	PercentAsian1990.txt
+Percent Hispanic, 1990	PercentHispanic1990.txt
+Percent Other, 1990	PercentOther1990.txt
+Percent Minority, 1990	PercentMinority1990.txt
++Demographic Socio-economic
+Living in same house in 1995 and 2000, persons age 5+, 2000	Livinginsamehousein1995and2000personsage52000.txt
+Foreign born persons, 2000	Foreignbornpersons2000.txt
+Language other than English spoken at home, age 5+, 2000	LanguageotherthanEnglishspokenathomeage52000.txt
+Language other than English spoken at home, pct age 5+, 2000	LanguageotherthanEnglishspokenathomepctage52000.txt
+Number with No High School, 1997	NumberwithNoHighSchool1997.txt
+High school graduates, persons age 25+, 2000	Highschoolgraduatespersonsage252000.txt
+High school graduates, percent of persons age 25+, 2000	Highschoolgraduatespercentofpersonsage252000.txt
+Bachelor's degree or higher, persons age 25+, 2000	Bachelorsdegreeorhigherpersonsage252000.txt
+Bachelor's degree or higher, pct of persons age 25+, 2000	Bachelorsdegreeorhigherpctofpersonsage252000.txt
+Persons with a disability, age 5+, 2000	Personswithadisabilityage52000.txt
+Mean travel time to work, workers age 16+ (minutes), 2000	Meantraveltimetoworkworkersage16minutes2000.txt
+Housing units, 2000	Housingunits2000.txt
+Homeownership rate, 2000	Homeownershiprate2000.txt
+Median value of owner-occupied housing units, 2000	Medianvalueofowneroccupiedhousingunits2000.txt
+Households, 2000	Households2000.txt
+Persons per household, 2000	Personsperhousehold2000.txt
+Median household money income, 1999	Medianhouseholdmoneyincome1999.txt
+Per capita money income, 1999	Percapitamoneyincome1999.txt
+Persons below poverty, 1999	Personsbelowpoverty1999.txt
+Percent below poverty, 1999	Percentbelowpoverty1999.txt
+Personal income, 1997 ($1000)	Personalincome19971000.txt
+Personal income per capita, 1997	Personalincomepercapita1997.txt
+Number Unemployed, 1997	NumberUnemployed1997.txt
+Percent Below Poverty, 1997	PercentBelowPoverty1997.txt
+Births, 1997	Births1997.txt
+Deaths, 1997	Deaths1997.txt
+Infant deaths, 1997	Infantdeaths1997.txt
+Income 1990	Income1990.txt
+Percent Below Poverty 1990	PercentBelowPoverty1990.txt
+Percent Urban 1990	PercentUrban1990.txt
+Percent Rural 1990	PercentRural1990.txt
+Percent High School 1990	PercentHighSchool1990.txt
+Percent Bachelors degree 1990	PercentBachelorsdegree1990.txt
++Economic
+Civilian labor force, 1999	Civilianlaborforce1999.txt
+Unemployment, 1999	Unemployment1999.txt
+Full-time and part-time employment by place of work, 1997	Fulltimeandparttimeemploymentbyplaceofwork1997.txt
+Full-time and part-time employment, net change 1990 to 1997	Fulltimeandparttimeemploymentnetchange1990to1997.txt
+Employment in government, 1997	Employmentingovernment1997.txt
+Private nonfarm establishments, 1999	Privatenonfarmestablishments1999.txt
+Change in private nonfarm establishments, 1990 to 1999	Changeinprivatenonfarmestablishments1990to1999.txt
+Private nonfarm establishments, percent change 1990-1999	Privatenonfarmestablishmentspercentchange19901999.txt
+Private nonfarm estabs with less than 20 employees, 1999	Privatenonfarmestabswithlessthan20employees1999.txt
+Total number of firms, 1997	Totalnumberoffirms1997.txt
+Minority-owned firms, 1997	Minorityownedfirms1997.txt
+Minority-owned firms, percent of total, 1997	Minorityownedfirmspercentoftotal1997.txt
+Women-owned firms, 1997	Womenownedfirms1997.txt
+Women-owned firms, percent of total, 1997	Womenownedfirmspercentoftotal1997.txt
+Manufacturers shipments, 1997 ($1000)	Manufacturersshipments19971000.txt
+Retail sales, 1997 ($1000)	Retailsales19971000.txt
+Retail sales per capita, 1997	Retailsalespercapita1997.txt
+Housing units authorized by building permits, 2000	Housingunitsauthorizedbybuildingpermits2000.txt
+Value of new private housing units, 2000	Valueofnewprivatehousingunits2000.txt
+Farm land, 1997 (acres)	Farmland1997acres.txt
+Federal funds and grants, 2001 ($1000)	Federalfundsandgrants20011000.txt
+Land area, 2000 (square miles)	Landarea2000squaremiles.txt
++Human Health Cancer
+All Cancers: White Females, 1970-1994 (rate per 100,000)	AllCancersWhiteFemales19701994rateper100000.txt
+All Cancers: White Males, 1970-1994 (rate per 100,000)	AllCancersWhiteMales19701994rateper100000.txt
+Bladder: White Females, 1970-1994 (rate per 100,000)	BladderWhiteFemales19701994rateper100000.txt
+Bladder: White Males, 1970-1994 (rate per 100,000)	BladderWhiteMales19701994rateper100000.txt
+Nervous System and Brain: White Females, 1970-1994 (rate per 100,000)	NervousSystemandBrainWhiteFemales19701994rateper100000.txt
+Nervous System and Brain: White Males, 1970-1994 (rate per 100,000)	NervousSystemandBrainWhiteMales19701994rateper100000.txt
+Female Breast Cancer, 1997 (rate per 100,000)	FemaleBreastCancer1997rateper100000.txt
+Breast: White Females, 1970-1994 (rate per 100,000)	BreastWhiteFemales19701994rateper100000.txt
+Cervix Uteri: White Females, 1970-1994 (rate per 100,000)	CervixUteriWhiteFemales19701994rateper100000.txt
+Colon Cancer, 1997 (rate per 100,000)	ColonCancer1997rateper100000.txt
+Colon: White Females, 1970-1994 (rate per 100,000)	ColonWhiteFemales19701994rateper100000.txt
+Colon: White Males, 1970-1994 (rate per 100,000)	ColonWhiteMales19701994rateper100000.txt
+Esophagus: White Females, 1970-1994 (rate per 100,000)	EsophagusWhiteFemales19701994rateper100000.txt
+Esophagus: White Males, 1970-1994 (rate per 100,000)	EsophagusWhiteMales19701994rateper100000.txt
+Ureter, Kidney, and Renal Pelvis: White Females, 1970-1994 (rate per 100,000)	UreterKidneyandRenalPelvisWhiteFemales19701994rateper100000.txt
+Ureter, Kidney, and Renal Pelvis: White Males, 1970-1994 (rate per 100,000)	UreterKidneyandRenalPelvisWhiteMales19701994rateper100000.txt
+Leukemia: White Females, 1970-1994 (rate per 100,000)	LeukemiaWhiteFemales19701994rateper100000.txt
+Leukemia: White Males, 1970-1994 (rate per 100,000)	LeukemiaWhiteMales19701994rateper100000.txt
+Liver, Gallbladder, and Other Biliary Tract: White Females, 1970-1994 (rate per 100,000)	LiverGallbladderandOtherBiliaryTractWhiteFemales19701994rateper100000.txt
+Liver, Gallbladder, and Other Biliary Tract: White Males, 1970-1994 (rate per 100,000)	LiverGallbladderandOtherBiliaryTractWhiteMales19701994rateper100000.txt
+Lung Cancer Mortality, 1997 (rate per 100,000)	LungCancerMortality1997rateper100000.txt
+Trachea, Lung, Bronchus, and Pleura: White Females, 1970-1994 (rate per 100,000)	TracheaLungBronchusandPleuraWhiteFemales19701994rateper100000.txt
+Trachea, Lung, Bronchus, and Pleura: White Males, 1970-1994 (rate per 100,000)	TracheaLungBronchusandPleuraWhiteMales19701994rateper100000.txt
+Non-Hodgkin's Lymphoma: White Females, 1970-1994 (rate per 100,000)	NonHodgkinsLymphomaWhiteFemales19701994rateper100000.txt
+Non-Hodgkin's Lymphoma: White Males, 1970-1994 (rate per 100,000)	NonHodgkinsLymphomaWhiteMales19701994rateper100000.txt
+Pharynx and Oral Cavity: White Females, 1970-1994 (rate per 100,000)	PharynxandOralCavityWhiteFemales19701994rateper100000.txt
+Pharynx and Oral Cavity: White Males, 1970-1994 (rate per 100,000)	PharynxandOralCavityWhiteMales19701994rateper100000.txt
+Other and Unspecified Cancers: White Females, 1970-1994 (rate per 100,000)	OtherandUnspecifiedCancersWhiteFemales19701994rateper100000.txt
+Other and Unspecified Cancers: White Males, 1970-1994 (rate per 100,000)	OtherandUnspecifiedCancersWhiteMales19701994rateper100000.txt
+Ovary: White Females, 1970-1994 (rate per 100,000)	OvaryWhiteFemales19701994rateper100000.txt
+Pancreas: White Females, 1970-1994 (rate per 100,000)	PancreasWhiteFemales19701994rateper100000.txt
+Pancreas: White Males, 1970-1994 (rate per 100,000)	PancreasWhiteMales19701994rateper100000.txt
+Prostate: White Males, 1970-1994 (rate per 100,000)	ProstateWhiteMales19701994rateper100000.txt
+Rectum: White Females, 1970-1994 (rate per 100,000)	RectumWhiteFemales19701994rateper100000.txt
+Rectum: White Males, 1970-1994 (rate per 100,000)	RectumWhiteMales19701994rateper100000.txt
+Stomach: White Females, 1970-1994 (rate per 100,000)	StomachWhiteFemales19701994rateper100000.txt
+Stomach: White Males, 1970-1994 (rate per 100,000)	StomachWhiteMales19701994rateper100000.txt
+Uterus, Corpus and NOS: White Females, 1970-1994 (rate per 100,000)	UterusCorpusandNOSWhiteFemales19701994rateper100000.txt
++Human Health Non-Cancer
+Life Expectancy, 1997	LifeExpectancy1997.txt
+Unhealthy Days, 1997 (30 day average)	UnhealthyDays199730dayaverage.txt
+Deaths, All causes, 1997 (rate per 100,000)	DeathsAllcauses1997rateper100000.txt
+Deaths due to Heart Disease, 1997 (rate per 100,000)	DeathsduetoHeartDisease1997rateper100000.txt
+Deaths due to Homicide, 1997 (rate per 100,000)	DeathsduetoHomicide1997rateper100000.txt
+Deaths due to Motor Vehicle Injuries, 1997 (rate per 100,000)	DeathsduetoMotorVehicleInjuries1997rateper100000.txt
+Deaths due to Stroke, 1997 (rate per 100,000)	DeathsduetoStroke1997rateper100000.txt
+Deaths due to Suicide, 1997 (rate per 100,000)	DeathsduetoSuicide1997rateper100000.txt
+Adult Deaths due to HIV/AIDS, White, 1997	AdultDeathsduetoHIVAIDSWhite1997.txt
+Adult Deaths due to HIV/AIDS, Black, 1997	AdultDeathsduetoHIVAIDSBlack1997.txt
+Adult Deaths due to HIV/AIDS, Other, 1997	AdultDeathsduetoHIVAIDSOther1997.txt
+Adult Deaths due to HIV/AIDS, Hispanic, 1997	AdultDeathsduetoHIVAIDSHispanic1997.txt
+Infant deaths, 1997	Infantdeaths1997.txt
+Infant Mortality, 1997  (rate per 1,000 live births)	InfantMortality1997rateper1000livebirths.txt
+Infant Mortality, White, 1997  (rate per 1,000 live births)	InfantMortalityWhite1997rateper1000livebirths.txt
+Infant Mortality, Black, 1997  (rate per 1,000 live births)	InfantMortalityBlack1997rateper1000livebirths.txt
+Infant Mortality, Neonatal, 1997  (rate per 1,000 live births)	InfantMortalityNeonatal1997rateper1000livebirths.txt
+Infant Mortality, Post-neonatal, 1997  (rate per 1,000 live births)	InfantMortalityPostneonatal1997rateper1000livebirths.txt
+Percent, Low Birth Weight (<2500g), 1997	PercentLowBirthWeight2500g1997.txt
+Percent, Very Low Birth Weight (<1500g), 1997	PercentVeryLowBirthWeight1500g1997.txt
+Percent, Premature Birth, 1997	PercentPrematureBirth1997.txt
+Percent Teen Mothers (<18), 1997	PercentTeenMothers181997.txt
+Percent Older Mothers (40+), 1997	PercentOlderMothers401997.txt
+Percent Single Mothers, 1997	PercentSingleMothers1997.txt
+Percent No Care First Trimester, 1997	PercentNoCareFirstTrimester1997.txt
+Number with Hepatitis A, 1997	NumberwithHepatitisA1997.txt
+Number with Hepatitis B, 1997	NumberwithHepatitisB1997.txt
+Number with Measles, 1997	NumberwithMeasles1997.txt
+Number with Pertussis, 1997	NumberwithPertussis1997.txt
+Number with Rubella, 1997	NumberwithRubella1997.txt
+Number with Ecoli, 1997	NumberwithEcoli1997.txt
+Number with Salmonella, 1997	NumberwithSalmonella1997.txt
+Number with Shigella, 1997	NumberwithShigella1997.txt
+Number Disabled, 1997	NumberDisabled1997.txt
+Number Suffering from Depression, 1997	NumberSufferingfromDepression1997.txt
+Number engaging in Drug Use, 1997	NumberengaginginDrugUse1997.txt
+Medical Care Facilities for Elderly, 1997	MedicalCareFacilitiesforElderly1997.txt
+Medical Care Facilities for Disabled, 1997	MedicalCareFacilitiesforDisabled1997.txt
+Physicians, 1997	Physicians1997.txt
+Dentists, 1997	Dentists1997.txt
++TRI Health Effects
+TRI relative risk due to air emissions (2000)	TRIrelativeriskduetoairemissions2000.txt
+TRI Releases of Carcinogens (pounds of Benzene-Equivalents), 2000	TRIReleasesofCarcinogenspoundsofBenzeneEquivalents2000.txt
+TRI Releases of Noncarcinogens (pounds of Toluene-Equivalents), 2000	TRIReleasesofNoncarcinogenspoundsofTolueneEquivalents2000.txt
+TRI Relative Risk (RSEI), 2000	TRIRelativeRiskRSEI2000.txt
+TRI Relative Hazard (RSEI), 2000	TRIRelativeHazardRSEI2000.txt
+TRI Air Water Releases, 2000	TRIAirWaterReleases2000.txt
+Number of Superfund Sites	NumberofSuperfundSites.txt
++TRI Chemicals
+All Chemicals Releases (pounds), 2000	AllChemicalsReleasespounds2000.txt
+1988 Core Chemicals Releases (pounds), 2000	1988CoreChemicalsReleasespounds2000.txt
+1991 Core Chemicals Releases (pounds), 2000	1991CoreChemicalsReleasespounds2000.txt
+1995 Core Chemicals Releases (pounds), 2000	1995CoreChemicalsReleasespounds2000.txt
+1',1',1-Trichloroethane Releases (pounds), 2000	111TrichloroethaneReleasespounds2000.txt
+Acrolein Releases (pounds), 2000	AcroleinReleasespounds2000.txt
+Acrylonitrile Releases (pounds), 2000	AcrylonitrileReleasespounds2000.txt
+Ammonia Releases (pounds), 2000	AmmoniaReleasespounds2000.txt
+Arsenic, Arsenic Compounds Releases (pounds), 2000	ArsenicArsenicCompoundsReleasespounds2000.txt
+Benzene Releases (pounds), 2000	BenzeneReleasespounds2000.txt
+Beryllium, Beryllium compounds Releases (pounds), 2000	BerylliumBerylliumcompoundsReleasespounds2000.txt
+Cadmium, Cadmium Compounds Releases (pounds), 2000	CadmiumCadmiumCompoundsReleasespounds2000.txt
+Carbon Tetrachloride Releases (pounds), 2000	CarbonTetrachlorideReleasespounds2000.txt
+Certain glycol ethers Releases (pounds), 2000	CertainglycolethersReleasespounds2000.txt
+Chlorine Releases (pounds), 2000	ChlorineReleasespounds2000.txt
+Chloroform Releases (pounds), 2000	ChloroformReleasespounds2000.txt
+Chromium, Chromium compounds Releases (pounds), 2000	ChromiumChromiumcompoundsReleasespounds2000.txt
+Copper, Copper compounds Releases (pounds), 2000	CopperCoppercompoundsReleasespounds2000.txt
+Dichloromethane Releases (pounds), 2000	DichloromethaneReleasespounds2000.txt
+Dioxin and Dioxin-like compounds (grams), 2000	DioxinandDioxinlikecompoundsgrams2000.txt
+Ethylbenzene Releases (pounds), 2000	EthylbenzeneReleasespounds2000.txt
+Ethylene glycol Releases (pounds), 2000	EthyleneglycolReleasespounds2000.txt
+Formaldehyde Releases (pounds), 2000	FormaldehydeReleasespounds2000.txt
+Hazardous air pollutants Releases (pounds), 2000	HazardousairpollutantsReleasespounds2000.txt
+Hexachlorobenzene Releases (pounds), 2000	HexachlorobenzeneReleasespounds2000.txt
+Hydrazine Releases (pounds), 2000	HydrazineReleasespounds2000.txt
+Hydrochloric acid Releases (pounds), 2000	HydrochloricacidReleasespounds2000.txt
+Lead, Lead Compounds Releases (pounds), 2000	LeadLeadCompoundsReleasespounds2000.txt
+Manganese, Manganese compounds Releases (pounds), 2000	ManganeseManganesecompoundsReleasespounds2000.txt
+Mercury, Mercury Compounds Releases (pounds), 2000	MercuryMercuryCompoundsReleasespounds2000.txt
+Metals and metal compounds Releases (pounds), 2000	MetalsandmetalcompoundsReleasespounds2000.txt
+Methanol Releases (pounds), 2000	MethanolReleasespounds2000.txt
+Methyl ethyl ketone Releases (pounds), 2000	MethylethylketoneReleasespounds2000.txt
+Methyl isobutyl ketone Releases (pounds), 2000	MethylisobutylketoneReleasespounds2000.txt
+Newly added 1995 chemicals Releases (pounds), 2000	Newlyadded1995chemicalsReleasespounds2000.txt
+Nickel, Nickel compounds Releases (pounds), 2000	NickelNickelcompoundsReleasespounds2000.txt
+OSHA carcinogens Releases (pounds), 2000	OSHAcarcinogensReleasespounds2000.txt
+PBT Chemicals Releases (pounds), 2000	PBTChemicalsReleasespounds2000.txt
+Quinoline Releases (pounds), 2000	QuinolineReleasespounds2000.txt
+Styrene Releases (pounds), 2000	StyreneReleasespounds2000.txt
+Sulfuric acid Releases (pounds), 2000	SulfuricacidReleasespounds2000.txt
+Toluene Releases (pounds), 2000	TolueneReleasespounds2000.txt
+Trichloroethylene Releases (pounds), 2000	TrichloroethyleneReleasespounds2000.txt
+Vinyl Chloride Releases (pounds), 2000	VinylChlorideReleasespounds2000.txt
+Xylene (mixed isomers) Releases (pounds), 2000	XylenemixedisomersReleasespounds2000.txt
+Zinc, Zinc compounds Releases (pounds), 2000	ZincZinccompoundsReleasespounds2000.txt
++TRI Industry
+Releases New Industries, 2000 (pounds)	ReleasesNewIndustries2000pounds.txt
+Releases Metal Mining Industry (SIC 10), 2000 (pounds)	ReleasesMetalMiningIndustrySIC102000pounds.txt
+Releases Coal Mining Industry (SIC 12), 2000 (pounds)	ReleasesCoalMiningIndustrySIC122000pounds.txt
+Releases Electric Utilities Industry (SIC 4911, 4931, 4939), 2000 (pounds)	ReleasesElectricUtilitiesIndustrySIC4911493149392000pounds.txt
+Releases Chemical Wholesalers Industry (SIC 5169), 2000 (pounds)	ReleasesChemicalWholesalersIndustrySIC51692000pounds.txt
+Releases Petroleum Bulk Terminals Industry (SIC 5171), 2000 (pounds)	ReleasesPetroleumBulkTerminalsIndustrySIC51712000pounds.txt
+Releases RCRA/Solvent Recovery Industry (SIC 4953, 7389), 2000 (pounds)	ReleasesRCRASolventRecoveryIndustrySIC495373892000pounds.txt
+Releases Original Industries, 2000 (pounds)	ReleasesOriginalIndustries2000pounds.txt
+Releases Food Industry (SIC 20), 2000 (pounds)	ReleasesFoodIndustrySIC202000pounds.txt
+Releases Tobacco Industry (SIC 21), 2000 (pounds)	ReleasesTobaccoIndustrySIC212000pounds.txt
+Releases Textiles Industry (SIC 22), 2000 (pounds)	ReleasesTextilesIndustrySIC222000pounds.txt
+Releases Apparel Industry (SIC 23), 2000 (pounds)	ReleasesApparelIndustrySIC232000pounds.txt
+Releases Lumber Industry (SIC 24), 2000 (pounds)	ReleasesLumberIndustrySIC242000pounds.txt
+Releases Furniture Industry (SIC 25), 2000 (pounds)	ReleasesFurnitureIndustrySIC252000pounds.txt
+Releases Paper Industry (SIC 26), 2000 (pounds)	ReleasesPaperIndustrySIC262000pounds.txt
+Releases Printing Industry (SIC 27), 2000 (pounds)	ReleasesPrintingIndustrySIC272000pounds.txt
+Releases Chemicals Industry (SIC 28), 2000 (pounds)	ReleasesChemicalsIndustrySIC282000pounds.txt
+Releases Petroleum Industry (SIC 29), 2000 (pounds)	ReleasesPetroleumIndustrySIC292000pounds.txt
+Releases Plastics Industry (SIC 30), 2000 (pounds)	ReleasesPlasticsIndustrySIC302000pounds.txt
+Releases Leather Industry (SIC 31), 2000 (pounds)	ReleasesLeatherIndustrySIC312000pounds.txt
+Releases Stone/Clay/Glass Industry (SIC 32), 2000 (pounds)	ReleasesStoneClayGlassIndustrySIC322000pounds.txt
+Releases Primary Metals Industry (SIC 33), 2000 (pounds)	ReleasesPrimaryMetalsIndustrySIC332000pounds.txt
+Releases Fabricated Metals Industry (SIC 34), 2000 (pounds)	ReleasesFabricatedMetalsIndustrySIC342000pounds.txt
+Releases Machinery Industry (SIC 35), 2000 (pounds)	ReleasesMachineryIndustrySIC352000pounds.txt
+Releases Electrical Equipment Industry (SIC 36), 2000 (pounds)	ReleasesElectricalEquipmentIndustrySIC362000pounds.txt
+Releases Transportation Equipment Industry (SIC 37), 2000 (pounds)	ReleasesTransportationEquipmentIndustrySIC372000pounds.txt
+Releases Measure/Photo Industry (SIC 38), 2000 (pounds)	ReleasesMeasurePhotoIndustrySIC382000pounds.txt
+Releases Miscellaneous Industries (SIC 39), 2000 (pounds)	ReleasesMiscellaneousIndustriesSIC392000pounds.txt
+Releases No Reported Industry (SIC 20-39), 2000 (pounds)	ReleasesNoReportedIndustrySIC20392000pounds.txt
+Releases Multiple Industry Codes (SIC 20-39), 2000 (pounds)	ReleasesMultipleIndustryCodesSIC20392000pounds.txt
++TRI Media
+Total Releases (pounds), 2000	TotalReleasespounds2000.txt
+Total On-site Releases (pounds), 2000	TotalOnsiteReleasespounds2000.txt
+Total Off-site Releases (pounds), 2000	TotalOffsiteReleasespounds2000.txt
+Total Air Releases (pounds), 2000	TotalAirReleasespounds2000.txt
+Fugitive Air Releases (pounds), 2000	FugitiveAirReleasespounds2000.txt
+Stack Air Releases (pounds), 2000	StackAirReleasespounds2000.txt
+Land Releases (pounds), 2000	LandReleasespounds2000.txt
+Water Releases (pounds), 2000	WaterReleasespounds2000.txt
+Underground Releases (pounds), 2000	UndergroundReleasespounds2000.txt
+TRI Releases Concentration 2000 (pounds/sqmi)	TRIReleasesConcentration2000poundssqmi.txt
+TRI Releases Burden 2000 (pounds/person)	TRIReleasesBurden2000poundsperson.txt
++TRI Trends
+TRI Releases 1988 (pounds)	TRIReleases1988pounds.txt
+TRI Releases 1989 (pounds)	TRIReleases1989pounds.txt
+TRI Releases 1990 (pounds)	TRIReleases1990pounds.txt
+TRI Releases 1991 (pounds)	TRIReleases1991pounds.txt
+TRI Releases 1992 (pounds)	TRIReleases1992pounds.txt
+TRI Releases 1993 (pounds)	TRIReleases1993pounds.txt
+TRI Releases 1994 (pounds)	TRIReleases1994pounds.txt
+TRI Releases 1995 (pounds)	TRIReleases1995pounds.txt
+TRI Releases 1996 (pounds)	TRIReleases1996pounds.txt
+TRI Releases 1997 (pounds)	TRIReleases1997pounds.txt
+TRI Releases 1998 (pounds)	TRIReleases1998pounds.txt
+TRI Releases 1999 (pounds)	TRIReleases1999pounds.txt
+TRI Releases 2000 (pounds)	TRIReleases2000pounds.txt
+TRI Releases Percent Change 1999-2000	TRIReleasesPercentChange19992000.txt
++TRI Waste Quantities
+Recycled On-site (pounds), 2000	RecycledOnsitepounds2000.txt
+Recycled Off-site (pounds), 2000	RecycledOffsitepounds2000.txt
+Energy Recovery On-site (pounds), 2000	EnergyRecoveryOnsitepounds2000.txt
+Energy Recovery Off-site (pounds), 2000	EnergyRecoveryOffsitepounds2000.txt
+Treated On-site (pounds), 2000	TreatedOnsitepounds2000.txt
+Treated Off-site (pounds), 2000	TreatedOffsitepounds2000.txt
+Quantity Released On-and Off-site (pounds), 2000	QuantityReleasedOnandOffsitepounds2000.txt
+Total Waste Managed (pounds), 2000	TotalWasteManagedpounds2000.txt
+Waste Due to Catastrophic or One Time Events (pounds), 2000	WasteDuetoCatastrophicorOneTimeEventspounds2000.txt
++TRI Waste Transfers
+Transfers to Recycling (pounds), 2000	TransferstoRecyclingpounds2000.txt
+Transfers to Energy Recovery (pounds), 2000	TransferstoEnergyRecoverypounds2000.txt
+Transfers to Treatment (pounds), 2000	TransferstoTreatmentpounds2000.txt
+Transfers to POTWs (pounds), 2000	TransferstoPOTWspounds2000.txt
+Other Off-site Transfers (pounds), 2000	OtherOffsiteTransferspounds2000.txt
+Total Transfers Off-site for Further Waste Management (pounds), 2000	TotalTransfersOffsiteforFurtherWasteManagementpounds2000.txt
++Ground Water
+Arsenic Concentration exceeded by at least 25% of ground-water samples (ug/L)	ArsenicConcentrationexceededbyatleast25ofgroundwatersamplesugL.txt
++Safe Drinking Water
+All Violations (1993-2002)	AllViolations19932002.txt
+Health-Based Violations (1993-2002)	HealthBasedViolations19932002.txt
+Monitoring Violations (1993-2002)	MonitoringViolations19932002.txt
+Community Water Systems Violations (1993-2002)	CommunityWaterSystemsViolations19932002.txt
+NonCommunity Water Systems Violations (1993-2002)	NonCommunityWaterSystemsViolations19932002.txt
+Small Water Systems Violations (1993-2002)	SmallWaterSystemsViolations19932002.txt
+Medium Water Systems Violations (1993-2002)	MediumWaterSystemsViolations19932002.txt
+Large Water Systems Violations (1993-2002)	LargeWaterSystemsViolations19932002.txt
+Coliform/Turbidity MCL Violations (1993-2002)	ColiformTurbidityMCLViolations19932002.txt
+Inorganic Chemicals MCL Violations (1993-2002)	InorganicChemicalsMCLViolations19932002.txt
+VOC MCL Violations (1993-2002)	VOCMCLViolations19932002.txt
+Lead/Copper MCL Violations (1993-2002)	LeadCopperMCLViolations19932002.txt
+Nitrates MCL Violations (1993-2002)	NitratesMCLViolations19932002.txt
+Radionuclides MCL Violations (1993-2002)	RadionuclidesMCLViolations19932002.txt
+SOC MCL Violations (1993-2002)	SOCMCLViolations19932002.txt
+SWTR MCL Violations (1993-2002)	SWTRMCLViolations19932002.txt
+Trihalomethanes MCL Violations (1993-2002)	TrihalomethanesMCLViolations19932002.txt
+Water Releases (pounds), 2000	WaterReleasespounds2000.txt
++Meteorology
+Precipitation Inches	PrecipitationInches.txt
+Percent Relative Humidity	PercentRelativeHumidity.txt
+Mean Annual Temperature F	MeanAnnualTemperatureF.txt

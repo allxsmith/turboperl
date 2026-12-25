@@ -1,0 +1,3143 @@
+1001:AUTAUGA~AL:g5aq;g6b0;g5b1;g0b2;fuas
+1003:BALDWIN~AL:fhbp;fkbn;fmbn;fnbs;fqc6;fqc9;fhcb;flca;fhc3
+1005:BARBOUR~AL:gqba;gmbd;ghbe;gib9;glb3;grb4;grb5
+1007:BIBB~AL:fual;fuap;fsap;fmap;fmam;frah;fsah
+1009:BLOUNT~AL:g29t;g5a0;g5a3;g1a7;fsa6;fra5
+1011:BULLOCK~AL:gib9;gdb6;gdb2;glb2;glb3
+1013:BUTLER~AL:g0b9;g6b8;g6bh;g3bh;g0bd;g0bc
+1015:CALHOUN~AL:gda2;gga2;gda9;g8a8;g9a4
+1017:CHAMBERS~AL:ghah;gmah;gnal;goan;giap
+1019:CHEROKEE~AL:ge9o;gf9n;gg9r;gh9v;gia1;gga2;gda2;gb9t
+1021:CHILTON~AL:g6ap;g5aq;fuas;fsar;fsap;fuap;fual;g3al
+1023:CHOCTAW~AL:feba;febg;f8bg;f8bc;f8b6;f8b5;fgb4
+1025:CLARKE~AL:fhbj;febg;feba;fkba;fnbc;fkbn;fhbp
+1027:CLAY~AL:ggai;gbai;g8ai;gcab;gfaa
+1029:CLEBURNE~AL:gga2;gia1;gia2;gka7;gkaa;gfaa;gcab;gda9
+1031:COFFEE~AL:gbbi;gbbe;ghbe;ghbm;gbbm
+1033:COLBERT~AL:fj9k;fi9p;f99p;f99k;fe9m
+1035:CONECUH~AL:g0bd;g3bh;g4bn;fpbn
+1037:COOSA~AL:g3al;g4aj;g8ai;gbai;gbap;g6ap
+1039:COVINGTON~AL:gbbi;gbbm;gcbq;g9bq;g4br;g4bn;g3bh;g6bh
+1041:CRENSHAW~AL:g6b8;g7b7;gab8;gbbe;gbbi;g6bh
+1043:CULLMAN~AL:g29t;fra5;fpa3;fp9t;g09t
+1045:DALE~AL:gmbd;gnbj;gjbl;ghbm;ghbe
+1047:DALLAS~AL:fmb4;fmb3;fsar;fuas;g0b2;fvb7
+1049:DEKALB~AL:ge9o;gb9t;g79u;g89p;ge9h;gf9l;gf9m;gf9n
+1051:ELMORE~AL:g6b0;g5aq;g6ap;gbap;gdap;geat;gcav
+1053:ESCAMBIA~AL:g4bn;g4br;g3br;ftbr;fnbs;fmbn;fpbn
+1055:ETOWAH~AL:g5a3;g5a0;g79u;gb9t;gda2;g9a4
+1057:FAYETTE~AL:fia5;flab;ffad;fead;fda6
+1059:FRANKLIN~AL:fi9u;fh9u;f99u;f99s;f99p;fi9p
+1061:GENEVA~AL:ghbm;gjbl;gmbl;gmbp;gebq;gcbq;gbbm
+1063:GREENE~AL:fhb0;fgb0;fdau;fban;fgak;fian
+1065:HALE~AL:fian;fmam;fmap;flb0;fhb0
+1067:HENRY~AL:gqba;gsbe;gsbi;gnbj;gmbd
+1069:HOUSTON~AL:gnbj;gsbi;gtbn;gubo;gmbp;gmbl;gjbl
+1071:JACKSON~AL:g89p;g39n;g39f;g99f;gd9e;ge9h
+1073:JEFFERSON~AL:foac;fsa6;g1a7;g2ab;fsah;frah
+1075:LAMAR~AL:fda6;fead;f9ad;f9a9;f9a3
+1077:LAUDERDALE~AL:fj9k;fe9m;f99k;f89i;fb9h;fg9h;fm9g;fm9l
+1079:LAWRENCE~AL:fj9k;fm9l;fo9m;fp9t;fi9u;fi9p
+1081:LEE~AL:gras;glau;ggar;giap;goan;gpaq
+1083:LIMESTONE~AL:fm9g;fr9g;fs9g;ft9o;fo9m;fm9l
+1085:LOWNDES~AL:g0b2;g5b1;g7b7;g6b8;g0b9;fvb7
+1087:MACON~AL:gdb2;gcav;geat;ggar;glau;glb2
+1089:MADISON~AL:g39f;g39n;g09o;ft9o;fs9g
+1091:MARENGO~AL:fkba;feba;fgb4;feb2;fgb0;fhb0;flb0;fmb3;fmb4
+1093:MARION~AL:f9a3;f99u;fh9u;fha4;fia5;fda6;f9a3
+1095:MARSHALL~AL:g79u;g5a0;g29t;g09t;g09o;g39n;g89p
+1097:MOBILE~AL:fhc3;ffca;fbc9;fbc2;fabt;fabr;fhbp	ffcb	feca	fgcb	fhcc
+1099:MONROE~AL:fmbn;fkbn;fnbc;g0bc;g0bd;fpbn
+1101:MONTGOMERY~AL:g6b0;gcav;gdb2;gdb6;gab8;g7b7;g5b1
+1103:MORGAN~AL:g09o;g09t;fp9t;fo9m;ft9o
+1105:PERRY~AL:fmb3;flb0;fmap;fsap;fsar
+1107:PICKENS~AL:fban;f9ao;f9ai;f9ad;fead;ffad;fgak
+1109:PIKE~AL:gdb6;gib9;ghbe;gbbe;gab8
+1111:RANDOLPH~AL:ghah;ggai;gfaa;gkaa;glab;gmag;gmah
+1113:RUSSELL~AL:gsb1;grb4;glb3;glb2;glau;gras;grau
+1115:ST. CLAIR~AL:g5a3;g9a4;g8a8;g5ad;g2ab;g1a7
+1117:SHELBY~AL:g5af;g4aj;g3al;fual;fsah;g2ab;g5ad
+1119:SUMTER~AL:f8b5;f8av;f8at;f8as;f9ap;f9ao;fban;fdau;fgb0;feb2;fgb4
+1121:TALLADEGA~AL:g8a8;gda9;gcab;g8ai;g4aj;g5af;g5ad
+1123:TALLAPOOSA~AL:gdap;gbap;gbai;ggai;ghah;giap;ggar;geat
+1125:TUSCALOOSA~AL:fian;fgak;ffad;flab;foac;frah;fmam
+1127:WALKER~AL:fra5;fsa6;foac;flab;fia5;fha4;fpa3
+1129:WASHINGTON~AL:f9bl;f8bg;febg;fhbj;fhbp;fabr
+1131:WILCOX~AL:fvb7;g0b9;g0bc;fnbc;fkba;fmb4
+1133:WINSTON~AL:fi9u;fp9t;fpa3;fha4;fh9u
+4001:APACHE~AZ:5da3;5ca1;5i8q;5g8q;5j81;6083;5u8m;5r99;5q9g;5p9v;5ia1
+4003:COCHISE~AZ:4vb2;50al;5kao;5lap;5jbd;4tba
+4005:COCONINO~AZ:4g7r;4v7u;597v;519i;4m9d;4n96;4k96;4k93;4d91;4c8s;408k;428b;4c87
+4007:GILA~AZ:519i;509n;5b9p;5aa1;53a4;53a7;4taa;4ra1;4m9l;4m9j;4j9i;4m9d
+4009:GRAHAM~AZ:53a4;5aa1;5ca1;5da3;5ia1;5gab;5kao;50al;51ak;53a7
+4011:GREENLEE~AZ:5p9v;5naa;5mai;5lap;5kao;5gab;5ia1
+4012:LA PAZ~AZ:379n;3c9c;3h99;3s9b;3r9h;3p9s;3g9r;3h9p;3c9o;3aa0;379v;349t
+4013:MARICOPA~AZ:3r9h;4a9m;4c9j;4m9l;4ra1;4j9v;4ia4;49a0;47af;3mac;3p9s
+4015:MOHAVE~AZ:428b;408k;3s9b;3h99;3e95;3c8q;3e8b;3e86;3m88;3q7q;3r7n;4b7q;4g7r;4c87
+4017:NAVAJO~AZ:597v;5j81;5g8q;5i8q;5ca1;5aa1;5b9p;509n;519i
+4019:PIMA~AZ:3lal;3mac;47af;51ak;50al;4vb2;4kb1;4jb4;4gb6
+4021:PINAL~AZ:4ia4;4j9v;4ra1;4taa;53a7;51ak;47af;49a0
+4023:SANTA CRUZ~AZ:4vb2;4tba;4gb6;4jb4;4kb1
+4025:YAVAPAI~AZ:4a9m;3r9h;3s9b;408k;4c8s;4d91;4k93;4k96;4n96;4m9d;4j9i;4m9j;4m9l;4c9j
+4027:YUMA~AZ:3mac;3lal;31a8;33a4;37a3;379v;3aa0;3c9o;3h9p;3g9r;3p9s
+5001:ARKANSAS~AR:dua9;dqa7;dqa6;dma3;dm9v;dq9t;dva1;dua5
+5003:ASHLEY~AR:dgao;diaj;dqaj;dqaq;dhar
+5005:BAXTER~AR:d88p;de8p;de8t;dd90;da93;da91
+5007:BENTON~AR:cc91;cc90;cb8q;cj8q;cl8q;cm8t;cl8v
+5009:BOONE~AR:d491;d391;cu91;cu8q;d48p
+5011:BRADLEY~AR:ddae;diae;diaj;dgao;ddal
+5013:CALHOUN~AR:d9ac;ddac;ddae;ddal;daak;d7ah
+5015:CARROLL~AR:cm8t;cl8q;cp8q;ct8q;cu8q;cu91;cr91
+5017:CHICOT~AR:e0ai;dvaq;dtaq;draq;dqaq;dqaj;dqag;dtag;duag
+5019:CLARK~AR:cuaa;csa2;cta2;d5a6;d5ac;d2ad
+5021:CLAY~AR:e18o;e48o;e98o;eb8q;ea8t;e18s
+5023:CLEBURNE~AR:df9e;dd9e;dd98;dj98;dk9b;dj9e
+5025:CLEVELAND~AR:diae;ddae;ddac;dba9;dda7;dea7;dia7;diac
+5027:COLUMBIA~AR:cuaj;d2aj;d4ak;d4ar;d0ar;csar
+5029:CONWAY~AR:d29k;d49i;d49d;da9e;d99j
+5031:CRAIGHEAD~AR:du97;du94;e192;e791;e991;e997
+5033:CRAWFORD~AR:cj9e;ce9f;cd9a;cd98;ck98;cl98
+5035:CRITTENDEN~AR:e99k;ea9n;e89n;e89m;e69h;e69c;e99c;eb9c;ec9d;eb9f;ed9h
+5037:CROSS~AR:e69c;e69h;dv9i;dv9e;du9c
+5039:DALLAS~AR:dda7;dba9;ddac;d9ac;d5ac;d5a6;d8a6
+5041:DESHA~AR:dua9;dua5;e1a5;dva8;e1ac;duac;e0ad;dtag;dqag;doac;dqa7
+5043:DREW~AR:diac;doac;dqag;dqaj;diaj;diae
+5045:FAULKNER~AR:da9e;dd9e;df9e;df9k;df9l;db9o;d99m;d99j
+5047:FRANKLIN~AR:ck9i;cj9e;cl98;co97;co9f
+5049:FULTON~AR:de8p;dl8p;do8p;dk8t;de8t
+5051:GARLAND~AR:d69v;cta1;ct9r;cv9q;d29q
+5053:GRANT~AR:dea7;dda7;d8a6;d8a1;de9v
+5055:GREENE~AR:ea8t;e791;e192;e18v;e18s
+5057:HEMPSTEAD~AR:clae;cna9;csaa;csaj;cpaj;cnag
+5059:HOT SPRING~AR:d69v;d8a1;d8a6;d5a6;cta2;cta1
+5061:HOWARD~AR:cja5;cha5;cha2;cla2;cna9;clae
+5063:INDEPENDENCE~AR:dq9b;dn9b;dk9b;dj98;dj95;dk93;dq94;ds94
+5065:IZARD~AR:de8t;dk8t;dk93;dj95;de91;dd90
+5067:JACKSON~AR:ds94;du94;du97;du9c;dv9e;dq9c;dn9b;dq9b
+5069:JEFFERSON~AR:dqa6;dia7;dea7;de9v;dh9v;dm9v;dma3
+5071:JOHNSON~AR:cu9g;co9f;co97;cr98;d098
+5073:LAFAYETTE~AR:cpaj;csaj;cuaj;csar;coar
+5075:LAWRENCE~AR:du94;ds94;dq94;dr8t;e18v;e192
+5077:LEE~AR:e69r;dv9r;du9n;e89m;e89n
+5079:LINCOLN~AR:dqa7;doac;diac;dia7;dqa6
+5081:LITTLE RIVER~AR:cdag;ceaa;clae;cnag;clah;ckah
+5083:LOGAN~AR:cu9g;co9m;ci9k;ck9i;co9f;cu9g
+5085:LONOKE~AR:dm9v;dh9v;df9l;df9k;dk9k
+5087:MADISON~AR:cr91;cr98;co97;cl98;ck98;cl95;cl93;cl8v;cm8t
+5089:MARION~AR:d491;d48p;d58p;d88p;da91
+5091:MILLER~AR:ckan;ckah;clah;cnag;cpaj;coar;ckar
+5093:MISSISSIPPI~AR:ee96;ef99;eb9c;e99c;e997;e991;ed91;eh90;ei92
+5095:MONROE~AR:dq9t;dq9m;dt9l;du9n;dv9r;dva1
+5097:MONTGOMERY~AR:cta1;cta2;csa2;cla2;cl9s;co9r;ct9r
+5099:NEVADA~AR:d2ad;d2aj;cuaj;csaj;csaa;cuaa
+5101:NEWTON~AR:d398;d098;cr98;cr91;cu91;d391
+5103:OUACHITA~AR:daak;d4ak;d2aj;d2ad;d5ac;d9ac;d7ah
+5105:PERRY~AR:d29k;d99j;d99m;d69o;d29q;cv9q
+5107:PHILLIPS~AR:e1a5;dua5;dva1;dv9r;e69r;e69t;e1a5
+5109:PIKE~AR:cna9;cla2;csa2;cuaa;csaa
+5111:POINSETT~AR:du9c;du97;e997;e99c;e69c
+5113:POLK~AR:cla2;cha2;cha5;cea5;ce9v;ce9r;cl9s
+5115:POPE~AR:cu9g;d098;d398;d598;d49d;d49i
+5117:PRAIRIE~AR:dq9t;dm9v;dk9k;dp9j;dq9m
+5119:PULASKI~AR:df9l;dh9v;de9v;d69o;d99m;db9o
+5121:RANDOLPH~AR:e18o;e18s;e18v;dr8t;do8p;ds8o;e18o
+5123:ST. FRANCIS~AR:dt9l;dv9i;e69h;e89m;du9n
+5125:SALINE~AR:d8a1;d69v;d29q;d69o;de9v
+5127:SCOTT~AR:cl9s;ce9r;ce9n;ci9k;co9m;co9r
+5129:SEARCY~AR:d391;d491;da91;da93;da97;d598;d398
+5131:SEBASTIAN~AR:cj9e;ck9i;ci9k;ce9n;ce9f
+5133:SEVIER~AR:clae;ceaa;cea5;cha5;cja5
+5135:SHARP~AR:dq94;dk93;dk8t;do8p;dr8t
+5137:STONE~AR:dj98;dd98;da97;da93;dd90;de91;dj95
+5139:UNION~AR:d8ar;d4ar;d4ak;daak;ddal;dgao;dhar
+5141:VAN BUREN~AR:da9e;d49d;d598;da97;dd98;dd9e
+5143:WASHINGTON~AR:ck98;cd98;cc91;cl8v;cl93;cl95
+5145:WHITE~AR:df9e;dj9e;dk9b;dn9b;dq9c;dp9i;dp9j;dk9k;df9k
+5147:WOODRUFF~AR:dq9c;dv9e;dv9i;dt9l;dq9m;dp9j;dp9i
+5149:YELL~AR:d29k;cv9q;ct9r;co9r;co9m;cu9g;d49i
+6001:ALAMEDA~CA:0e6a;0i6f;0o6f;0o6l;0g6j
+6003:ALPINE~CA:1f69;1f68;1g64;1j60;1m66;1k6d
+6005:AMADOR~CA:1169;1168;1264;1g64;1f68
+6007:BUTTE~CA:0q5i;0r5h;0r59;1555;145a;175g;0u5j
+6009:CALAVERAS~CA:1f68;1f69;146i;126c;1169
+6011:COLUSA~CA:0q5i;0q5p;0j5n;0g5d;0r5h
+6013:CONTRA COSTA~CA:0i6f;0e6a;0d68;0g68;0l69;0p69;0o6f
+6015:DEL NORTE~CA:0942;0a3o;0f3q;0j3r;0g3t;0e46
+6017:EL DORADO~CA:165s;1i5u;1j60;1g64;1264;1260
+6019:FRESNO~CA:1v7e;1m7c;1d7e;177f;167j;107m;0t7e;0v7b;0s75;1271;1376;1b77;1p6s;1s6v
+6021:GLENN~CA:0g5d;0h5a;0f59;0f55;0r59;0r5h
+6023:HUMBOLDT~CA:0e46;0g4a;0f4e;0c4e;084v;024t;004j;0942
+6025:IMPERIAL~CA:2ea2;2i9j;379n;349t;379v;37a3;33a4
+6027:INYO~CA:1s6v;2973;2g7e;2u84;3189;2582;2081;1v7e
+6029:KERN~CA:117p;1a7r;2081;2582;208k;1f8g;188c;178c;1786;107s
+6031:KINGS~CA:107m;167j;177f;1d7e;1a7r;117p
+6033:LAKE~CA:0j5n;0i5o;0e5r;0c5n;0a5h;0c5a;0f59;0h5a;0g5d
+6035:LASSEN~CA:1g55;1b56;1b51;1750;1b4i;1s4n;1l5i;1j5h;1k5a
+6037:LOS ANGELES~CA:1f8g;208k;1u8v;1u90;1r94;1m96;1h95;1h8v;1b8u;1g8r	1e99;1h9d	1d9m;1c9h
+6039:MADERA~CA:1271;1970;1m6o;1m6p;1p6s;1b77;1376
+6041:MARIN~CA:0d66;0b6b;0566;0760
+6043:MARIPOSA~CA:1j6l;1m6o;1970;176m
+6045:MENDOCINO~CA:025l;015h;0454;024t;084v;0g52;0f55;0f59;0c5a;0a5h;0c5n
+6047:MERCED~CA:176m;1970;1271;0s75;0p70;0p6s
+6049:MODOC~CA:1b4i;194i;1d43;1k45;1v48;1s4n
+6051:MONO~CA:1p6s;1m6p;1o6m;1k6d;1m66;1p6a;1r6d;226p;2973;1s6v
+6053:MONTEREY~CA:0h7k;0c79;0c73;0g6v;0i6v;0o7d;0t7e;107m;117p
+6055:NAPA~CA:0i5o;0k60;0h66;0e65;0e5r
+6057:NEVADA~CA:115p;135l;165k;1c5j;1k5n;1k5p;1b5n;145r
+6059:ORANGE~CA:1s9e;1m96;1r94;1s95;1v9a;1t9d
+6061:PLACER~CA:1260;0t5u;0v5q;115p;145r;1b5n;1k5p;1j5s;1j5t;1i5u;165s
+6063:PLUMAS~CA:185f;175g;145a;1555;1752;154v;1750;1b51;1b56;1g55;1k5a;1j5h;1a5d
+6065:RIVERSIDE~CA:379n;2i9j;1t9d;1v9a;1s95;1v93;3c9c
+6067:SACRAMENTO~CA:0q65;0s5u;0t5u;1260;1264;1168;0r67;0p69;0l69
+6069:SAN BENITO~CA:0t7e;0o7d;0i6v;0j6v;0p70;0s75;0v7b
+6071:SAN BERNARDINO~CA:208k;2582;3189;3c8q;3e95;3h99;3c9c;1v93;1s95;1r94;1u90;1u8v
+6073:SAN DIEGO~CA:1s9e;1t9d;2i9j;2ea2;1va0
+6075:SAN FRANCISCO~CA:0c6d;0b6d
+6077:SAN JOAQUIN~CA:0p69;0r67;1168;1169;126c;106i;0o6l;0o6f
+6079:SAN LUIS OBISPO~CA:0s89;0n86;0m7t;0h7k;117p;107s;1786;178c;1086
+6081:SAN MATEO~CA:0f6j;0d6m;0b6p;0b6d;0c6d
+6083:SANTA BARBARA~CA:1086;178c;188c;158m;0n8g;0l8d;0n86;0s89
+6085:SANTA CLARA~CA:0g6j;0o6l;0n6r;0p6s;0p70;0j6v;0d6m;0f6j
+6087:SANTA CRUZ~CA:0j6v;0i6v;0g6v;0b6p;0d6m
+6089:SHASTA~CA:1b4i;1750;154v;0g4s;0m4o;0s4e;194i
+6091:SIERRA~CA:1k5n;1c5j;165k;185f;1a5d;1j5h;1l5i
+6093:SISKIYOU~CA:1d43;194i;0s4e;0s4a;0m4c;0l4f;0g4a;0e46;0g3t;0j3r;0n3s;1240
+6095:SOLANO~CA:0g68;0f67;0e65;0h66;0k60;0p61;0q65;0l69
+6097:SONOMA~CA:0760;025l;0c5n;0e5r;0e65;0f67;0d66
+6099:STANISLAUS~CA:126c;146i;176m;0p6s;0n6r;0o6l;106i
+6101:SUTTER~CA:0t5u;0s5u;0q5p;0q5i;0u5j;0t5q;0v5q
+6103:TEHAMA~CA:0r59;0f55;0g52;0g4s;154v;1752;1555
+6105:TRINITY~CA:084v;0c4e;0f4e;0g4a;0l4f;0m4c;0s4a;0s4e;0m4o;0g4s;0g52
+6107:TULARE~CA:2081;1a7r;1d7e;1m7c;1v7e
+6109:TUOLUMNE~CA:176m;146i;1f69;1k6d;1o6m;1m6p;1m6o;1j6l
+6111:VENTURA~CA:188c;1f8g;1g8r;1b8u;158m
+6113:YOLO~CA:0k60;0i5o;0j5n;0q5p;0s5u;0q65;0p61
+6115:YUBA~CA:175g;185f;165k;135l;115p;0v5q;0t5q;0u5j
+8001:ADAMS~CO:8f6o;7v6n;816m;7t6l;7t6j;7t6i;896j;8f6j
+8003:ALAMOSA~CO:7b81;7c7q;7k7r;7j7u;7f82
+8005:ARAPAHOE~CO:7v6n;8f6o;8f6r;826q;7t6q;7t6p;7t6o	7u6o;7v6o	7u6n
+8007:ARCHULETA~CO:6n86;6m86;6n7u;6s7v;7280;7488
+8009:BACA~CO:8p81;9381;9386;928e;8l8d;8k8c;8l80
+8011:BENT~CO:8p81;8l80;8g80;8h7k;8q7l
+8013:BOULDER~CO:7m6c;7u6d;7t6i;7t6j;7o6j;7l6i
+8015:CHAFFEE~CO:7f75;7f79;7d7d;7a7d;7878;7a74;7772;7771;7c72
+8017:CHEYENNE~CO:9577;947e;947f;8l7e;8l76
+8019:CLEAR CREEK~CO:7k6j;7o6m;7o6p;7i6p;7h6m
+8021:CONEJOS~CO:7f89;7b89;7488;7280;7b81;7f82
+8023:COSTILLA~CO:7f82;7j7u;7n7u;7n84;7n8a;7m8a;7f89
+8025:CROWLEY~CO:887m;887f;8g7f;8g7k;8e7n
+8027:CUSTER~CO:7g7h;7q7i;7q7p;7k7p;7k7o
+8029:DELTA~CO:6q77;6e75;6e72;6r6s
+8031:DENVER~CO:816m;7t6l;7t6p;7t6o;7v6n	7v6o;7u6o	7u6n	7s6o;7s6p
+8033:DOLORES~CO:627q;637j;6j7n;6h7p;647n
+8035:DOUGLAS~CO:7t6q;826q;8172;7s72;7o72
+8037:EAGLE~CO:7a6s;706q;736g;786h;7b6h;7d6n;7d6s
+8039:ELBERT~CO:8973;8172;826q;8f6r;8e79;8978
+8041:EL PASO~CO:8172;8973;8978;887f;7s7e;7t7b;7s72
+8043:FREMONT~CO:7t7b;7s7e;7q7i;7g7h;7d7d;7f79;7n7a
+8045:GARFIELD~CO:736g;706q;6s6q;666n;666k;676h;6m6j;6m6g;6t6h;6v6c;736d
+8047:GILPIN~CO:7k6j;7l6i;7o6j;7o6m
+8049:GRAND~CO:7h6m;7b6h;786h;7967;7f6a;7j67;7m6c;7l6i;7k6j
+8051:GUNNISON~CO:7772;7a74;7878;7a7d;707c;6v7h;6n7g;6n7d;6p7e;6q77;6r6s;6s6s
+8053:HINSDALE~CO:6s7v;6n7u;6o7q;6n7k;6n7g;6v7h;6v7l;6u7l
+8055:HUERFANO~CO:7k7p;7q7p;837s;7u82;7n84;7n7u;7j7u;7k7r
+8057:JACKSON~CO:7967;7a60;775s;7e5t;7g5t;7j67;7f6a
+8059:JEFFERSON~CO:7o72;7o6p;7o6m;7o6j;7t6j;7t6l;7t6p;7t6q	7s6p;7s6o;7s6p	7t6p	7t6o;7t6p	7t6p
+8061:KIOWA~CO:947f;947m;8q7l;8h7k;8g7k;8g7f;8l7e
+8063:KIT CARSON~CO:8m6s;8r6s;956t;9575;9577;8l76
+8065:LAKE~CO:7d6s;7e6s;7c72;7771;7a6s
+8067:LA PLATA~CO:6h7p;6o7q;6n7u;6m86;6a84
+8069:LARIMER~CO:7j67;7g5t;7s5v;805v;7u6d;7m6c
+8071:LAS ANIMAS~CO:7u82;837s;877u;8g80;8l80;8k8c;878b;7n8a;7n84
+8073:LINCOLN~CO:887f;8978;8e79;8f6r;8m6s;8l76;8l7e;8g7f
+8075:LOGAN~CO:8j6b;8i6a;8j61;8l61;8v62;8v66;8u6c;8s6c
+8077:MESA~CO:6e75;6d78;6477;666n;6s6q;6s6s;6r6s;6e72
+8079:MINERAL~CO:7280;6s7v;6u7l;6v7l;737o
+8081:MOFFAT~CO:6867;695v;6a5o;6p5q;715r;6u6a
+8083:MONTEZUMA~CO:6a84;6083;627q;647n;6h7p
+8085:MONTROSE~CO:6q77;6p7e;6n7d;6g7c;6i7g;637d;6477;6d78;6e75
+8087:MORGAN~CO:8a69;8i6a;8j6b;8j6k;8f6j;896j
+8089:OTERO~CO:8g7k;8h7k;8g80;877u;887m;8e7n
+8091:OURAY~CO:6l7l;6i7g;6g7c;6n7d;6n7g;6n7k
+8093:PARK~CO:7c72;7e6s;7i6p;7o6p;7o72;7n7a;7f79;7f75
+8095:PHILLIPS~CO:9767;9768;966d;8u6c;8v66
+8097:PITKIN~CO:7771;7772;6s6s;6s6q;706q;7a6s
+8099:PROWERS~CO:9381;8p81;8q7l;947m;9380
+8101:PUEBLO~CO:887m;877u;837s;7q7p;7q7i;7s7e;887f
+8103:RIO BLANCO~CO:6t6h;6m6g;6m6j;676h;6867;6u6a;736a;736d;6v6c
+8105:RIO GRANDE~CO:7c7q;7b81;7280;737o
+8107:ROUTT~CO:786h;736g;736d;736a;6u6a;715r;775s;7a60;7967
+8109:SAGUACHE~CO:7k7r;7c7q;737o;6v7l;6v7h;707c;7a7d;7d7d;7g7h;7k7o;7k7p
+8111:SAN JUAN~CO:6n7k;6o7q;6h7p;6j7n;6l7l
+8113:SAN MIGUEL~CO:6l7l;6j7n;637j;637d;6i7g
+8115:SEDGWICK~CO:9767;8v66;8v62;9762
+8117:SUMMIT~CO:7e6s;7d6s;7d6n;7b6h;7h6m;7i6p
+8119:TELLER~CO:7s72;7t7b;7n7a;7o72
+8121:WASHINGTON~CO:8r6s;8m6s;8f6r;8f6o;8f6j;8j6k;8j6b;8s6c
+8123:WELD~CO:7t6i;7u6d;805v;8c60;8j61;8i6a;8a69;896j
+8125:YUMA~CO:8s6c;8u6c;966d;966e;966l;956t;8r6s
+9001:FAIRFIELD~CT:ku51;ku4q;ku4n;ku4k;l14n;l54q;l54r
+9003:HARTFORD~CT:l84j;l44j;l44c;l24c;l94a;lc4i;lb4i
+9005:LITCHFIELD~CT:ku4k;ks4d;l24c;l44c;l44j;l14n
+9007:MIDDLESEX~CT:le4n;lc4o;l84j;lb4i;ld4j;lc4l
+9009:NEW HAVEN~CT:l54r;l54q;l14n;l44j;l84j;lc4o
+9011:NEW LONDON~CT:ld4j;lb4i;lc4i;le4f;lk4f;lk4g;ll4j;lf4n;lc4l
+9013:TOLLAND~CT:le4f;lc4i;l94a;le49
+9015:WINDHAM~CT:le49;li48;lj4d;lk4f;le4f
+10001:KENT~DE:kh6c;kc6f;ka6a;ka68;k967;kc65
+10003:NEW CASTLE~DE:k967;k965;k75v;k85u;k85t;ka5s;kc5s;kc5t;ka61;kc65	kc62
+10005:SUSSEX~DE:ki6i;kl6h;km6k;ki6l;kd6k;kd6j;kc6f;kh6c;kl6h
+11001:DISTRICT OF COLUMBIA, DC:jq6k;jq6j;jq6i;jp6i;jp6h;jp6g;jr6i
+12001:ALACHUA~FL:idca;iece;i9cf;i5ce;i4c9;i6c7;i7c7
+12003:BAKER~FL:icbu;icbv;icc1;icc2;ibc2;i6c3;i5bq;i6bq;i9bq
+12005:BAY~FL:gpc7;gqcd;gkc8;gmc5;gic6;gkca;ggc7;ggc5;goc1;gpc1	gkca	gmca
+12007:BRADFORD~FL:idca;i7c7;ibc2;icc2
+12009:BREVARD~FL:j1cr;j0co;j4cn;jbd8;j5da;j3d0
+12011:BROWARD~FL:jmea;jaec;j9e7;j9e5;jle3
+12013:CALHOUN~FL:h0bv;guc7;gpc7;gpc1
+12015:CHARLOTTE~FL:ikdr;isdq;itdv;ile0;ilds;ihds;ije0;ifdu	ijdt	iie0	ihe0	ije0
+12017:CITRUS~FL:i4cp;i8cn;ibco;iecr;idcu;i6cu
+12019:CLAY~FL:icc2;icc1;iic1;ikc6;idca
+12021:COLLIER~FL:j3e8;j9e7;jaec;jaef;j1eg;iteg;ipe8;ite4;j2e3
+12023:COLUMBIA~FL:i2br;i3br;i5bq;i6c3;i6c7;i4c9;i1c7;i1c0;i3bu
+12025:DADE~FL:jceq;jaef;jaec;jmea;jkem	jlem;jmei	jmee	jmee	jled	jlec	jlec	jmec	jkel	jmee	jleb	jmed	jmeb	jlec	jkel	jled	jmeb	jmed	jmed;jlee
+12027:DESOTO~FL:irdk;isdq;ikdr;ikdo;ijdm
+12029:DIXIE~FL:hqca;i0ca;i0ce;htck;hpce
+12031:DUVAL~FL:imbu;imc1;iic1;icc1;icbv;igbp;ilbp
+12033:ESCAMBIA~FL:ftc4;fsc8;fpc9;fqc6;fnbs;ftbr;frbu	ftc8;g2c6
+12035:FLAGLER~FL:iqc8;itcd;iscg;ioch;ioce;imca
+12037:FRANKLIN~FL:haca;gtch;gvcb;h7c9	h0ci	h5ce
+12039:GADSDEN~FL:h0bv;h0bt;h8bs;h9bs;h4c3
+12041:GILCHRIST~FL:i0ca;i0c8;i1c7;i4c9;i5ce;i0ce
+12043:GLADES~FL:j3dq;j6dt;itdv;isdq;j5dl;j6dm	j5dr	j5ds	j4dr	j5dq
+12045:GULF~FL:grch;gqcd;gpc7;guc7;gvcb;gtch
+12047:HAMILTON~FL:hrc0;hobr;hrbr;i2br;i3bu;i1c0
+12049:HARDEE~FL:ijdg;iqdf;irdk;ijdm
+12051:HENDRY~FL:j2e3;ite4;itdv;j6dt;j7du;j9e5;j9e7;j3e8
+12053:HERNANDO~FL:i7d3;i6cu;idcu;ihd1
+12055:HIGHLANDS~FL:isdq;irdk;iqdf;j1de;j0dh;j5dl
+12057:HILLSBOROUGH~FL:igd6;ijdg;ibdh;iddd;i8da;i8d8	icdb	i8dj	ibdg	ibdg	ibdg	ibdg	icdg	ibde	icde	icdb
+12059:HOLMES~FL:gmbp;glbs;gibv;gfbv;gebq
+12061:INDIAN RIVER~FL:j8de;j5dd;j5da;jbd8;jedd
+12063:JACKSON~FL:gmbp;gubo;h0bt;h0bv;gpc1;goc1;gobt;glbs
+12065:JEFFERSON~FL:hhc3;hfc7;hec7;hdc4;hdbs;hhbs;hjbs
+12067:LAFAYETTE~FL:i0c8;i0ca;hqca;hoc2;hqc2
+12069:LAKE~FL:ind2;iid3;ihcn;ilcn;ilch;iqcn;iqcp;imcq
+12071:LEE~FL:ipe8;ime5;ipe1;ime5;ile0;itdv;ite4	ike2;ile5	ile6	iie2	ile4	iie1	ioe6	ije6	ije4	ipe7	iie2	ije2	ije3	ije2	ipe7	ine6	ile6	ile4	iie2	iie3	ipe7	ipe7	ipe6	iie2	ije3	ije3
+12073:LEON~FL:h9bs;hcbs;hdbs;hdc4;h4c4;h4c3
+12075:LEVY~FL:i9cf;i8cn;i4cp;htck;i0ce;i5ce	hvcn	i0cn
+12077:LIBERTY~FL:h0bv;h4c3;h4c4;h7c9;gvcb;guc7
+12079:MADISON~FL:hqc2;hoc2;hhc3;hjbs;hnbr;hobr;hrc0
+12081:MANATEE~FL:ijdg;ijdm;ikdo;icdm;i9dl;iddj;iadj;ibdh	i9dl	iadk	iadm	iadj	icdk	iadi	iadj	i8dj
+12083:MARION~FL:ikcg;ilch;ilcn;ihcn;ibco;i8cn;i9cf;iece;ihcd
+12085:MARTIN~FL:j9dm;j9dl;jhdi;jjdn;jbdp
+12087:MONROE~FL:j8er;j6em;j1eg;jaef;jceq	jkeq;jlel	j1f7	j9f3	j1f7	j5f4	jjeq	j2f6	j4f4	iuf9	jjep	j3f5	j3f5	jef1	j6f4	j5f4	jgeu	jaf4	jfev	j1f7	j6f4	j4f6	jger	j2f6	j6f3	jhet	jfet	j7f5	j4f4	jger	iuf8	jjeq	jees	jfes	j6f3	jgev	j0f6	ivf8	jeer	jees	jfes	jfer	j5f3	jgeu	jhep	jhep	j2f6	j1f6	jieq	jfer	jfer	j6f4	jjer	jfes	jfes	jeer	jff0	j6f3	j2f5	jdf2	jcer	jger	jieq	jiep	jees
+12089:NASSAU~FL:icbv;icbu;idbl;ijbm;ilbp;igbp
+12091:OKALOOSA~FL:g4c6;g3br;g4br;g9bq;gac4	g4c6	gac6;g8c5;gac5
+12093:OKEECHOBEE~FL:j1de;j5dd;j8de;j9dl;j9dm;j6dm;j5dl;j0dh	j7dn
+12095:ORANGE~FL:j3d0;ind2;imcq;iqcp;ipcs;j1cr
+12097:OSCEOLA~FL:ind2;j3d0;j5da;j5dd;j1de
+12099:PALM BEACH~FL:j7du;jadu;jbdp;jjdn;jle3;j9e5	jadt	j9du
+12101:PASCO~FL:i7d3;ihd1;ihd4;igd6;i8d8;i6d8
+12103:PINELLAS~FL:i8da;iadg;i6de;i6d8;i8d8	i5de	i8dh	i8di	i6db	i5da	i7df	i6dc	i6dc	i8dh	i5d7	i8dg	i7dg	i9di	i9dh	i9dg	i8dg	iade	i9dh	iadg	i7df
+12105:POLK~FL:j1de;iqdf;ijdg;igd6;ihd4;iid3;ind2
+12107:PUTNAM~FL:idca;ikc6;imca;ioce;ikcg;ihcd;iece;idca
+12109:ST. JOHNS~FL:iqc8;imca;ikc6;iic1;imc1;imbu
+12111:ST. LUCIE~FL:j8de;jedd;jhdi;j9dl
+12113:SANTA ROSA~FL:fuc8;g2c5;ftc4;frbu;ftbr;g3br;g4c6	g3c6
+12115:SARASOTA~FL:ikdo;ikdr;ifdu;icdm	icdo	ibdn	icdn	icdn
+12117:SEMINOLE~FL:iqcp;iqcn;ivco;j1cr;ipcs
+12119:SUMTER~FL:iid3;ihd4;ihd1;idcu;iecr;ibco;ihcn
+12121:SUWANNEE~FL:hrc0;i1c0;i1c7;i0c8;hqc2
+12123:TAYLOR~FL:hpce;hfc7;hhc3;hoc2;hqca
+12125:UNION~FL:i6c7;i6c3;ibc2;i7c7
+12127:VOLUSIA~FL:itcd;j4cn;j0co;j1cr;ivco;iqcn;ilch;ikcg;ioce;ioch;iscg
+12129:WAKULLA~FL:haca;h7c9;h4c4;hdc4;hec7	hac8	hcc7
+12131:WALTON~FL:gfbv;gibv;ggc5;ggc7;gac6;gac5;gec5;gac4;g9bq;gcbq;gebq
+12133:WASHINGTON~FL:ggc5;gibv;glbs;gobt;goc1
+13001:APPLING~GA:i5b1;i8b2;i8b9;i6b8;i1b6;i2b1
+13003:ATKINSON~GA:hrbh;hpbc;i1bc;i0bg;hsbg
+13005:BACON~GA:i0b7;i1b6;i6b8;i4bb;i1ba
+13007:BAKER~GA:h5bl;h5bm;h3bi;h2bf;h5bf;habe
+13009:BALDWIN~GA:hiah;hgac;hjac;hmad;hmag
+13011:BANKS~GA:he9p;hb9o;hb9l;hd9k;he9k;hf9o
+13013:BARROW~GA:hd9u;hc9v;h99v;h99r
+13015:BARTOW~GA:gt9u;gr9u;gp9u;gn9u;gn9o;gs9n
+13017:BEN HILL~GA:hqb5;hqb7;hjb7;hjb5;hnb4
+13019:BERRIEN~GA:hlbe;hmbc;hpbb;hpbc;hrbh;hpbk;hnbk
+13021:BIBB~GA:haaj;hdah;hgaj;hfam;heam;hdam
+13023:BLECKLEY~GA:hkat;hhar;hhaq;hlan;hmaq
+13025:BRANTLEY~GA:icbh;i9bi;i6be;i9bb;iabb;ibbb;iebb;iebe
+13027:BROOKS~GA:hnbr;hjbs;hhbs;hhbl;hjbk;hlbk	hobr
+13029:BRYAN~GA:ikb2;icat;ibas;igap;ihas;ilav
+13031:BULLOCH~GA:igap;ibas;i8aq;i7al;i7ak;i9aj;ieal
+13033:BURKE~GA:i7a7;i9a8;ibaa;icaa;i9ae;i4ag;i2ag;i1a8
+13035:BUTTS~GA:haa9;hbad;h7ad;h6ad;h6ab;h9a8
+13037:CALHOUN~GA:h2bf;gvbe;gvbc;h3bb;h5bb;h5bf
+13039:CAMDEN~GA:icbh;iebe;iibf;ihbh;ijbh;ijbm;idbl	ikbh;ikbm
+13043:CANDLER~GA:i7al;i8aq;i7aq;i4aq
+13045:CARROLL~GA:gra9;gpaa;glab;gkaa;gka7;goa3;gqa4;gra7
+13047:CATOOSA~GA:gk9i;gi9e;gm9d
+13049:CHARLTON~GA:i9bm;i5bm;i5bi;i9bi;icbh;idbl;icbu;i9bq
+13051:CHATHAM~GA:ilav;ihas;ikap;ioau	ilb1	ioat	ipas	ipat	ioas	ioau	ilaq	inav	imar	inb0
+13053:CHATTAHOOCHEE~GA:gsb1;grau;gvar;h0aq;h0b0
+13055:CHATTOOGA~GA:gg9r;gf9n;gf9m;gl9l
+13057:CHEROKEE~GA:gt9u;gs9n;h29n;h29o;h29r;h09t
+13059:CLARKE~GA:hd9u;hf9s;hh9s;hh9v
+13061:CLAY~GA:gsbe;gqba;gtb9;gvbc;gvbe
+13063:CLAYTON~GA:h3ab;h2ab;h1a7;h2a5;h3a5
+13065:CLINCH~GA:htbm;hsbg;i0bg;i6bq;i5bq;i3br
+13067:COBB~GA:gr9u;gt9u;h09t;gua4;gsa3
+13069:COFFEE~GA:hpbb;hqb7;hqb5;hsb4;htb7;i0b7;i1ba;i1bc;hpbc
+13071:COLQUITT~GA:hdbl;hcbg;hhbf;hjbf;hjbk;hhbl
+13073:COLUMBIA~GA:i3a2;i4a2;i1a6;hua1;i1a0
+13075:COOK~GA:hjbf;hlbe;hnbk;hlbk;hjbk
+13077:COWETA~GA:gra9;gua8;h1ad;graf;gqae;gpaa
+13079:CRAWFORD~GA:h7ak;haaj;hdam;h9ap;h8ao;h6an
+13081:CRISP~GA:hbb3;hgb2;hhb5;heb7;hcb6;hcb5
+13083:DADE~GA:gf9l;ge9h;gd9e;gf9e;gh9e
+13085:DAWSON~GA:h69o;h29o;h29n;h09k;h29j;h69m
+13087:DECATUR~GA:h2bm;h5bm;h5bl;h7bl;h8bs;h0bt
+13089:DEKALB~GA:h6a3;h4a5;h3a5;h2a5;h29v
+13091:DODGE~GA:hkb0;hkat;hmaq;hpau;hrat;hqav;hnb4
+13093:DOOLY~GA:hab0;hcau;hgat;hgb0;hgb2;hbb3
+13095:DOUGHERTY~GA:hcbe;habe;h5bf;h5bb;h7bb;hbba
+13097:DOUGLAS~GA:gqa4;gsa3;gua4;gra7
+13099:EARLY~GA:gvbe;h2bf;h3bi;gvbj;gvbm;gtbn;gsbi;gsbe
+13101:ECHOLS~GA:i2br;hrbr;hsbn;htbm;i3br
+13103:EFFINGHAM~GA:ikap;ihas;igap;ieal;igaj;iiaj
+13105:ELBERT~GA:ho9s;hl9r;hk9q;hj9o;hn9m;ho9n;hr9r;hr9s;hq9r
+13107:EMANUEL~GA:i0ai;i2ag;i4ag;i7ak;i7al;i4aq;i1ap;huan
+13109:EVANS~GA:icat;icau;i8at;i7aq;i8aq;ibas
+13111:FANNIN~GA:h39i;h29i;gs9f;gr9d;gv9c;h29c
+13113:FAYETTE~GA:gua8;h1a7;h2ab;h1ad
+13115:FLOYD~GA:gn9o;gn9u;gh9v;gg9r;gl9l;gm9l
+13117:FORSYTH~GA:h29o;h69o;h59r;h49s;h59t;h29r
+13119:FRANKLIN~GA:hf9o;he9k;hi9i;hj9j;hi9n
+13121:FULTON~GA:h29r;h59t;h29v;h2a5;h1a7;gua8;gra9;gra7;gua4;h09t
+13123:GILMER~GA:h29i;h29j;h09k;gs9l;gs9k;gs9f
+13125:GLASCOCK~GA:hqaa;hqa9;hva8;hsab
+13127:GLYNN~GA:ijba;iibf;iebe;iebb;ifb8	ilbb;ijbe	ijbf
+13129:GORDON~GA:gs9k;gs9l;gs9n;gn9o;gm9l;gm9k;go9k
+13131:GRADY~GA:h7bl;hbbl;hcbs;h9bs;h8bs
+13133:GREENE~GA:hga2;hha1;hma2;hma6;hka8;hia6
+13135:GWINNETT~GA:h7a2;h6a3;h29v;h59t;h49s;h59r;h99r;h99v
+13137:HABERSHAM~GA:hb9l;ha9k;h99e;he9f;he9g;hd9k
+13139:HALL~GA:h79k;ha9k;hb9l;hb9o;h99r;h59r;h69o;h69m
+13141:HANCOCK~GA:hqaa;hmad;hjac;hka8;hma6;hoa6;hqa9
+13143:HARALSON~GA:gka7;gia2;gna2;goa3
+13145:HARRIS~GA:gvaq;gpaq;goan;gnal;gsal;gual
+13147:HART~GA:hn9m;hj9o;hi9n;hj9j;hk9j
+13149:HEARD~GA:gqae;gmag;glab;gpaa
+13151:HENRY~GA:h9a8;h6ab;h3ab;h3a5;h4a5;h7a7
+13153:HOUSTON~GA:hgat;hcau;hcaq;heam;hfam;hhaq;hhar
+13155:IRWIN~GA:hjb7;hqb7;hpbb;hmbc;hjba
+13157:JACKSON~GA:h99r;hb9o;he9p;hf9s;hd9u
+13159:JASPER~GA:hfac;hbae;hbad;haa9;hca6;hea8
+13161:JEFF DAVIS~GA:i0b7;htb7;hsb4;hvb2;i0b1;i1b1;i2b1;i1b6
+13163:JEFFERSON~GA:hsab;hva8;hva7;i0a7;i1a8;i2ag;i0ai;hvah
+13165:JENKINS~GA:i4ag;i9ae;i9aj;i7ak
+13167:JOHNSON~GA:hvah;i0ai;huan;hoak;hpaj
+13169:JONES~GA:hgaj;hdah;hbae;hfac;hgac;hiah;hhah
+13171:LAMAR~GA:h7ai;h5ah;h4ae;h6ad;h7ad
+13173:LANIER~GA:hpbk;hrbh;hsbg;htbm;hsbn
+13175:LAURENS~GA:htar;hrat;hpau;hmaq;hlan;hoak;huan
+13177:LEE~GA:h7bb;h6b6;hcb5;hcb6;hbba
+13179:LIBERTY~GA:ibau;icau;icat;ikb2;ilb4;ihb3	imb5
+13181:LINCOLN~GA:hua1;hta1;hq9r;hr9s;i1a0
+13183:LONG~GA:i9b3;ibau;ihb3;ifb7
+13185:LOWNDES~GA:hlbk;hnbk;hpbk;hsbn;hrbr;hobr;hnbr
+13187:LUMPKIN~GA:h69m;h29j;h29i;h39i;h79g;h79k
+13189:MCDUFFIE~GA:hua1;i1a6;i0a7;hva7;hra2;hta1
+13191:MCINTOSH~GA:ifb8;ifb7;ihb3;ilb4;ijba	ikb7	ilba
+13193:MACON~GA:hcaq;hcau;hab0;h7av;h6at;h9aq
+13195:MADISON~GA:hl9r;hh9s;hf9s;he9p;hf9o;hi9n;hj9o;hk9q
+13197:MARION~GA:h1b0;h0b0;h0aq;h3aq;h4as;h4b1;h4b2
+13199:MERIWETHER~GA:h1ad;h1ae;h1ai;h1ak;gual;gsal;graf
+13201:MILLER~GA:gvbm;gvbj;h3bi;h5bm;h2bm
+13205:MITCHELL~GA:h7bl;h5bl;habe;hcbe;hcbg;hdbl;hbbl
+13207:MONROE~GA:h7ak;h7ai;h7ad;hbad;hbae;hdah;haaj
+13209:MONTGOMERY~GA:huar;i1ap;i1b1;i0b1
+13211:MORGAN~GA:hga2;hia6;hea8;hca6;hca5;hea0
+13213:MURRAY~GA:gs9f;gs9k;go9k;go9d;gp9d;gr9d
+13215:MUSCOGEE~GA:gpaq;gvaq;gvar;grau;gras
+13217:NEWTON~GA:h9a8;h7a7;h8a2;hca5;hca6;haa9
+13219:OCONEE~GA:hha1;hga2;hea0;hc9v;hd9u;hh9v
+13221:OGLETHORPE~GA:hl9r;ho9s;hma1;hma2;hha1;hh9v;hh9s
+13223:PAULDING~GA:gp9u;gr9u;gsa3;gqa4;goa3;gna2
+13225:PEACH~GA:hdam;heam;hcaq;h9aq;h9ap
+13227:PICKENS~GA:gs9n;gs9l;h09k;h29n
+13229:PIERCE~GA:i6be;i4bb;i6b8;i8b9;i9bb
+13231:PIKE~GA:h5ah;h1ai;h1ae;h4ae
+13233:POLK~GA:gna2;gia2;gia1;gh9v;gn9u;gp9u
+13235:PULASKI~GA:hgat;hhar;hkat;hkb0;hgb0
+13237:PUTNAM~GA:hia6;hka8;hjac;hgac;hfac;hea8
+13239:QUITMAN~GA:gqba;grb5;gtb6;gtb9
+13241:RABUN~GA:hb9a;hh99;he9f;h99e
+13243:RANDOLPH~GA:gvbc;gtb9;gtb6;h1b6;h2b6;h3bb
+13245:RICHMOND~GA:i7a7;i1a8;i0a7;i1a6;i4a2
+13247:ROCKDALE~GA:h6a3;h7a2;h8a2;h7a7;h4a5
+13249:SCHLEY~GA:h7av;h4b1;h4as;h6at
+13251:SCREVEN~GA:ifag;igaj;ieal;i9aj;i9ae;icaa
+13253:SEMINOLE~GA:h2bm;h0bt;gubo;gtbn;gvbm
+13255:SPALDING~GA:h1ae;h1ad;h2ab;h3ab;h6ab;h6ad;h4ae
+13257:STEPHENS~GA:hi9i;he9k;hd9k;he9g
+13259:STEWART~GA:grb5;grb4;gsb1;h0b0;h1b0;h1b6;gtb6
+13261:SUMTER~GA:hbb3;hcb5;h6b6;h4b5;h4b2;h4b1;h7av;hab0
+13263:TALBOT~GA:h0aq;gvar;gvaq;gual;h1ak;h5am;h3aq
+13265:TALIAFERRO~GA:hma2;hma1;hqa3;hoa6;hma6
+13267:TATTNALL~GA:i9b3;i8b2;i5b1;i4aq;i7aq;i8at;icau;ibau
+13269:TAYLOR~GA:h9ap;h9aq;h6at;h4as;h3aq;h5am;h6an;h8ao
+13271:TELFAIR~GA:hsb4;hqb5;hnb4;hqav;hvb2
+13273:TERRELL~GA:h5bb;h3bb;h2b6;h4b5;h6b6;h7bb
+13275:THOMAS~GA:hbbl;hdbl;hhbl;hhbs;hdbs;hcbs
+13277:TIFT~GA:hlbe;hjbf;hhbf;hhbb;hjba;hmbc
+13279:TOOMBS~GA:i5b1;i2b1;i1b1;i1ap;i4aq
+13281:TOWNS~GA:h99e;h89f;h59b;hb9a;h99e
+13283:TREUTLEN~GA:huan;i1ap;huar;htar
+13285:TROUP~GA:gqae;graf;gsal;gnal;gmah;gmag
+13287:TURNER~GA:hjb7;hjba;hhbb;heb7;hhb5;hjb5
+13289:TWIGGS~GA:hfam;hgaj;hhah;hlan;hhaq
+13291:UNION~GA:h39i;h29c;h49b;h59b;h89f;h79g
+13293:UPSON~GA:h7ak;h6an;h5am;h1ak;h1ai;h5ah;h7ai
+13295:WALKER~GA:gi9e;gk9i;gm9k;gm9l;gl9l;gf9m;gf9l;gh9e
+13297:WALTON~GA:h99v;hc9v;hea0;hca5;h8a2;h7a2
+13299:WARE~GA:i4bb;i6be;i9bi;i5bi;i5bm;i9bm;i9bq;i6bq;i0bg;i1bc;i1ba
+13301:WARREN~GA:hoa6;hqa3;hra2;hva7;hva8;hqa9
+13303:WASHINGTON~GA:hvah;hpaj;hmag;hmad;hqaa;hsab
+13305:WAYNE~GA:iebb;ibbb;iabb;i9bb;i8b9;i8b2;i9b3;ifb7;ifb8
+13307:WEBSTER~GA:h1b0;h4b2;h4b5;h2b6;h1b6
+13309:WHEELER~GA:hqav;hrat;htar;huar;i0b1;hvb2
+13311:WHITE~GA:ha9k;h79k;h79g;h89f;h99e
+13313:WHITFIELD~GA:go9k;gm9k;gk9i;gm9d;go9d
+13315:WILCOX~GA:hnb4;hjb5;hhb5;hgb2;hgb0;hkb0
+13317:WILKES~GA:hma1;ho9s;hq9r;hta1;hra2;hqa3
+13319:WILKINSON~GA:hpaj;hoak;hlan;hhah;hiah;hmag
+13321:WORTH~GA:hcb6;heb7;hhbb;hhbf;hcbg;hcbe;hbba
+16001:ADA~ID:3m3j;3p3o;3n40;3j40;3h3s;3j3i
+16003:ADAMS~ID:3q36;3o37;3l36;3l2v;3i2u;3k2q;3m2n;3s2r
+16005:BANNOCK~ID:4v4c;584c;574h;594o;584r;554q;524l;524d
+16007:BEAR LAKE~ID:5d50;5d4o;5d4l;5k4o;5j51
+16009:BENEWAH~ID:411o;3p1k;3q1i;3q1g;431h
+16011:BINGHAM~ID:4v4c;4s4d;4t48;4t45;5240;5440;5444;5f48;5f4d;584c
+16013:BLAINE~ID:4k3u;4m42;4t45;4t48;4q48;4o4h;4l4f;4o46;4k45;4c43;4a3n;463l;473k;4f3n
+16015:BOISE~ID:463k;443g;3p3o;3m3j;3o3d;443c
+16017:BONNER~ID:4615;4418;3s15;3t13;400l;430m;410s;4a0u;4913;4817
+16019:BONNEVILLE~ID:5g42;5j43;5n46;5m49;5l4f;5f4d;5f48;5444;5440
+16021:BOUNDARY~ID:4c0l;4a0u;410s;430m;400l;400i
+16023:BUTTE~ID:4k3u;4q3r;4q3m;4s3j;503k;503o;533p;5240;4t45;4m42
+16025:CAMAS~ID:4c43;4943;4341;463l;4a3n
+16027:CANYON~ID:3c3j;3d3f;3g3i;3j3i;3h3s
+16029:CARIBOU~ID:5d4o;594o;574h;584c;5f4d;5l4f;5k4o;5d4l
+16031:CASSIA~ID:4l4f;4o4h;4r4i;4q4n;4p4t;4c4q;494q;4a4i;4e4h;4f4h
+16033:CLARK~ID:5a3f;5j3h;5a3p;533p;503o;503k;533k;533h
+16035:CLEARWATER~ID:4124;3v22;3u1v;401v;411q;4h1t;4k21;4l24;4824;4527
+16037:CUSTER~ID:4e39;4j35;4s3j;4q3m;4q3r;4k3u;4f3n;473k;463k;443c;4537;4c34
+16039:ELMORE~ID:463k;473k;463l;4341;4247;4249;3s48;3t45;3j40;3n40;3p3o;443g
+16041:FRANKLIN~ID:554q;584r;594o;5d4o;5d50;554v
+16043:FREMONT~ID:5c3s;5a3p;5j3h;5k3h;5l3e;5m3e;5p3j;5p3k;5o3t;5k3t
+16045:GEM~ID:3g3i;3l3c;3o37;3q36;3o3d;3m3j;3j3i
+16047:GOODING~ID:4943;4849;474d;444b;4247;4341
+16049:IDAHO~ID:4e2u;3s2r;3m2n;3q2h;3n2c;3p2a;4227;4124;4527;4824;4l24;4o24;4h2n;4e2o;4g2s
+16051:JEFFERSON~ID:5240;533p;5a3p;5c3s;5c3v;5g42;5440
+16053:JEROME~ID:474d;4849;4g4c;4f4h;4e4h
+16055:KOOTENAI~ID:4418;431h;3q1g;3s15
+16057:LATAH~ID:411o;411q;401v;3u1v;3n1v;3p1k
+16059:LEMHI~ID:503k;4s3j;4j35;4e39;4c34;4e2u;4g2s;4e2o;4h2n;4k2q;4p2m;4t37;5039;533h;533k
+16061:LEWIS~ID:3p2a;3q24;3u24;3v22;4124;4227
+16063:LINCOLN~ID:4g4c;4849;4943;4c43;4k45;4j4b
+16065:MADISON~ID:5j43;5g42;5c3v;5c3s;5k3t
+16067:MINIDOKA~ID:4j4b;4k45;4o46;4l4f;4f4h;4g4c
+16069:NEZ PERCE~ID:3u1v;3v22;3u24;3q24;3p2a;3n2c;3m29;3m21;3n1v
+16071:ONEIDA~ID:554v;544v;4p4t;4q4n;524l;554q
+16073:OWYHEE~ID:3h3s;3j40;3t45;3s48;4249;3v4o;364i;354i;3c3j
+16075:PAYETTE~ID:3f3b;3l3c;3g3i;3d3f
+16077:POWER~ID:524l;4q4n;4r4i;4o4h;4q48;4t48;4s4d;4v4c;524d
+16079:SHOSHONE~ID:411o;431h;4418;4615;4817;4b1i;4a1i;4h1t;411q
+16081:TETON~ID:5n46;5j43;5k3t;5o3t
+16083:TWIN FALLS~ID:444b;474d;4e4h;4a4i;494q;3v4o;4249;4247
+16085:VALLEY~ID:3s2r;4e2u;4c34;4537;443c;3o3d;3q36
+16087:WASHINGTON~ID:3i2u;3l2v;3l36;3o37;3l3c;3f3b;3c37
+17001:ADAMS~IL:dk6j;ds6i;ds6k;ds6p;dm6r;dl6n
+17003:ALEXANDER~IL:ei87;em87;en8c;eo8d;el8d;ej89
+17005:BOND~IL:ek7c;ef7d;ee78;ek77
+17007:BOONE~IL:ek5c;ek5a;ej55;em55;en55;en5c
+17009:BROWN~IL:ds6k;e16m;e16o;e16p;ds6p
+17011:BUREAU~IL:ee5v;ec5v;e95u;e85n;ec5n;ei5n;ei5s
+17013:CALHOUN~IL:e379;e07a;dv75;ds71;e171;e176
+17015:CARROLL~IL:e45f;e25c;e75c;ea5c;ea5h;e45h
+17017:CASS~IL:e96n;e96o;e16o;e16m;e36j;e86j
+17019:CHAMPAIGN~IL:et6m;et6e;et6c;f46c;f46l
+17021:CHRISTIAN~IL:em6r;el71;ef71;ef6u;ej6o
+17023:CLARK~IL:f573;f473;f46v;f56t;fa6t;fa71;fa73
+17025:CLAY~IL:es7a;er78;f078;f179;f27e;es7e
+17027:CLINTON~IL:ee7e;ef7d;ek7c;em7c;em7h;ee7j
+17029:COLES~IL:f46v;eu70;eu6u;et6q;f46p;f56t
+17031:COOK~IL:f75j;f75n;f05k;f15e;et5e;et5b;eu5b;f35b
+17033:CRAWFORD~IL:fb78;f679;f573;fa73;fb77
+17035:CUMBERLAND~IL:f46v;f473;f073;eu73;eu70
+17037:DEKALB~IL:ep5k;ep5l;el5m;ek5h;ek5c;en5c;ep5b
+17039:DE WITT~IL:ek6f;er6f;ep6j;ek6k
+17041:DOUGLAS~IL:f46l;f46p;et6q;et6o;et6m
+17043:DUPAGE~IL:f05k;et5j;et5e;f15e
+17045:EDGAR~IL:fa6l;fa6q;fa6t;f56t;f46p;f46l
+17047:EDWARDS~IL:f67k;f47k;f37e;f67e
+17049:EFFINGHAM~IL:er78;eq73;eu73;f073;f078
+17051:FAYETTE~IL:em7c;ek7c;ek77;el73;eq73;er78;es7a
+17053:FORD~IL:f36a;f46c;et6c;es68;ev68;ev61;f061;f16a
+17055:FRANKLIN~IL:et7r;et7s;em7t;em7r;em7o;es7n
+17057:FULTON~IL:e56i;e26g;e26a;e268;e868;ea6c;e96d
+17059:GALLATIN~IL:f57r;f67t;f581;f281;f17r
+17061:GREENE~IL:e176;e171;e16v;e56v;e76u;e773
+17063:GRUNDY~IL:eu5o;eu5t;eu5v;eq5v;ep5p
+17065:HAMILTON~IL:es7n;es7l;f17l;f17r;et7r
+17067:HANCOCK~IL:ds6h;ds6i;dk6j;dk6i;dl6f;do6a;ds6a
+17069:HARDIN~IL:f285;f184;f181;f281;f581;f682
+17071:HENDERSON~IL:dr62;dt62;dt6a;ds6a;do6a;dp69
+17073:HENRY~IL:e45o;e85n;e95u;e760;e160;e15t
+17075:IROQUOIS~IL:f969;f36a;f16a;f061;f860;f965
+17077:JACKSON~IL:ei83;ef7u;eg7r;em7r;em7t;en82
+17079:JASPER~IL:f679;f179;f078;f073;f473;f573
+17081:JEFFERSON~IL:em7h;es7h;es7l;es7n;em7o;em7m
+17083:JERSEY~IL:e773;e778;e67a;e379;e176
+17085:JO DAVIESS~IL:e05b;e05a;e059;dt57;e056;e756;e75c;e25c;e05b
+17087:JOHNSON~IL:eq87;ep87;eo82;et81;et86
+17089:KANE~IL:ep5b;et5b;et5e;et5j;ep5k
+17091:KANKAKEE~IL:eu5t;f85q;f85t;f860;f061;ev61;eu5v
+17093:KENDALL~IL:ep5k;et5j;eu5o;ep5p;ep5l
+17095:KNOX~IL:e268;e162;e160;e760;e863;e868
+17097:LAKE~IL:f35b;eu5b;et55;f254
+17099:LA SALLE~IL:em63;ek63;ei60;ei5s;ei5n;el5m;ep5l;ep5p;eq5v;el5v
+17101:LAWRENCE~IL:fa7e;f77e;f679;fb78
+17103:LEE~IL:ek5h;el5m;ei5n;ec5n;eb5h
+17105:LIVINGSTON~IL:em66;em63;el5v;eq5v;eu5v;ev61;ev68;es68
+17107:LOGAN~IL:ek6k;ej6m;ee6l;ee6j;ed6f;ei6e;ek6f
+17109:MCDONOUGH~IL:ds6a;dt6a;e26a;e26g;ds6h
+17111:MCHENRY~IL:ep5b;en5c;en55;es55;et55;eu5b;et5b
+17113:MCLEAN~IL:em66;es68;et6c;et6e;er6f;ek6f;ei6e;ei69
+17115:MACON~IL:ep6j;eq6o;ep6r;em6r;ej6o;ej6m;ek6k
+17117:MACOUPIN~IL:ee78;e778;e773;e76u;ea6u;ed6u
+17119:MADISON~IL:e77d;e87c;e67a;e778;ee78;ef7d;ee7e;e77f
+17121:MARION~IL:em7h;em7c;es7a;es7e;es7h
+17123:MARSHALL~IL:ee5v;ei60;ek63;ee63;ec63;ec5v
+17125:MASON~IL:e56i;e96d;ed6f;ee6j;ea6j;e86j;e36j
+17127:MASSAC~IL:et86;f18b;f08b;et8a;eq89;eq87
+17129:MENARD~IL:ee6j;ee6l;e96n;e86j;ea6j
+17131:MERCER~IL:dp5t;e15t;e160;e162;dt62;dr62
+17133:MONROE~IL:ec7n;ea7o;e97p;e87q;e77p;e57k;e67h
+17135:MONTGOMERY~IL:ek77;ee78;ed6u;ef6u;ef71;el71;el73
+17137:MORGAN~IL:e96o;ea6u;e76u;e56v;e46q;e16q;e16p;e16o
+17139:MOULTRIE~IL:ep6r;eq6o;et6o;et6q;eu6u
+17141:OGLE~IL:ea5c;ee5b;ek5c;ek5h;eb5h;ea5h
+17143:PEORIA~IL:ea6c;e868;e863;ec63;ee63;ee67
+17145:PERRY~IL:em7r;eg7r;eg7n;em7m;em7o
+17147:PIATT~IL:ep6j;er6f;et6e;et6m;et6o;eq6o
+17149:PIKE~IL:dn6s;dm6r;ds6p;e16p;e16q;e06s;e16v;e171;ds71;dp6u
+17151:POPE~IL:et81;f181;f184;f18b;et86
+17153:PULASKI~IL:eq87;eq89;en8c;em87;ep87
+17155:PUTNAM~IL:ei5s;ei60;ee5v
+17157:RANDOLPH~IL:e87q;e97p;ea7o;ec7n;ee7n;eg7n;eg7r;ef7u;ec7t
+17159:RICHLAND~IL:f67e;f37e;f27e;f179;f679;f77e
+17161:ROCK ISLAND~IL:e45o;e15t;dp5t;ds5r;e25l;e35k
+17163:ST. CLAIR~IL:ee7n;ec7n;e67h;e77h;e77f;ee7e;ee7j
+17165:SALINE~IL:f281;f181;et81;et7s;et7r;f17r
+17167:SANGAMON~IL:ef6u;ed6u;ea6u;e96o;e96n;ee6l;ej6m;ej6o
+17169:SCHUYLER~IL:e16m;ds6k;ds6i;ds6h;e26g;e56i;e36j
+17171:SCOTT~IL:e06s;e16q;e46q;e56v;e16v
+17173:SHELBY~IL:eu6u;eu70;eu73;eq73;el73;el71;em6r;ep6r
+17175:STARK~IL:ec5v;ec63;e863;e760;e95u
+17177:STEPHENSON~IL:ee5b;ea5c;e75c;e756;e856;ed56
+17179:TAZEWELL~IL:ei6e;ed6f;e96d;ea6c;ee67;ei69
+17181:UNION~IL:ei83;en82;eo82;ep87;em87;ei87
+17183:VERMILION~IL:f46c;f36a;f969;f96a;f96g;fa6l;f46l
+17185:WABASH~IL:f67k;f67e;f77e;fa7e;f97h
+17187:WARREN~IL:e162;e268;e26a;dt6a;dt62
+17189:WASHINGTON~IL:em7h;em7m;eg7n;ee7n;ee7j;em7h
+17191:WAYNE~IL:f27e;f37e;f47k;f17l;es7l;es7h;es7e
+17193:WHITE~IL:f57r;f17r;f17l;f47k;f67k;f67l
+17195:WHITESIDE~IL:e45h;ea5h;eb5h;ec5n;e85n;e45o;e35k
+17197:WILL~IL:eu5o;et5j;f05k;f75n;f85q;eu5t
+17199:WILLIAMSON~IL:et81;eo82;en82;em7t;et7s
+17201:WINNEBAGO~IL:ek5a;ek5c;ee5b;ed56;ee56;ej55
+17203:WOODFORD~IL:ee67;ee63;ek63;em63;em66;ei69
+18001:ADAMS~IN:gd61;gd64;ga65;g95u;gc5t
+18003:ALLEN~IN:gc5s;gc5t;g95u;g55u;g55t;g55o;g75o;gc5n
+18005:BARTHOLOMEW~IN:g470;g372;fv73;fu6t;g06t;g46s
+18007:BENTON~IN:ff68;ff69;f96a;f969;f965;fc65;fe64
+18009:BLACKFORD~IN:g565;g865;g868;g569
+18011:BOONE~IN:fr6i;fq6j;fl6j;fl6e;fr6e
+18013:BROWN~IN:fs6t;fu6t;fv73;fs73;fq6u
+18015:CARROLL~IN:fo67;fo69;fk69;fj67;fj64;fl64
+18017:CASS~IN:fl64;fl60;fm60;fq60;fr66;fo67
+18019:CLARK~IN:g17e;g37b;g77a;g97a;g97b;g67e;g47g
+18021:CLAY~IN:fi6s;fh72;ff72;ff70;ff6q;fh6p
+18023:CLINTON~IN:fl6e;fk69;fo69;fq6a;fr6d;fr6e
+18025:CRAWFORD~IN:ft7j;fr7l;fo7i;fo7g;ft7f;fu7f
+18027:DAVIESS~IN:fh77;fk76;fk7e;fi7e;fg7e
+18029:DEARBORN~IN:gc6s;gg6s;gg70;gf71;gc73
+18031:DECATUR~IN:g470;g46s;g46q;g96q;g96t;g76v
+18033:DE KALB~IN:g75o;g65j;gb5i;gb5k;gc5n
+18035:DELAWARE~IN:g46f;g369;g569;g868;g86a;g96e
+18037:DUBOIS~IN:fi7e;fk7e;fo7d;fo7g;fo7i;fn7j;fk7k;fj7j
+18039:ELKHART~IN:g05k;g05l;fr5m;fr5l;fq5g;fu5f;fv5f
+18041:FAYETTE~IN:g96j;gc6k;gc6o;g96o;g86k
+18043:FLOYD~IN:g47g;g37j;g17e
+18045:FOUNTAIN~IN:ff6b;ff6e;fg6j;fb6j;fb6g
+18047:FRANKLIN~IN:gc6o;gf6o;gg6s;gc6s;g96t;g96q;g96o
+18049:FULTON~IN:fq60;fm60;fm5r;fr5r;ft5t;ft5u
+18051:GIBSON~IN:fd7e;ff7j;fd7l;fa7l;f67l;f67k;f97h
+18053:GRANT~IN:fv69;fv66;fv64;g264;g464;g565;g569;g369;fv69
+18055:GREENE~IN:ff72;fh72;fm71;fn75;fn76;fk76;fh77;ff77
+18057:HAMILTON~IN:fr6d;g06c;g06h;fv6i;fr6i;fr6e
+18059:HANCOCK~IN:g06h;g46h;g46k;g46m;fv6m;fv6l;fv6i
+18061:HARRISON~IN:ft7j;fu7f;g17e;g37j;g37m;g27m
+18063:HENDRICKS~IN:fq6j;fr6o;fm6p;fl6k;fl6j
+18065:HENRY~IN:g46h;g46f;g96e;g96f;g96j;g86k;g46k
+18067:HOWARD~IN:fo69;fo67;fr66;fv66;fv69;fq6a
+18069:HUNTINGTON~IN:g264;g15t;g55t;g55u;g464
+18071:JACKSON~IN:g372;g377;g278;ft78;fs74;fs73;fv73
+18073:JASPER~IN:fc5r;fg5r;fg5s;fg61;fe64;fc65;fb5r
+18075:JAY~IN:gd64;ge68;ge69;g86a;g868;g865;ga65
+18077:JEFFERSON~IN:g874;gb74;gc78;ga77;g878;g97a;g77a;g576
+18079:JENNINGS~IN:g76v;g874;g576;g377;g372;g470
+18081:JOHNSON~IN:fs6o;g06n;g06t;fu6t;fs6t
+18083:KNOX~IN:fg7e;fd7e;f97h;fa7e;fb78;fb77;ff77;fh77
+18085:KOSCIUSKO~IN:fr5m;g05l;g05o;g15t;ft5t;fr5r
+18087:LAGRANGE~IN:g05k;fv5f;g45f;g65e;g65j
+18089:LAKE~IN:fb5k;fc5r;fb5r;f85t;f85q;f75n;f75j
+18091:LA PORTE~IN:ff5i;fg5h;fk5g;fl5m;fg5r
+18093:LAWRENCE~IN:fs7a;fn7a;fn76;fn75;fs74;ft78
+18095:MADISON~IN:g46f;g46h;g06h;g06c;fv69;g369
+18097:MARION~IN:fs6o;fr6o;fq6j;fr6i;fv6i;fv6l;fv6m;g06n
+18099:MARSHALL~IN:fr5r;fm5r;fl5m;fr5l;fr5m
+18101:MARTIN~IN:fn7a;fo7d;fk7e;fk76;fn76
+18103:MIAMI~IN:fq60;ft5u;fv64;fv66;fr66
+18105:MONROE~IN:fq6u;fs73;fs74;fn75;fm71;fn6u
+18107:MONTGOMERY~IN:fl6j;fl6k;fh6l;fg6j;ff6e;fl6e
+18109:MORGAN~IN:fm6p;fr6o;fs6o;fs6t;fq6u;fn6u;fm6s
+18111:NEWTON~IN:f965;f860;f85t;fb5r;fc65
+18113:NOBLE~IN:g65j;g75o;g55o;g05o;g05l;g05k
+18115:OHIO~IN:gf71;gg73;gc73
+18117:ORANGE~IN:ft7f;fo7g;fo7d;fn7a;fs7a
+18119:OWEN~IN:fi6s;fm6s;fn6u;fm71;fh72
+18121:PARKE~IN:fb6j;fg6j;fh6l;fh6p;ff6q;fc6q
+18123:PERRY~IN:fr7l;fr7m;fp7q;fn7n;fn7j;fo7i
+18125:PIKE~IN:ff7j;fd7e;fg7e;fi7e;fj7j
+18127:PORTER~IN:fb5k;ff5i;fg5r;fc5r
+18129:POSEY~IN:f77r;f67t;f57r;f67l;fa7l;fb7q
+18131:PULASKI~IN:fg5s;fm5r;fm60;fl60;fg61
+18133:PUTNAM~IN:fm6s;fi6s;fh6p;fh6l;fl6k;fm6p
+18135:RANDOLPH~IN:g96e;g86a;ge69;ge6f;g96f
+18137:RIPLEY~IN:gc73;gb74;g874;g76v;g96t;gc6s
+18139:RUSH~IN:g96o;g96q;g46q;g46m;g46k;g86k
+18141:ST. JOSEPH~IN:fk5g;fo5g;fq5g;fr5l;fl5m
+18143:SCOTT~IN:g77a;g37b;g278;g377;g576
+18145:SHELBY~IN:g06n;fv6m;g46m;g46q;g46s;g06t
+18147:SPENCER~IN:fn7j;fn7n;fk7p;fj7s;fh7q;fk7k
+18149:STARKE~IN:fl5m;fm5r;fg5s;fg5r;fl5m
+18151:STEUBEN~IN:g65j;g65e;ga5e;gb5f;gb5i
+18153:SULLIVAN~IN:ff70;ff72;ff77;fb77;fa73;fa71
+18155:SWITZERLAND~IN:gb74;gc73;gg73;gh74;ge76;gc78
+18157:TIPPECANOE~IN:ff6b;ff69;ff68;fj67;fk69;fl6e;ff6e
+18159:TIPTON~IN:fr6d;fq6a;fv69;g06c
+18161:UNION~IN:gc6k;gf6k;gf6n;gf6o;gc6o
+18163:VANDERBURGH~IN:fb7q;fa7l;fd7l;fe7p
+18165:VERMILLION~IN:f96g;fb6g;fb6j;fc6q;fa6q;fa6l
+18167:VIGO~IN:fa71;fa6t;fa6q;fc6q;ff6q;ff70
+18169:WABASH~IN:ft5t;g15t;g264;fv64;ft5u
+18171:WARREN~IN:ff69;ff6b;fb6g;f96g;f96a
+18173:WARRICK~IN:ff7j;fj7j;fk7k;fh7q;fg7q;fe7p;fd7l
+18175:WASHINGTON~IN:g37b;g17e;fu7f;ft7f;fs7a;ft78;g278
+18177:WAYNE~IN:g96j;g96f;ge6f;ge6g;gf6k;gc6k
+18179:WELLS~IN:g95u;ga65;g865;g565;g464;g55u
+18181:WHITE~IN:fj67;ff68;fe64;fg61;fl60;fl64;fj64
+18183:WHITLEY~IN:g15t;g05o;g55o;g55t;g15t
+19001:ADAIR~IA:c95r;cf5r;cf62;cc62;c962
+19003:ADAMS~IA:c962;cc62;cc67;c667;c662
+19005:ALLAMAKEE~IA:dm4s;dg4t;dg4l;dl4k;dl4m;dn4p
+19007:APPANOOSE~IA:cu66;d466;d46c;d36c;cu6c
+19009:AUDUBON~IA:c95r;c45r;c35l;c85l
+19011:BENTON~IA:de5k;d85k;d85c;db5c;de5b
+19013:BLACK HAWK~IA:d55c;d457;d455;da55;db5c;d85c
+19015:BOONE~IA:cm5e;cm5k;ck5k;cg5l;cf5e;cj5e
+19017:BREMER~IA:da50;da55;d455;d450
+19019:BUCHANAN~IA:dh55;dh5b;de5b;db5c;da55
+19021:BUENA VISTA~IA:bv58;bv51;c651;c658
+19023:BUTLER~IA:cu57;cu51;d450;d455;d457
+19025:CALHOUN~IA:cc5e;c95e;c65e;c658;cc58
+19027:CARROLL~IA:c95e;c95l;c85l;c35l;c35e;c65e
+19029:CASS~IA:c35r;c45r;c95r;c962;c662;c362
+19031:CEDAR~IA:dr5o;dl5o;dk5j;dk5i;dr5h;dr5l
+19033:CERRO GORDO~IA:co51;co4q;cu4q;cu4r;cu51
+19035:CHEROKEE~IA:bv51;bv58;br58;bp58;bp51
+19037:CHICKASAW~IA:da4q;da4t;da50;d450;d44r
+19039:CLARKE~IA:ci62;cl62;co62;co67;ci67
+19041:CLAY~IA:bv51;bv4r;c54q;c651
+19043:CLAYTON~IA:dq54;dn54;dh55;dg4t;dm4s;dm4u
+19045:CLINTON~IA:dr5l;dr5h;dq5g;e45f;e45h;e35k;e25l
+19047:CRAWFORD~IA:c35l;bt5l;bs5l;bs5e;c05e;c35e
+19049:DALLAS~IA:ce5l;cg5l;ck5k;cl5r;cf5r
+19051:DAVIS~IA:da66;db6c;d86c;d46c;d466
+19053:DECATUR~IA:co6d;cl6d;ci6d;ci67;co67
+19055:DELAWARE~IA:dh5b;dh55;dn54;dn5b;dk5b
+19057:DES MOINES~IA:dl67;dl62;dr62;dp69
+19059:DICKINSON~IA:bv4r;bv4m;c54m;c54q
+19061:DUBUQUE~IA:e059;dq5b;dn5b;dn54;dq54;dt57
+19063:EMMET~IA:c54m;c64m;cc4m;cc4q;c54q
+19065:FAYETTE~IA:dg4t;dh55;da55;da50;da4t
+19067:FLOYD~IA:cu4r;d44r;d450;cu51
+19069:FRANKLIN~IA:cu57;co57;co51;cu51
+19071:FREMONT~IA:c06d;br6d;bq69;bq67;c067
+19073:GREENE~IA:cg5l;ce5l;c95l;c95e;cc5e;cf5e
+19075:GRUNDY~IA:cv5e;cu57;d457;d55c;d25e
+19077:GUTHRIE~IA:cf5r;c95r;c85l;c95l;ce5l
+19079:HAMILTON~IA:ci57;co57;cp5e;cm5e;cj5e
+19081:HANCOCK~IA:co4q;co51;ci51;ci4q
+19083:HARDIN~IA:cu57;cv5e;cs5e;cp5e;co57
+19085:HARRISON~IA:bm5l;bs5l;bt5l;bu5r;bn5r;bm5q;bm5o
+19087:HENRY~IA:dg61;dj61;dl62;dl67;dh67;dh66
+19089:HOWARD~IA:d44r;d44l;d54l;da4l;da4q
+19091:HUMBOLDT~IA:ci51;ci56;cc56;cc51
+19093:IDA~IA:c05e;bs5e;br58;bv58
+19095:IOWA~IA:df5q;dd5q;d85q;d85k;de5k
+19097:JACKSON~IA:dq5b;e059;e05a;e05b;e25c;e45f;dq5g
+19099:JASPER~IA:d25k;d25r;d15r;cr5r;cq5k;cs5k
+19101:JEFFERSON~IA:da61;dd61;dg61;dh66;da66
+19103:JOHNSON~IA:df5q;de5k;dk5j;dl5o;dl5s;dj5s
+19105:JONES~IA:dq5g;dr5h;dk5i;dk5b;dn5b;dq5b
+19107:KEOKUK~IA:dd5q;dd61;da61;d761;d75r;d85q
+19109:KOSSUTH~IA:cc4m;ce4m;ci4m;ci4q;ci51;cc51;cc4q
+19111:LEE~IA:dp69;do6a;dl6f;dk6f;dh6b;dh67;dl67
+19113:LINN~IA:de5b;dh5b;dk5b;dk5i;dk5j;de5k
+19115:LOUISA~IA:dj5s;dl5s;dp5t;dr62;dl62;dj61
+19117:LUCAS~IA:co67;co62;cr62;cu61;cu66
+19119:LYON~IA:bg4m;bi4m;bn4m;bp4m;bp4r;bg4q
+19121:MADISON~IA:cf5r;cl5r;cl62;ci62;cf62
+19123:MAHASKA~IA:d75r;d761;d461;d161;d15r;d25r
+19125:MARION~IA:cr5r;d15r;d161;cu61;cr62;cr5r
+19127:MARSHALL~IA:cs5k;cs5e;cv5e;d25e;d25k
+19129:MILLS~IA:bq67;bp64;bp62;c062;c067
+19131:MITCHELL~IA:d44l;d44r;cu4r;cu4q;cu4l
+19133:MONONA~IA:bk5h;bj5e;bs5e;bs5l;bm5l
+19135:MONROE~IA:cu66;cu61;d161;d461;d466
+19137:MONTGOMERY~IA:c662;c667;c067;c062;c362
+19139:MUSCATINE~IA:dl5s;dl5o;dr5o;ds5r;dp5t
+19141:O'BRIEN~IA:bv51;bp51;bp4r;bv4r
+19143:OSCEOLA~IA:bv4r;bp4r;bp4m;bu4m;bv4m
+19145:PAGE~IA:c66d;c26d;c06d;c067;c667
+19147:PALO ALTO~IA:c54q;cc4q;cc51;c651
+19149:PLYMOUTH~IA:bg51;bp51;bp58;bh58;bf54
+19151:POCAHONTAS~IA:cc56;cc58;c658;c651;cc51
+19153:POLK~IA:cq5k;cr5r;cl5r;ck5k;cm5k
+19155:POTTAWATTAMIE~IA:bn5r;bu5r;c35r;c362;c062;bp62;bo61;bo5u
+19157:POWESHIEK~IA:d25r;d25k;d85k;d85q;d75r
+19159:RINGGOLD~IA:ci6d;cf6d;cc6d;cc67;ci67
+19161:SAC~IA:c658;c65e;c35e;c05e;bv58
+19163:SCOTT~IA:e25l;ds5r;dr5o;dr5l
+19165:SHELBY~IA:c35r;bu5r;bt5l;c35l;c45r
+19167:SIOUX~IA:bp4r;bp51;bg51;bi4u;bg4q
+19169:STORY~IA:cm5k;cm5e;cp5e;cs5e;cs5k;cq5k
+19171:TAMA~IA:d25k;d25e;d55c;d85c;d85k
+19173:TAYLOR~IA:c66d;c667;cc67;cc6d;ca6d
+19175:UNION~IA:cf62;ci62;ci67;cc67;cc62
+19177:VAN BUREN~IA:de6b;db6c;da66;dh66;dh67;dh6b
+19179:WAPELLO~IA:d461;d761;da61;da66;d466
+19181:WARREN~IA:cr5r;cr62;co62;cl62;cl5r
+19183:WASHINGTON~IA:dj5s;dj61;dg61;dd61;dd5q;df5q
+19185:WAYNE~IA:cu6c;cr6c;co6d;co67;cu66
+19187:WEBSTER~IA:cc56;ci56;ci57;cj5e;cf5e;cc5e;cc58
+19189:WINNEBAGO~IA:ci4m;cm4m;co4m;co4q;ci4q
+19191:WINNESHIEK~IA:dg4t;da4t;da4q;da4l;de4l;dg4l
+19193:WOODBURY~IA:bs5e;bj5e;bj5d;bi59;bh58;bp58;br58
+19195:WORTH~IA:co4q;co4m;ct4l;cu4l;cu4q
+19197:WRIGHT~IA:co51;co57;ci57;ci56;ci51
+20001:ALLEN~KS:bu83;bu7t;c47t;c483
+20003:ANDERSON~KS:bu7t;bu7m;c47m;c47t
+20005:ATCHISON~KS:c373;bt73;bt6u;c06u;c46v;c471;c573
+20007:BARBER~KS:al87;am89;am8g;ak8g;ad8g;ad89;ad87
+20009:BARTON~KS:al7g;al7j;al7o;af7o;ad7m;ae7g
+20011:BOURBON~KS:cb7t;cb84;c484;c483;c47t
+20013:BROWN~KS:c06o;c06u;bt6u;bq6u;bq6o
+20015:BUTLER~KS:b787;b77v;b77s;bc7s;bg7s;bg85;bg88
+20017:CHASE~KS:bc7s;bc7k;bi7k;bi7q;bg7s
+20019:CHAUTAUQUA~KS:bo8b;bo8h;bn8h;bg8h;bg8b
+20021:CHEROKEE~KS:cb8a;cb8f;cb8g;c58h;c48h;c48a
+20023:CHEYENNE~KS:9e6m;9e6u;956t;966l
+20025:CLARK~KS:a687;a688;a68g;9v8f;9u8f;9u86
+20027:CLAY~KS:ba78;b578;b575;b570;ba70;ba77
+20029:CLOUD~KS:b56u;b570;b575;at75;at70;at6u
+20031:COFFEY~KS:bu7t;bo7t;bo7q;bo7l;bu7l;bu7m
+20033:COMANCHE~KS:a78g;a68g;a688;ad89;ad8g
+20035:COWLEY~KS:bg88;bg8b;bg8h;bd8h;b78g;b787
+20037:CRAWFORD~KS:c48a;c489;c484;cb84;cb8a
+20039:DECATUR~KS:9v6v;9n6u;9n6m;9v6m
+20041:DICKINSON~KS:b47i;b57b;b578;ba78;bb7d;bb7i
+20043:DONIPHAN~KS:c46v;c06u;c06o;c16o;c56q;c76r
+20045:DOUGLAS~KS:c47b;c47g;bu7g;bu7d;bu7a;c27a
+20047:EDWARDS~KS:a67u;a67r;ad7t;ad80;ad82;a682
+20049:ELK~KS:bo8b;bg8b;bg88;bg85;bo85;bo89
+20051:ELLIS~KS:ae77;ae7g;a67f;a677
+20053:ELLSWORTH~KS:at7i;at7j;al7j;al7g;al7d;at7d
+20055:FINNEY~KS:9h7n;9n7n;9t7n;9t7s;9n7s;9n81;9g81
+20057:FORD~KS:9u86;9s86;9t7u;a67u;a682;a687
+20059:FRANKLIN~KS:c47g;c47m;bu7m;bu7l;bu7g
+20061:GEARY~KS:bh7a;bg7d;bb7d;ba78;ba77
+20063:GOVE~KS:9v77;9u7f;9t7f;9n7f;9l7f;9m76;9n76;9u77
+20065:GRAHAM~KS:a677;9v77;9u77;9v6v;a66v
+20067:GRANT~KS:9g87;9a87;9a80;9g81
+20069:GRAY~KS:9t7u;9s86;9m86;9n81;9n7s;9t7s
+20071:GREELEY~KS:9a7m;947m;947f;947e;9b7e
+20073:GREENWOOD~KS:bo83;bo85;bg85;bg7s;bi7q;bo7q;bo7t
+20075:HAMILTON~KS:9a80;9380;947m;9a7m;9b7m
+20077:HARPER~KS:am89;au89;au8g;aq8g;am8g
+20079:HARVEY~KS:b77v;b07v;b07q;b47q;b77s
+20081:HASKELL~KS:9g87;9g81;9n81;9m86;9m87
+20083:HODGEMAN~KS:a67r;a67u;9t7u;9t7s;9t7n;a67o
+20085:JACKSON~KS:bt77;bn77;bn70;bq6u;bt6u;bt73
+20087:JEFFERSON~KS:bt77;bt73;c373;c27a;bu7a
+20089:JEWELL~KS:at6u;at70;am70;al70;am6n;ap6n;at6o
+20091:JOHNSON~KS:ca7a;ca7e;ca7g;c47g;c47b;c67b
+20093:KEARNY~KS:9b7m;9g7n;9h7n;9g81;9a80
+20095:KINGMAN~KS:al82;au82;au87;au89;am89;al87
+20097:KIOWA~KS:a687;a682;ad82;ad87;ad89;a688
+20099:LABETTE~KS:c48h;c08h;bu8h;bu89;c489;c48a
+20101:LANE~KS:9t7n;9n7n;9n7f;9t7f
+20103:LEAVENWORTH~KS:c877;c67b;c47b;c27a;c373;c573
+20105:LINCOLN~KS:at7d;al7d;al78;al76;at76;at7b
+20107:LINN~KS:cb7t;c47t;c47m;ca7m;cb7s
+20109:LOGAN~KS:9h7e;9c7e;9d76;9e76;9m76;9l7f
+20111:LYON~KS:bo7g;bo7l;bo7q;bi7q;bi7k;bj7g
+20113:MCPHERSON~KS:at7j;at7i;b47i;b47q;b07q;at7q
+20115:MARION~KS:bb7i;bc7k;bc7s;b77s;b47q;b47i
+20117:MARSHALL~KS:bd6o;bh6o;bk6o;bk70;bf70;bc70
+20119:MEADE~KS:9m87;9m86;9s86;9u86;9u8f;9m8f
+20121:MIAMI~KS:c47m;c47g;ca7g;ca7l;ca7m
+20123:MITCHELL~KS:am70;at70;at75;at76;al76
+20125:MONTGOMERY~KS:bo89;bu89;bu8h;bq8h;bo8h;bo8b
+20127:MORRIS~KS:bb7d;bg7d;bj7g;bi7k;bc7k;bb7i
+20129:MORTON~KS:938e;928e;9386;9a87;998e
+20131:NEMAHA~KS:bq6u;bn70;bk70;bk6o;bn6o;bq6o
+20133:NEOSHO~KS:bu83;c483;c484;c489;bu89
+20135:NESS~KS:9t7n;9t7f;9u7f;a67f;a67m;a67o
+20137:NORTON~KS:9v6v;9v6m;a66n;a66v;9v6v
+20139:OSAGE~KS:bu7l;bo7l;bo7g;bo7d;bu7d;bu7g
+20141:OSBORNE~KS:ae77;ae6v;al70;am70;al76;al78;ae77
+20143:OTTAWA~KS:b575;b578;b57b;at7b;at76;at75
+20145:PAWNEE~KS:af7o;ad7t;a67r;a67o;a67m;ad7m
+20147:PHILLIPS~KS:ae6v;a66v;a66n;ac6n;ae6n
+20149:POTTAWATOMIE~KS:bf70;bk70;bn70;bn77;bn78;bm77;bl77;bi77;be73
+20151:PRATT~KS:al80;al82;al87;ad87;ad82;ad80
+20153:RAWLINS~KS:9n6m;9n6u;9e6u;9e6m;9g6m;9n6m
+20155:RENO~KS:b07v;au82;al82;al80;al7q;at7q;b07q
+20157:REPUBLIC~KS:b56u;at6u;at6o;av6o;b56o
+20159:RICE~KS:al7j;at7j;at7q;al7q;al7o
+20161:RILEY~KS:be73;bi77;bh7a;ba77;ba70;bc70;bf70
+20163:ROOKS~KS:a677;a66v;ae6v;ae77
+20165:RUSH~KS:a67f;ae7g;ad7m;a67m
+20167:RUSSELL~KS:ae7g;ae77;al78;al7d;al7g
+20169:SALINE~KS:b47i;at7i;at7d;at7b;b57b
+20171:SCOTT~KS:9h7n;9g7n;9h7e;9l7f;9n7f;9n7n
+20173:SEDGWICK~KS:au87;au82;b07v;b77v;b787
+20175:SEWARD~KS:9m87;9m8f;9i8f;9g8e;9g87
+20177:SHAWNEE~KS:bu7a;bu7d;bo7d;bn78;bn77;bt77
+20179:SHERIDAN~KS:9n76;9n6u;9v6v;9u77
+20181:SHERMAN~KS:9575;956t;9e6u;9e76;9d76
+20183:SMITH~KS:ae6n;aj6n;am6n;al70;ae6v
+20185:STAFFORD~KS:ad7t;af7o;al7o;al7q;al80;ad80
+20187:STANTON~KS:9a80;9a87;9386;9381;9380
+20189:STEVENS~KS:9a87;9g87;9g8e;998e
+20191:SUMNER~KS:b78g;b38g;au8g;au89;au87;b787
+20193:THOMAS~KS:9m76;9e76;9e6u;9n6u;9n76
+20195:TREGO~KS:9u7f;9v77;a677;a67f
+20197:WABAUNSEE~KS:bl77;bm77;bn78;bo7d;bo7g;bj7g;bg7d;bh7a;bi77
+20199:WALLACE~KS:9c7e;9b7e;947e;9577;9575;9d76
+20201:WASHINGTON~KS:b56o;bb6o;bd6o;bc70;ba70;b570;b56u
+20203:WICHITA~KS:9b7m;9a7m;9b7e;9c7e;9h7e;9g7n
+20205:WILSON~KS:bu89;bo89;bo85;bo83;bu83
+20207:WOODSON~KS:bo7t;bu7t;bu83;bo83
+20209:WYANDOTTE~KS:ca78;ca79;ca7a;c67b;c877
+21001:ADAIR~KY:gf82;gh84;gf89;gc89;ga86;gc84
+21003:ALLEN~KY:g28a;g58e;g58g;g28g;fv8g;fu8e
+21005:ANDERSON~KY:gf7i;gh7i;gj7l;gf7n;ge7n;gd7l;ge7k
+21007:BALLARD~KY:eo8e;eo8d;en8c;eq89;es8e
+21009:BARREN~KY:g288;g386;g785;g88c;g58e;g28a
+21011:BATH~KY:h47h;h17i;gt7f;gv7d;h27f
+21013:BELL~KY:h686;h786;h787;h88b;h58d;h28d;h28b
+21015:BOONE~KY:gj70;gj75;gh74;gg73;gf71;gg70
+21017:BOURBON~KY:gq7c;gt7f;gs7h;gp7i;go7g;gn7e
+21019:BOYD~KY:hd7a;hf77;hg78;hg7c;hd7c
+21021:BOYLE~KY:gl7r;gj7t;gg7t;gg7s;gg7r;gk7q
+21023:BRACKEN~KY:gr75;gt74;gs78;gq79;gp78;gp74
+21025:BREATHITT~KY:h97o;hd7q;hb7s;h57v;h47r;h57p
+21027:BRECKINRIDGE~KY:fq7v;fq7t;fp7q;fr7m;g07q;fv7u
+21029:BULLITT~KY:g67p;g37m;ga7j;g97m
+21031:BUTLER~KY:fq82;ft84;fu86;fr86;fq8a;fm89;fn86
+21033:CALDWELL~KY:fc89;fb8b;f98c;f688;fa84;fa85
+21035:CALLOWAY~KY:f78i;f88l;f28m;f18h;f78h
+21037:CAMPBELL~KY:go73;gm74;gk6v;gn70
+21039:CARLISLE~KY:eo8h;eo8e;es8e;et8h
+21041:CARROLL~KY:ge76;gf78;gd7a;gc7a;ga77;gc78
+21043:CARTER~KY:h67c;h878;hd7a;hd7c;hc7e;h77e
+21045:CASEY~KY:gl82;gj85;gh84;gf82;gg80;gg7t;gj7t
+21047:CHRISTIAN~KY:fh88;fi89;fi8i;fd8i;fb8b;fc89
+21049:CLARK~KY:gp7m;gp7i;gs7h;gu7k;gu7m;gt7m
+21051:CLAY~KY:h686;h184;h081;h27v;h680;h786
+21053:CLINTON~KY:gj8f;gf8f;ge8f;gf8a;gh8a
+21055:CRITTENDEN~KY:f589;f285;f682;f883;fa84;f688
+21057:CUMBERLAND~KY:gf89;gf8a;ge8f;gc8f;ga8c;gc89
+21059:DAVIESS~KY:fn7s;fk80;ff7u;fg7q;fh7q;fj7s;fk7p
+21061:EDMONSON~KY:g288;fu86;ft84;g183;g386
+21063:ELLIOTT~KY:h77e;hc7e;hb7h;h77f
+21065:ESTILL~KY:gu7m;h27o;h07r;gt7r;gt7m
+21067:FAYETTE~KY:gl7i;go7g;gp7i;gp7m;go7n;gk7k
+21069:FLEMING~KY:gv7d;gt7b;gt7a;h178;h47b;h27f
+21071:FLOYD~KY:hh7u;hd7q;hd7m;hh7m;hi7m
+21073:FRANKLIN~KY:gh7e;gj7e;gj7g;gh7i;gf7i;gf7e
+21075:FULTON~KY:el8n;ek8n;em8k;eo8k;et8m	ej8n
+21077:GALLATIN~KY:gj75;gh77;gf78;ge76;gh74
+21079:GARRARD~KY:gk7q;gk7o;gn7o;gq7s;go7t;gl7r
+21081:GRANT~KY:gl7b;gk7b;gh77;gj75;gk75;gm7a
+21083:GRAVES~KY:f18h;f28m;f18m;et8m;et8h;es8e;f18d
+21085:GRAYSON~KY:g183;ft84;fq82;fq7v;fv7u;g281
+21087:GREEN~KY:ga86;g885;g881;g980;gc84
+21089:GREENUP~KY:hf77;hd7a;h878;h973;hc76
+21091:HANCOCK~KY:fq7t;fn7s;fk7p;fn7n;fp7q
+21093:HARDIN~KY:g481;g281;fv7u;g07q;g27m;g37m;g67p;g77r
+21095:HARLAN~KY:h787;hb84;hc84;hg84;hg85;h88b
+21097:HARRISON~KY:gl7b;gm7a;gp78;gq79;gr7a;gq7c;gn7e
+21099:HART~KY:g785;g386;g183;g281;g481;g881;g885
+21101:HENDERSON~KY:ff7u;fe7v;fa7v;f77r;fb7q;fe7p;fg7q
+21103:HENRY~KY:gd7a;gh7e;gf7e;gb7e;ga7c;gc7a
+21105:HICKMAN~KY:et8m;eo8k;eo8h;et8h
+21107:HOPKINS~KY:fa85;fg80;fh83;fh88;fc89
+21109:JACKSON~KY:h07s;h27v;h081;gt80;gs7s;gt7r;h07r
+21111:JEFFERSON~KY:g37m;g37j;g47g;g67e;g97g;ga7j
+21113:JESSAMINE~KY:gn7o;gk7o;gk7n;gk7k;go7n
+21115:JOHNSON~KY:hd7m;hc7k;hb7i;hh7i;hh7m
+21117:KENTON~KY:gk6v;gm74;gk75;gj75;gj70
+21119:KNOTT~KY:hd7q;hh7u;hd80;hb7s
+21121:KNOX~KY:gu87;h184;h686;h28b
+21123:LARUE~KY:g97u;ga7v;g980;g881;g481;g77r
+21125:LAUREL~KY:h081;h184;gu87;gs87;gr87;gr83;gt80
+21127:LAWRENCE~KY:hd7c;hg7c;hi7h;hh7i;hb7i;hb7h;hc7e
+21129:LEE~KY:h27o;h57p;h47r;h07s;h07r
+21131:LESLIE~KY:h680;h87v;hb84;h787;h786
+21133:LETCHER~KY:hc84;hd80;hh7u;hj7v;hg84
+21135:LEWIS~KY:h676;h973;h878;h67c;h47b;h178;h176
+21137:LINCOLN~KY:gj7t;gl7r;go7t;go80;gl82
+21139:LIVINGSTON~KY:f48c;f18c;f08b;f18b;f184;f285;f589
+21141:LOGAN~KY:fm89;fq8a;fr8c;fq8h;fl8h;fl89
+21143:LYON~KY:f589;f688;f98c;f88d;f68e;f48c
+21145:MCCRACKEN~KY:es8e;eq89;et8a;f08b;f18c;f18d
+21147:MCCREARY~KY:gn8b;go89;gr87;gs87;gt8e;gm8e
+21149:MCLEAN~KY:fk83;fh83;fg80;fe7v;ff7u;fk80
+21151:MADISON~KY:gt7m;gt7r;gs7s;gq7s;gn7o;go7n;gp7m
+21153:MAGOFFIN~KY:h87n;hc7k;hd7m;hd7q;h97o
+21155:MARION~KY:gg80;ga7v;g97u;gb7q;gg7s;gg7t
+21157:MARSHALL~KY:f18c;f48c;f68e;f78h;f18h;f18d
+21159:MARTIN~KY:hh7i;hi7h;hk7j;hl7k;hi7m;hh7m
+21161:MASON~KY:gs78;gt74;h076;h176;h178;gt7a
+21163:MEADE~KY:ft7j;g27m;g07q;fr7m;fr7l
+21165:MENIFEE~KY:h57h;h57l;h37l;h17k;h17i;h47h
+21167:MERCER~KY:gj7l;gk7n;gk7o;gk7q;gg7r;gf7n
+21169:METCALFE~KY:ga86;gc89;ga8c;g88c;g785;g885
+21171:MONROE~KY:gc8f;g78g;g58g;g58e;g88c;ga8c
+21173:MONTGOMERY~KY:h17k;gu7k;gs7h;gt7f;h17i
+21175:MORGAN~KY:hb7h;hb7i;hc7k;h87n;h57l;h57h;h77f
+21177:MUHLENBERG~KY:fh83;fk83;fn86;fm89;fl89;fi89;fh88
+21179:NELSON~KY:g97m;gd7l;ge7n;gb7q;g97u;g77r;g67p
+21181:NICHOLAS~KY:gv7d;gt7f;gq7c;gr7a;gt7b
+21183:OHIO~KY:fn86;fk83;fk80;fn7s;fq7t;fq7v;fq82
+21185:OLDHAM~KY:gb7e;g97g;g67e;g97b;ga7c
+21187:OWEN~KY:gf78;gh77;gk7b;gj7e;gh7e;gd7a
+21189:OWSLEY~KY:h07s;h47r;h57v;h680;h27v
+21191:PENDLETON~KY:gp78;gm7a;gk75;gm74;go73;gp74
+21193:PERRY~KY:hb84;h87v;h680;h57v;hb7s;hd80;hc84
+21195:PIKE~KY:hl7k;hr7o;hm7t;hj7v;hh7u;hi7m
+21197:POWELL~KY:h37l;h27o;gu7m;gu7k;h17k
+21199:PULASKI~KY:gl82;go80;gr83;gr87;go89;gk87;gj85
+21201:ROBERTSON~KY:gq79;gs78;gt7a;gt7b;gr7a
+21203:ROCKCASTLE~KY:gs7s;gt80;gr83;go80;go7t;gq7s
+21205:ROWAN~KY:h47b;h67c;h77e;h77f;h57h;h47h;h27f
+21207:RUSSELL~KY:gf8a;gf89;gh84;gj85;gk87;gh8a
+21209:SCOTT~KY:gj7g;gj7e;gk7b;gl7b;gn7e;go7g;gl7i
+21211:SHELBY~KY:ge7k;ga7j;g97g;gb7e;gf7e;gf7i
+21213:SIMPSON~KY:fs8h;fq8h;fr8c;fu8e;fv8g
+21215:SPENCER~KY:gd7l;g97m;ga7j;ge7k
+21217:TAYLOR~KY:ga7v;gg80;gf82;gc84;g980
+21219:TODD~KY:fi89;fl89;fl8h;fi8i
+21221:TRIGG~KY:f68e;f88d;f98c;fb8b;fd8i;f78i;f78h
+21223:TRIMBLE~KY:gc7a;ga7c;g97b;g97a;g878;ga77
+21225:UNION~KY:f77r;fa7v;f883;f682;f581;f67t
+21227:WARREN~KY:g288;g28a;fu8e;fr8c;fq8a;fr86;fu86
+21229:WASHINGTON~KY:ge7n;gf7n;gg7r;gg7s;gb7q
+21231:WAYNE~KY:gh8a;gk87;go89;gn8b;gm8e;gj8f
+21233:WEBSTER~KY:fg80;fa85;fa84;f883;fa7v;fe7v
+21235:WHITLEY~KY:h28d;h08d;gt8e;gs87;gu87;h28b
+21237:WOLFE~KY:h87n;h97o;h57p;h27o;h37l;h57l
+21239:WOODFORD~KY:gh7i;gj7g;gl7i;gk7k;gk7n;gj7l
+22001:ACADIA Parish, LA:dbcb;ddcb;dice;dgch;dbci
+22003:ALLEN Parish, LA:d3cc;d5c3;d7c3;dbc3;dbca
+22005:ASCENSION Parish, LA:e2ch;e3cd;e5cc;e9ce;e9cf;e4ch
+22007:ASSUMPTION Parish, LA:e0cj;e0ci;e2ch;e4ch;e6ck;e4co;e3cq;e3co
+22009:AVOYELLES Parish, LA:dmbr;dobv;doc0;dnc3;dhc3;dgc1;dgbr;dibq;dkbq
+22011:BEAUREGARD Parish, LA:csc4;d5c3;d3cc;cqcd
+22013:BIENVILLE Parish, LA:d1b3;d6b3;d7b6;d7bb;d5bb;d1bc;cuba;cub7;d2b6
+22015:BOSSIER Parish, LA:coar;csar;cub7;cuba;ctba;cob4
+22017:CADDO Parish, LA:ckar;coar;cob4;ctba;crba;cpb8;ckbb;ckb7;ckb2;ckau
+22019:CALCASIEU Parish, LA:cqcg;cqcd;d3cc;d7ch;d5cj;cqcj
+22021:CALDWELL Parish, LA:dib9;dlbb;dlbe;djbf;dfbf;debb;deb9
+22023:CAMERON Parish, LA:cqcj;d5cj;d9cj;dbcj;dbcs;d2co;cpcq;cpck	cpck
+22025:CATAHOULA Parish, LA:dmbl;dmbr;dkbq;djbf;dlbe;dqbg;dqbi
+22027:CLAIBORNE Parish, LA:d6b3;d1b3;d0ar;d4ar;d8ar;d8b0
+22029:CONCORDIA Parish, LA:dqbi;dtbi;dqbt;dpc0;dpc1;dpc0;dobv;dmbr;dmbl
+22031:DE SOTO Parish, LA:cpb8;crba;cvbg;cubh;cnbi;clbf;ckbb
+22033:EAST BATON ROUGE Parish, LA:dvc7;e6c5;e5c6;e5cc;e3cd;e1cd
+22035:EAST CARROLL Parish, LA:dtaq;dvaq;e1b2;drb3;drb2
+22037:EAST FELICIANA Parish, LA:e0c0;e2c0;e6c0;e6c5;dvc7
+22039:EVANGELINE Parish, LA:dgc1;dhc3;dhc9;ddcb;dbcb;dbca;dbc3
+22041:FRANKLIN Parish, LA:drba;dqbg;dlbe;dlbb;dmb9;drb6
+22043:GRANT Parish, LA:d5bk;debi;dhbo;dabq;d9bn
+22045:IBERIA Parish, LA:dlcm;dlcj;dlci;duci;e0ci;e0cj;dtck;dnco	dlcr;dpct;dkcr
+22047:IBERVILLE Parish, LA:e2ch;e0ci;duci;dpca;dsca;ducc;e1cd;e3cd
+22049:JACKSON Parish, LA:ddb5;deb9;debb;d7bb;d7b6
+22051:JEFFERSON Parish, LA:ekcp;ekcr;eicr;egcl;efch;ehch;ejck	eicr	elcu	ekcs	ejd0;ejd1	ekcu	ekd0	ekd0	ekcu	ejct	elcv	ekd0	ejcs	ekcr	ekcs	ekcv	ekcu	elcu	ekcu	ekcs	ekct	ekcv	ekd0	ekct	ekcs	ekcs	ekcs	ekcv	ekcv	ekcs	ekct
+22053:JEFFERSON DAVIS Parish, LA:d9cj;d5cj;d7ch;d3cc;dbca;dbcb;dbci
+22055:LAFAYETTE Parish, LA:dice;dkcc;dlci;dlcj;dgch
+22057:LAFOURCHE Parish, LA:e7cn;e4co;e6ck;e9ck;ebck;eeco;ehco;ejd0;ejd1;ehd3;eed0	efd4	efd2	eed0	eed1	efd1	efd1	ejcu	egd1	egd1	efd1	ekcv	egd3	egd1	eicv	ejcu	efd3	efd2	ejcv	ejcu	ejcv	ejcu	eed2
+22059:LA SALLE Parish, LA:debi;dfbf;djbf;dkbq;dibq;dhbo
+22061:LINCOLN Parish, LA:d7b6;d6b3;d8b0;ddb3;ddb5
+22063:LIVINGSTON Parish, LA:e5cc;e5c6;eac6;eccd;e9ce
+22065:MADISON Parish, LA:e4b6;e0b9;drba;drb6;drb3;e1b2	e2bb;e1bb
+22067:MOREHOUSE Parish, LA:dhar;dqaq;draq;dob1;dkb4;dib0
+22069:NATCHITOCHES Parish, LA:d5bk;d9bn;d5br;d1bq;cubh;cvbg;d2bf;d1bc;d5bb
+22071:ORLEANS Parish, LA:ekci;elck;ejck;ehch;ence;elch	eocf	eocf	epcf
+22073:OUACHITA Parish, LA:dkb4;dib9;deb9;ddb5;ddb3;dib0
+22075:PLAQUEMINES Parish, LA:ejck;elck;erco;eocn;eocq;f3cv;f1d4;f0d1;eud5;evd1;ekcr;ekcp	eqcq	f2cq	encu	f1cq	epco	emcu	f0cr	encu	ercq	f3cn	epcq	f4cn	eqcp	eqcq	ercq	epcq	eqco	emct
+22077:POINTE COUPEE Parish, LA:dqc5;duc6;dsca;dpca;doca;dnc3;doc0;dpc0;dpc1
+22079:RAPIDES Parish, LA:dgc1;dbc3;d7c3;d5br;d9bn;dabq;dhbo;dibq;dgbr
+22081:RED RIVER Parish, LA:cvbg;crba;ctba;cuba;d1bc;d2bf
+22083:RICHLAND Parish, LA:drb3;drb6;dmb9;dlbb;dib9;dkb4;dob1;drb2
+22085:SABINE Parish, LA:cnbi;cubh;d1bq;csbu;crbu;cobm
+22087:ST. BERNARD Parish, LA:elch;epck;f0ce;evcl;erco;elck;ekci	f5cj	f5cj	esce	etcm	f3ck	f0ce
+22089:ST. CHARLES Parish, LA:eeco;ebck;edcg;efch;egcl
+22091:ST. HELENA Parish, LA:e6c0;eabv;eac6;e5c6;e6c5
+22093:ST. JAMES Parish, LA:e4ch;e9cf;e9ck;e6ck
+22095:ST. JOHN THE BAPTIST Parish, LA:eccd;eecc;edcg;ebck;e9ck;e9cf;e9ce
+22097:ST. LANDRY Parish, LA:ddcb;dhc9;dhc3;dnc3;doca;dpcc;dkcc;dice
+22099:ST. MARTIN Parish, LA:dpcc;doca;dpca;duci;dlci;dkcc	dtck;e0cj;e3co
+22101:ST. MARY Parish, LA:dtck;e3co;e3cq;e0ct;dnco
+22103:ST. TAMMANY Parish, LA:efcb;efc5;elc5;enc9;epcd	epce	epce	epce
+22105:TANGIPAHOA Parish, LA:eac6;eabv;edbv;efc5;efcb;eecc;eccd
+22107:TENSAS Parish, LA:e2bb;dvbg;dubi;dtbi;dqbi;dqbg;drba;e0b9;e1bb;e2bb
+22109:TERREBONNE Parish, LA:eed0;ebcv;e7d4;dvcv;e3d1;e0ct;e3cq;e4co;e7cn	e8d4	eed4	edd1	e8d4	e6d4	e8d4	edd0	edd1	eed3	e8d4	edd1	e7d4	edd1	ead3
+22111:UNION Parish, LA:dhar;dib0;ddb3;d8b0;d8ar
+22113:VERMILION Parish, LA:dlcj;dlcm;dico;dlcr;dkcr;dbcs;dbcj;d9cj;dbci;dgch
+22115:VERNON Parish, LA:d5c3;csc4;csbu;d1bq;d5br;d7c3
+22117:WASHINGTON Parish, LA:elc5;efc5;edbv;eebv;elbv;embv
+22119:WEBSTER Parish, LA:d1b3;d2b6;cub7;csar;d0ar
+22121:WEST BATON ROUGE Parish, LA:dvc7;e1cd;ducc;dsca;duc6
+22123:WEST CARROLL Parish, LA:draq;dtaq;drb2;dob1
+22125:WEST FELICIANA Parish, LA:dpc0;e0c0;dvc7;duc6;dqc5;dpc1	dobv;dpc0;doc0
+22127:WINN Parish, LA:d5bb;d7bb;debb;dfbf;debi;d5bk
+23001:ANDROSCOGGIN~ME:lp2v;lq2m;ls2l;lv2r;lv2u
+23003:AROOSTOOK~ME:mb1r;m71d;m21e;m11b;ln1e;lj1f;lo0t;lt11;m50r;mb0v;mi1n;mf1p
+23005:CUMBERLAND~ME:lt37;ln34;lk2v;ln2t;lp2v;lv2u;m12u;m12v	m130	lv32	m132	lv33	lv33	lv33	lu34	lv34	m033	lv35	m031	lv37	m132	lv32	m033	lv33	m031	m031	m131	lv31	m034	lu34	m032	lv34	m031	lv33
+23007:FRANKLIN~ME:lh21;ll2a;lo2a;lt2i;ls2l;lq2m;lk2h;lj2j;lf2a
+23009:HANCOCK~ME:mc2k;mc2g;mb2d;mf2a;md26;mh20;mm2d;ml2g;mj2d;mf2f;mg2k	mj2i;mi2f;mk2h	me2l	mi2l	mf2k	mh2l	mi2e	mg2i	mj2l	mg2l	mj2j	mh2m	mh2h	mf2l	md2l	md2l	md2k	md2l	mk2g	mk2f	mi2l	mj2i	mh2j	mj2k	md2j	mh2k	mj2k	mf2m	mk2k	mk2j	mg2m	mg2m	mh2k	mi2k	md2l	mh2i	mg2m	md2l	mg2k	ml2g	mk2e	mk2f	mk2f	mf2k	mf2m
+23011:KENNEBEC~ME:m22q;lv2r;ls2l;lt2i;m32f;m52i;m42m;m42n;m22n;m22o
+23013:KNOX~ME:m82r;m52m;ma2m;ma2s;m92p	md2o	md2m	md2o	mg2n	me2t	me2t	m82s	md2p	m92s	m92u	mb2s	md2o	mb2q	m82t	mf2o	ma2r	md2p	m92u	m92s	mb2q	md2n	mg2r	mg2n	me2n	m82t	md2o	mc2o	ma2r	mg2n	mb2r	m92s	mf2s	ma2s	m92t	mc2s	m92t	mg2n	md2p	me2p	mf2p	ma2r	mb2m	m82s	md2n	md2n	mb2q	mc2s
+23015:LINCOLN~ME:m530;m32u;m22s;m22q;m22o;m22n;m42n;m42m;m52m;m82r	m42v	m72t	m72s	m62v	m531	m930	m530	m72s	m630	m72t	m42v	m72s
+23017:OXFORD~ME:li2s;lc2a;lf2a;lj2j;lk2h;lq2m;lp2v;ln2t;lk2v;ln34;lk35
+23019:PENOBSCOT~ME:m228;m823;m51v;m21e;m71d;mb1r;mf1p;mi1v;mh20;md26;mf2a;mb2d;m52e
+23021:PISCATAQUIS~ME:lp1u;lr1r;ln1e;m11b;m21e;m51v;m823;m228;lv2a;lr21
+23023:SAGADAHOC~ME:m12u;m331;m12v	lv2r;m22q;m22s;m12u;lv2u	m431	m32u;m22s	m330	m432	m431	m232	m231
+23025:SOMERSET~ME:lj1s;li1n;lj1f;ln1e;lr1r;lp1u;lr21;lv2a;m228;m52e;m32f;lt2i;lo2a;ll2a;lh21
+23027:WALDO~ME:mb2d;mc2g;ma2m;m52m;m42m;m52i;m32f;m52e	mc2m	mb2l	mb2i	mb2m
+23029:WASHINGTON~ME:n124;mq29;mr2b;mn2a;mn2f;mm2d;mh20;mi1v;mf1p;mi1n;mn1o;mo1u;mt1v;n022;mt22;mu24	mr2a	mv23	mr2d	mt28	mo2d	mr2b	mo2e	mp2b	mn2c	mq2c	mq2c	mr2a	mo2d	mr2c	mq2c	mo2d	mo2d	ms28	mp2d	mt27	mq2c	mp2c	mp2c	ms29	ms29	mt29	mr2a	ms28	ms28
+23031:YORK~ME:lm39;lk35;ln34;lt37;lr3h;lp3g;ln3d	lu38
+24001:ALLEGANY~MD:j069;it6d;iu68;iv67;j566;j668;j46a;j26a
+24003:ANNE ARUNDEL~MD:js6e;jt6b;ju6a;jv6b;k26e;jv6f;k16k;jv6k
+24005:BALTIMORE~MD:jv6a;js68;ju6a;jt6b;jq69;jq62;jt61;k167	k16a	k269
+24009:CALVERT~MD:jv6k;k16k;k46r;k06m
+24011:CAROLINE~MD:ka6a;kc6f;kd6j;k96j;k86e
+24013:CARROLL~MD:jk63;jn63;jq62;jq69;jm6a
+24015:CECIL~MD:k362;k260;k360;k75v;k965;k766;k566;k762;k665;k662
+24017:CHARLES~MD:jr6p;jp6s;jq6m;jv6n;k06o;ju6r;jv6t	jv6t
+24019:DORCHESTER~MD:ka6s;k66p;k86r;k56o;k76m;k56l;k96j;kd6j;kd6k;kb6o	ka6s	k66q	k96t	k96t	k86s	k56n	k96t	k56m	k56n	k66p	k96t	k46m	ka6t
+24021:FREDERICK~MD:jm6a;jj6d;jg6c;jh64;jk63
+24023:GARRETT~MD:io6j;im69;in69;iu68;it6d;iq6g
+24025:HARFORD~MD:k160;k260;k362;k465;k167;jt61	k465	k369
+24027:HOWARD~MD:jm6a;jq69;jt6b;js6e;jr6d
+24029:KENT~MD:k66a;k46d;k468;k766;k965;k967;ka68
+24031:MONTGOMERY~MD:jp6h;jl6g;jj6d;jm6a;jr6d;jq6g
+24033:PRINCE GEORGE'S~MD:jv6k;k06m;jv6n;jq6m;jq6k;jq6g;jr6d;js6e
+24035:QUEEN ANNE'S~MD:k36f;k66a;ka68;ka6a;k86e;k66g	k46f
+24037:ST. MARY'S~MD:k06o;k56r;k670;ju6r	k46v	jv6t	k06u
+24039:SOMERSET~MD:kc70;kd6q;kf6p;kg6u;kg6v	kb70	ka6u	kd71	kb70	kb70	kb6s	ka6t	kd71	kb6v	kb6v
+24041:TALBOT~MD:k96j;k76l;k56h;k46k;k66g;k86e	k36i
+24043:WASHINGTON~MD:j668;j566;j966;jh64;jg6c;jf6c;jd69;ja67
+24045:WICOMICO~MD:ki6o;kf6p;kd6q;kb6o;kd6k;ki6l
+24047:WORCESTER~MD:kj6t;kg6u;kf6p;ki6o;ki6l;km6k	kl6t	km6n;km6k	kk6t	kl6s	kl6t	kk6s	kk6s	kk6s	kl6s
+24510:BALTIMORE City, MD:jv6b;ju6a;js68;jv6a
+25001:BARNSTABLE~MA:mb48;ma46;mb48;m34d;m248;m347;ma46;m741	mb4a	m64a	m44c	mb46	mb47	m24a	ma45	m54b	m845
+25003:BERKSHIRE~MA:l142;l147;l24c;ks4d;ks44;ks40;kv3v
+25005:BRISTOL~MA:lt4f;ls4c;lr4c;lr4b;lq4b;lp4b;ln47;lr44;m04c	m04c
+25007:DUKES~MA:m54e;m14h	m64e	m14f;m24d	m14f	m04g	m24i	m24d	m14f	m04f	m24d
+25009:ESSEX~MA:lr3o;lv3o;lr3t;lq3u;lm3p;lq3l	ls3o	ls3r	lv3p	lv3o	lt3r
+25011:FRANKLIN~MA:l93t;la44;l142;kv3v;l13v;l73t
+25013:HAMPDEN~MA:l24c;l147;lc45;le49;l94a
+25015:HAMPSHIRE~MA:l142;la44;lc45;l147
+25017:MIDDLESEX~MA:le3s;lm3p;lq3u;lq3v;lp40;lp41;ll44;lj41;lj3u
+25019:NANTUCKET~MA:mc4g;m94g;mb4d	m94g	m84f	m94g
+25021:NORFOLK~MA:ls41;lr44;ln47;lm47;ll44;lp41;lq40	lu40;lt40	lp41;lp40
+25023:PLYMOUTH~MA:m347;m248;m04c;lr44;ls41;lt40;lu40	ls40	m144
+25025:SUFFOLK~MA:lq3v;lq40;lp41;lp40	lq3u;lr3t	lr40	lr3v	lr3v
+25027:WORCESTER~MA:ll44;lm47;li48;le49;lc45;la44;l93t;ld3s;le3s;lj3u;lj41
+26001:ALCONA~MI:go3o;gh3p;gg3j;gn3i
+26003:ALGER~MI:fb2u;f52v;f52p;fb2q;fk2k;fk2n;fe2o	fa2n	f92o
+26005:ALLEGAN~MI:fm4t;fs4s;fv4s;g053;fu53;ft53;fm54
+26007:ALPENA~MI:gg3j;gf3c;gl3b;gn3i
+26009:ANTRIM~MI:fs3e;g33f;g43k;fu3m;fs3l
+26011:ARENAC~MI:gi44;ge43;ge40;gh3v;gl3v	gn41	gn42
+26013:BARAGA~MI:ep2i;ep2r;ei2s;eh2k;ek2i;ek2l
+26015:BARRY~MI:g352;g053;fv4s;g24s;g54r;g652
+26017:BAY~MI:ge43;gi44;gi48;gl4a;gl4c;gf4b;gf46
+26019:BENZIE~MI:fl3n;fo3n;fo3s;fj3s
+26021:BERRIEN~MI:fo5g;fk5g;fg5h;fl57;fo5a
+26023:BRANCH~MI:g65e;g45f;g459;ga58;ga5e
+26025:CALHOUN~MI:g459;g352;g652;ga51;gb58;ga58
+26027:CASS~MI:fo5g;fo5a;fu59;fu5f;fq5g
+26029:CHARLEVOIX~MI:g03b;g43c;g53d;g33f;fs3e	fq35;fp37
+26031:CHEBOYGAN~MI:g43c;g333;ga35;gb3d;g93d;g53d
+26033:CHIPPEWA~MI:gd2u;gb2u;g72r;fs2r;fr2h;fv2h;fu2m;g72l;g82q	gh2u;ge2t;gh2s;gj2t	g92n;g72l;g92k	ga2q	gf2s	ge2s	gc2s	ga2q	ge2s	g92r	ge2v	g92q	g92q	gf2t	gd2s	gh2u	gb2r	g92q	ge2s	ge2t	gg2s	gf2s	gg2s	gf2s;gf2t
+26035:CLARE~MI:g241;g541;g841;g947;g348
+26037:CLINTON~MI:g84r;g74k;ge4k;ge4q;gb4r
+26039:CRAWFORD~MI:g43r;g43k;ga3j;gb3q
+26041:DELTA~MI:f52v;fb2u;fd2u;fe36;fc39;fb37;fd33;fa34;f838;f833;f43a;f232	fc3a	fb3b	fb39	fc3a
+26043:DICKINSON~MI:eq37;ep35;ep2u;ev2u;ev33;et38
+26045:EATON~MI:gb4r;gc51;ga51;g652;g54r;g84r
+26047:EMMET~MI:g03b;g23a;fv39;g134;fv34;g333;g43c
+26049:GENESEE~MI:gq4n;gn4p;gk4p;gj4j;gm4h;gp4g
+26051:GLADWIN~MI:g947;g841;gb40;ge40;ge43;gf46
+26053:GOGEBIC~MI:ee32;e430;e22v;ds2r;e22m;e52r;ee2u
+26055:GRAND TRAVERSE~MI:fs3j;fr3n;fs3l;fu3m;fu3r;fo3s;fo3n;fq3n
+26057:GRATIOT~MI:ge4k;g74k;g74e;ga4e;gd4d
+26059:HILLSDALE~MI:gh5e;gg5e;gb5f;ga5e;ga58;gb58;gg57
+26061:HOUGHTON~MI:ek2i;eh2k;ei2s;ee2s;ee2h;ej2c;em2d
+26063:HURON~MI:gs47;go47;go43;gu3v;h346	go44
+26065:INGHAM~MI:gc51;gb4r;ge4q;gh4q;gi50
+26067:IONIA~MI:g54r;g24s;g14l;g74k;g84r
+26069:IOSCO~MI:go3o;gl3v;gh3v;gh3p
+26071:IRON~MI:ee2u;ee2s;ei2s;ep2r;ep2u;ep35;ei33;ef33;ee32
+26073:ISABELLA~MI:ga4e;g74e;g44e;g348;g947
+26075:JACKSON~MI:ga51;gc51;gi50;gj57;gg57;gb58
+26077:KALAMAZOO~MI:fu53;g053;g352;g459;fu59;ft53
+26079:KALKASKA~MI:g43k;g43r;fu3r;fu3m
+26081:KENT~MI:g24s;fv4s;fs4s;fr4k;fr4j;fu4i;g14i;g14l
+26083:KEWEENAW~MI:eb22;e922;ea20;ei1r	em2d;ej2c;er28	et28
+26085:LAKE~MI:fp42;fs42;ft49;fn49;fm43
+26087:LAPEER~MI:gt4e;gv4h;h04l;gu4m;gq4n;gp4g
+26089:LEELANAU~MI:fl3n;fq3f;fq3n;fo3n	fk3g	fj3j	fm3b	fn3a
+26091:LENAWEE~MI:gj57;gn56;go5d;gn5d;gh5e;gg57
+26093:LIVINGSTON~MI:gh4q;gk4p;gn4p;go4v;gi50
+26095:LUCE~MI:fs2r;fl2s;fk2n;fk2k;fr2h
+26097:MACKINAC~MI:g332;fr2u;fl31;fl2s;fs2r;g72r;gb2u;g42u	g833;g532	g531	g42v	g531	g232	g52v
+26099:MACOMB~MI:gu4m;h04l;h34l;h44p;h24u;h04u
+26101:MANISTEE~MI:fi43;fj3s;fo3s;fp42;fm43
+26103:MARQUETTE~MI:f232;ev33;ev2u;ep2u;ep2r;ep2i;f52p;f52v	ep2h
+26105:MASON~MI:fi4a;fi43;fm43;fn49
+26107:MECOSTA~MI:g44e;fu4f;ft49;g348
+26109:MENOMINEE~MI:f03e;et3f;et38;ev33;f232;f43a;f13j;ev3i
+26111:MIDLAND~MI:gf4b;gd4d;ga4e;g947;gf46
+26113:MISSAUKEE~MI:fv42;fu3r;g43r;g541;g241
+26115:MONROE~MI:gs5c;go5d;gn56;gr56;gv56
+26117:MONTCALM~MI:g14l;g14i;fu4i;fu4f;g44e;g74e;g74k
+26119:MONTMORENCY~MI:ga3j;g93d;gb3d;gf3c;gg3j
+26121:MUSKEGON~MI:fl4n;fi4g;fn4g;fo4j;fr4j;fr4k
+26123:NEWAYGO~MI:ft49;fu4f;fu4i;fr4j;fo4j;fn4g;fn49
+26125:OAKLAND~MI:h04u;gq4v;go4v;gn4p;gq4n;gu4m
+26127:OCEANA~MI:fi4g;fi4a;fn49;fn4g
+26129:OGEMAW~MI:gh3v;ge40;gb40;gb3q;gh3p
+26131:ONTONAGON~MI:ee2s;ee2u;e52r;e22m;ee2h
+26133:OSCEOLA~MI:g348;ft49;fs42;fv42;g241
+26135:OSCODA~MI:gg3j;gh3p;gb3q;ga3j
+26137:OTSEGO~MI:g93d;ga3j;g43k;g33f;g53d
+26139:OTTAWA~MI:fr4k;fs4s;fm4t;fl4n
+26141:PRESQUE ISLE~MI:ga35;gl3b;gf3c;gb3d
+26143:ROSCOMMON~MI:g43r;gb3q;gb40;g841;g541
+26145:SAGINAW~MI:gj4j;ge4k;gd4d;gf4b;gl4c;gm4h
+26147:ST. CLAIR~MI:h34l;h04l;gv4h;h54f;h64q;h54s;h44p
+26149:ST. JOSEPH~MI:fv5f;fu5f;fu59;g459;g45f
+26151:SANILAC~MI:gt4e;gs47;h346;h54f;gv4h
+26153:SCHOOLCRAFT~MI:fe36;fd2u;fb2u;fe2o;fk2n;fl2s;fl31;fg32
+26155:SHIAWASSEE~MI:gj4j;gk4p;gh4q;ge4q;ge4k
+26157:TUSCOLA~MI:gm4h;gl4c;gl4a;go47;gs47;gt4e;gp4g
+26159:VAN BUREN~MI:ft53;fu59;fo5a;fl57;fm54
+26161:WASHTENAW~MI:gj57;gi50;go4v;gq4v;gr56;gn56
+26163:WAYNE~MI:h04u;h24u;gv56;gr56;gq4v	h150	gv54
+26165:WEXFORD~MI:fu3r;fv42;fs42;fp42;fo3s
+27001:AITKIN~MN:cj2o;cj2k;cs2k;cs2o;cs2v;cs34;cn34;cj32
+27003:ANOKA~MN:ct3i;ct3k;ct3n;cq3p;cn3l;cn3i
+27005:BECKER~MN:bl2q;bl2i;bn2i;bt2i;c22i;c22o;c22q
+27007:BELTRAMI~MN:cb2c;c82d;c22d;c122;bt22;bs1v;bs1o;bv1o;c11r;ca1r;cb25
+27009:BENTON~MN:cd3b;cj3a;cj3f;cf3f;ce3e
+27011:BIG STONE~MN:bk3f;bm3i;bm3n;bi3l;bi3k;bd3f
+27013:BLUE EARTH~MN:ch48;ck49;ck4f;ce4f;cc4f;cc4a;cc47
+27015:BROWN~MN:cc47;cc4a;c64a;c349;c647;c643;c744
+27017:CARLTON~MN:cs2o;d52q;d52v;cs2v
+27019:CARVER~MN:ch3q;ck3q;cn3t;ck40;ch3v
+27021:CASS~MN:cj2f;cj2k;cj2o;cc2o;cc32;c831;c730;c62o;c82o;c82d;cb2c
+27023:CHIPPEWA~MN:c13n;c13s;bu3s;bu3u;br3r;bn3n
+27025:CHISAGO~MN:d13h;d03k;ct3k;ct3i;cr3c;cv3c;cu3d
+27027:CLAY~MN:bl2q;bk2r;be2r;be2q;bd2i;bl2i
+27029:CLEARWATER~MN:c22i;bt2i;bt2b;bt23;bt22;c122;c22d
+27031:COOK~MN:dk2a;dj1t;e61v
+27033:COTTONWOOD~MN:bu49;c349;c64a;c64f;bu4f
+27035:CROW WING~MN:cj32;cj34;cc34;cc32;cc2o;cj2o
+27037:DAKOTA~MN:d03u;d13v;ct43;cq42;cp3t;cr3r;ct3r
+27039:DODGE~MN:d248;d24f;ct4f;ct48
+27041:DOUGLAS~MN:br3c;bq35;c235;c23b;c23c
+27043:FARIBAULT~MN:cm4m;ci4m;ce4m;ce4f;ck4f;cm4f
+27045:FILLMORE~MN:da4l;d54l;d54f;da4e;de4e;de4l
+27047:FREEBORN~MN:ct4l;co4m;cm4m;cm4f;cp4f;ct4f
+27049:GOODHUE~MN:d345;d348;d248;ct48;ct43;d13v;d642;d743
+27051:GRANT~MN:bk35;bq35;br3c;bk3c;bk37
+27053:HENNEPIN~MN:cn3l;cq3p;cr3r;cp3t;cn3t;ck3q
+27055:HOUSTON~MN:dl4k;dg4l;de4l;de4e;dk4e;dk4g
+27057:HUBBARD~MN:c82o;c62o;c22o;c22i;c22d;c82d
+27059:ISANTI~MN:cn3i;cn3f;cm3c;cr3c;ct3i
+27061:ITASCA~MN:cs2k;cj2k;cj2f;cb2c;cb25;cr23
+27063:JACKSON~MN:bv4m;bu4m;bu4f;c64f;c64m;c54m
+27065:KANABEC~MN:cn34;cs34;cr3c;cm3c
+27067:KANDIYOHI~MN:c13i;c23i;c73k;c73s;c13s;c13n
+27069:KITTSON~MN:b91f;bj1g;bj1o;ba1o
+27071:KOOCHICHING~MN:cq1m;cr23;cb25;ca1r;ca1l;ci1o
+27073:LAC QUI PARLE~MN:bi3t;bi3q;bi3l;bm3n;bn3n;br3r
+27075:LAKE~MN:dd20;dj1t;dk2a;db2l;da1t
+27077:LAKE OF THE WOODS~MN:c01g;c21f;c218;c419;c71k;ca1l;ca1r;c11r;bv1o;bv1l;c21l;c21h
+27079:LE SUEUR~MN:ch48;ci44;ci42;cn42;cn49;ck49
+27081:LINCOLN~MN:bi41;bm41;bm49;bi49;bi42
+27083:LYON~MN:bm41;bt42;bt49;bn49;bm49
+27085:MCLEOD~MN:cd3q;ch3q;ch3v;ca3v;ca3s
+27087:MAHNOMEN~MN:bn2i;bn2b;bt2b;bt2i
+27089:MARSHALL~MN:ba1o;bj1o;bs1o;bs1v;bi1v;ba1v;ba1u
+27091:MARTIN~MN:c64m;c64f;cc4f;ce4f;ce4m;cc4m
+27093:MEEKER~MN:cd3k;cd3q;ca3s;c73s;c73k
+27095:MILLE LACS~MN:cm3c;cn3f;cj3f;cj3a;cj34;cj32;cn34
+27097:MORRISON~MN:cc32;cc34;cj34;cj3a;cd3b;c83b;c831
+27099:MOWER~MN:d54f;d54l;d44l;cu4l;ct4l;ct4f;d24f
+27101:MURRAY~MN:bn49;bt49;bu49;bu4f;bn4f
+27103:NICOLLET~MN:ci44;ch48;cc47;c744;c944
+27105:NOBLES~MN:bp4m;bn4m;bn4f;bu4f;bu4m
+27107:NORMAN~MN:bd2i;bd2g;bd2b;bn2b;bn2i;bl2i
+27109:OLMSTED~MN:da4e;d54f;d24f;d248;d348;d94a
+27111:OTTER TAIL~MN:c235;bq35;bk35;bk2r;bl2q;c22q;c230
+27113:PENNINGTON~MN:bt22;bt23;br23;bi23;bi1v;bs1v
+27115:PINE~MN:cv3c;cr3c;cs34;cs2v;d52v;d533
+27117:PIPESTONE~MN:bn49;bn4f;bi4f;bi49;bm49
+27119:POLK~MN:ba1v;bi1v;bi23;bj26;bq26;br23;bt23;bt2b;bn2b;bd2b;bd28
+27121:POPE~MN:br3c;c23c;c23i;c13i;br3i
+27123:RAMSEY~MN:ct3r;cr3r;cq3p;ct3n
+27125:RED LAKE~MN:bq26;bj26;bi23;br23
+27127:REDWOOD~MN:c643;c647;c349;bu49;bt49;bt42;c042;c03v
+27129:RENVILLE~MN:c744;c643;c03v;bu3u;bu3s;c13s;c73s;ca3s;ca3v;c93v;c944
+27131:RICE~MN:cn49;cn42;cq42;ct43;ct48;cp48
+27133:ROCK~MN:bn4f;bn4m;bi4m;bi4f
+27135:ROSEAU~MN:bs1o;bj1o;bj1g;c01g;c21h;c21l;bv1l;bv1o
+27137:ST. LOUIS~MN:d52q;cs2o;cs2k;cr23;cq1m;d01n;d31t;d61q;da1t;db2l;d72o;d92p
+27139:SCOTT~MN:cn3t;cp3t;cq42;cn42;ci42;ck40
+27141:SHERBURNE~MN:cg3i;cf3f;cj3f;cn3f;cn3i;cn3l
+27143:SIBLEY~MN:ch3v;ck40;ci42;ci44;c944;c93v;ca3v
+27145:STEARNS~MN:c23i;c23c;c23b;c83b;cd3b;ce3e;cf3f;cg3i;cd3k;c73k
+27147:STEELE~MN:ct4f;cp4f;cp48;ct48
+27149:STEVENS~MN:bm3i;bk3f;bk3c;br3c;br3i
+27151:SWIFT~MN:bm3n;bm3i;br3i;c13i;c13n;bn3n
+27153:TODD~MN:c235;c230;c730;c831;c83b;c23b
+27155:TRAVERSE~MN:bd3f;bh38;bg37;bk37;bk3c;bk3f
+27157:WABASHA~MN:d348;d345;d743;d944;dc48;d94a
+27159:WADENA~MN:c62o;c730;c230;c22q;c22o
+27161:WASECA~MN:ck4f;ck49;cn49;cp48;cp4f;cm4f
+27163:WASHINGTON~MN:ct3r;ct3n;ct3k;d03k;d03l;d03s;d03u
+27165:WATONWAN~MN:cc4f;c64f;c64a;cc4a
+27167:WILKIN~MN:be2r;bk2r;bk35;bk37;bg37
+27169:WINONA~MN:dg4b;di4b;dk4e;de4e;da4e;d94a;dc48
+27171:WRIGHT~MN:cg3i;cn3l;ck3q;ch3q;cd3q;cd3k
+27173:YELLOW MEDICINE~MN:bu3u;c03v;c042;bt42;bm41;bi41;bi3t;br3r
+28001:ADAMS~MS:dqbt;dtbi;dubi;e0bk;e0bp
+28003:ALCORN~MS:f59i;f69m;f19n;ev9i
+28005:AMITE~MS:e1bq;e8bp;eabp;eabv;e6c0;e2c0
+28007:ATTALA~MS:ekar;ehas;ejal;elak;eoaj;eqan;eqaq
+28009:BENTON~MS:er9q;ep9r;en9j;ep9j;es9j
+28011:BOLIVAR~MS:e5a5;e5a7;e4ag;duag;dtag;e0ad;duac;e1ac;dva8;e1a5
+28013:CALHOUN~MS:erab;emab;ema8;ema3;eqa3;era4
+28015:CARROLL~MS:ejal;edaj;edad;eiac;elak
+28017:CHICKASAW~MS:era4;f0a4;f2a4;f2a9;etaa;erab
+28019:CHOCTAW~MS:eqan;eoaj;epag;etae;etaj
+28021:CLAIBORNE~MS:e6bh;dvbg;e2bb;e6b9;e6bc
+28023:CLARKE~MS:f8bc;f2be;f1b7;f8b6
+28025:CLAY~MS:f6ae;f3ae;euae;etaa;f2a9;f5ab
+28027:COAHOMA~MS:e5a5;e1a5;e69t;e99v;e8a5;e8a7;e5a7
+28029:COPIAH~MS:e6bc;eebb;egbh;eebi;e6bi;e6bh
+28031:COVINGTON~MS:erbm;eqbm;eobm;elbg;enbg;eqbf
+28033:DESOTO~MS:ea9n;e99k;ei9j;ei9o;eb9p
+28035:FORREST~MS:eqbm;erbm;evbm;evbp;evbt;evc0;esc0;esbu
+28037:FRANKLIN~MS:e8bp;e1bq;e0bp;e0bk;e6bk
+28039:GEORGE~MS:fabt;fbc2;f3c3;f3bv;f4bu
+28041:GREENE~MS:f3bl;f9bl;fabr;fabt;f4bu
+28043:GRENADA~MS:edad;edac;ega8;ema8;emab;emac;eiac
+28045:HANCOCK~MS:etc5;etca;epcd;enc9
+28047:HARRISON~MS:etca;etc5;f3c4;f4c9	f1cc	f4cc	f4cc
+28049:HINDS~MS:e8b3;eab2;egb5;eebb;e6bc;e6b9
+28051:HOLMES~MS:ehas;ebap;ebak;edaj;ejal
+28053:HUMPHREYS~MS:e6ao;e5al;e9ak;ebak;ebap;e6ar
+28055:ISSAQUENA~MS:e2b0;e6b0;e6b1;e2b5;e1b2;dvaq;e2aq
+28057:ITAWAMBA~MS:f99s;f99u;f9a3;f4a3;f49s;f79s
+28059:JACKSON~MS:f3c4;f3c3;fbc2;fbc9;f4c9	f6cc	facc
+28061:JASPER~MS:erb7;f1b7;f2be;f1be;esbf
+28063:JEFFERSON~MS:e6bh;e6bi;e6bk;e0bk;dubi;dvbg
+28065:JEFFERSON DAVIS~MS:eobm;enbm;eibn;eibh;elbg
+28067:JONES~MS:esbf;f1be;f2bm;evbm;erbm;eqbf
+28069:KEMPER~MS:f1b0;f0aq;f2ap;f9ap;f8as;f8at;f8av
+28071:LAFAYETTE~MS:eqa3;ema3;eja3;ei9s;ej9s;ep9s;ep9v
+28073:LAMAR~MS:enbu;enbm;eobm;eqbm;esbu
+28075:LAUDERDALE~MS:f1b0;f8av;f8b5;f8b6;f1b7
+28077:LAWRENCE~MS:eebi;egbh;eibh;eibn;ehbp;eebp
+28079:LEAKE~MS:ekb0;ekar;eqaq;erb1
+28081:LEE~MS:f2a4;f0a4;f09u;f19s;f49s;f4a3
+28083:LEFLORE~MS:edac;edad;edaj;ebak;e9ak;e9aa
+28085:LINCOLN~MS:eabp;e8bp;e6bk;e6bi;eebi;eebp
+28087:LOWNDES~MS:f9ai;f3ai;f3ae;f6ae;f5ab;f9a9;f9ad
+28089:MADISON~MS:ehas;ekar;ekb0;ekb1;egb5;eab2
+28091:MARION~MS:ehbp;eibn;enbm;enbu;embv;elbv
+28093:MARSHALL~MS:en9j;ep9r;ep9s;ej9s;ei9o;ei9j;ej9j
+28095:MONROE~MS:f5ab;f2a9;f2a4;f4a3;f9a3;f9a9
+28097:MONTGOMERY~MS:eoaj;elak;eiac;emac;epag
+28099:NESHOBA~MS:f0aq;f1b0;erb1;eqaq
+28101:NEWTON~MS:erb7;erb1;f1b0;f1b7
+28103:NOXUBEE~MS:f2ap;f1aj;f3ai;f9ai;f9ao;f9ap
+28105:OKTIBBEHA~MS:etae;euae;f3ae;f3ai;f1aj;etaj
+28107:PANOLA~MS:eb9s;ei9s;eja3;ega3;eda4;eb9t
+28109:PEARL RIVER~MS:etc5;enc9;elc5;embv;enbu;esbu;esc0
+28111:PERRY~MS:f2bm;f3bl;f4bu;f3bv;evc0;evbt;evbp;evbm
+28113:PIKE~MS:eebv;edbv;eabv;eabp;eebp
+28115:PONTOTOC~MS:era4;eqa3;ep9v;f09u;f0a4
+28117:PRENTISS~MS:f49s;f19s;f19q;f19n;f69m;f79s
+28119:QUITMAN~MS:eda4;e8a5;e99v;eb9t
+28121:RANKIN~MS:egb5;ekb1;elb8;elbb;eebb
+28123:SCOTT~MS:erb1;erb7;elb8;ekb1;ekb0
+28125:SHARKEY~MS:e2aq;e6ao;e6ar;e6b0;e2b0
+28127:SIMPSON~MS:eebb;elbb;embb;enbg;elbg;eibh;egbh
+28129:SMITH~MS:elbb;elb8;erb7;esbf;eqbf;enbg;embb
+28131:STONE~MS:etc5;esc0;evc0;f3bv;f3c3;f3c4
+28133:SUNFLOWER~MS:e5a7;e8a7;e9aa;e9ak;e5al;e4ag
+28135:TALLAHATCHIE~MS:e9aa;e8a7;e8a5;eda4;ega3;ega8;edac
+28137:TATE~MS:ei9o;ej9s;ei9s;eb9s;eb9p
+28139:TIPPAH~MS:er9q;es9j;ev9i;f19n;f19q
+28141:TISHOMINGO~MS:f99k;f99p;f99s;f79s;f69m;f59i;f89i
+28143:TUNICA~MS:eb9s;eb9t;e99v;e69t;e69r;e89n;ea9n;eb9p
+28145:UNION~MS:ep9r;er9q;f19q;f19s;f09u;ep9v;ep9s
+28147:WALTHALL~MS:ehbp;elbv;eebv;eebp
+28149:WARREN~MS:e6b9;e2bb;e1bb;e0b9;e4b6;e1b2;e2b5;e6b1;e8b3
+28151:WASHINGTON~MS:e6ao;e2aq;dvaq;e0ai;duag;e4ag;e5al
+28153:WAYNE~MS:f2be;f8bc;f8bg;f9bl;f3bl;f2bm;f1be
+28155:WEBSTER~MS:emac;emab;erab;etaa;euae;etae;epag
+28157:WILKINSON~MS:e0bp;e1bq;e2c0;e0c0;dpc0;dqbt
+28159:WINSTON~MS:f2ap;f0aq;eqaq;eqan;etaj;f1aj
+28161:YALOBUSHA~MS:ema3;ema8;ega8;ega3;eja3
+28163:YAZOO~MS:eab2;e8b3;e6b1;e6b0;e6ar;ebap;ehas
+29001:ADAIR~MO:d26h;d46h;d86g;d96h;d96m;d26m
+29003:ANDREW~MO:c56q;c56p;c46n;c46l;ca6l;ca6n;ca6r;c76r
+29005:ATCHISON~MO:br6e;br6d;c06d;c26d;c26j;bt6j
+29007:AUDRAIN~MO:dd78;dd75;da75;da73;di73;dm73;dm77;dj78
+29009:BARRY~MO:cp8q;cl8q;cj8q;cj8l;cj8i;cp8i
+29011:BARTON~MO:cb84;ci84;ci85;ci8a;cb8a
+29013:BATES~MO:cb7s;ca7m;ca7l;ci7l;ci7p;ci7t
+29015:BENTON~MO:cq7s;cq7p;cq7k;d07j;d07o;d07s
+29017:BOLLINGER~MO:e983;ed82;ed8b;ea8d;e888
+29019:BOONE~MO:d97f;d77b;d77a;d875;da75;dd75;dd78;db7h
+29021:BUCHANAN~MO:ca71;c471;c46v;c76r;ca6r;ca6t
+29023:BUTLER~MO:e48o;e38i;e28g;e88g;ea8l;e98o
+29025:CALDWELL~MO:cm6s;cm6v;cm71;cg71;cg6s
+29027:CALLAWAY~MO:dd78;dj78;dj7f;df7h;db7h
+29029:CAMDEN~MO:d37v;d07v;d07s;d07o;d57p;d97s;d97v
+29031:CAPE GIRARDEAU~MO:ei83;ei87;ej89;ef8b;ed8b;ed82
+29033:CARROLL~MO:cq75;cm77;cm71;cm6v;cs6v;cv73
+29035:CARTER~MO:e28g;e38i;ds8i;dr8h;dq8d;dt8d;e18e
+29037:CASS~MO:ch7e;ci7j;ci7l;ca7l;ca7g;ca7e
+29039:CEDAR~MO:cp85;ci85;ci84;ci7v;co81
+29041:CHARITON~MO:cv73;cs6v;cs6t;d26t;d46u;d474;d276
+29043:CHRISTIAN~MO:d38f;d38j;ct8k;ct8g;cp8g;cp8e;d18e
+29045:CLARK~MO:de6i;de6h;de6b;dh6b;dk6f;dl6f;dk6i
+29047:CLAY~MO:ca78;ca72;cg72;cg77;ca79
+29049:CLINTON~MO:ca6t;cg6s;cg71;cg72;ca72;ca71
+29051:COLE~MO:dc7m;d87l;d97f;db7h;df7h
+29053:COOPER~MO:d77a;d77b;d67g;d37g;d07g;d07c;d179
+29055:CRAWFORD~MO:dm80;dl7p;dn7o;dr7o;ds81;dr82
+29057:DADE~MO:cp8b;cj8b;ci8a;ci85;cp85;cp88
+29059:DALLAS~MO:cu81;d07v;d37v;d387;d088;cv88
+29061:DAVIESS~MO:cm6s;cg6s;cf6n;cf6l;cm6l;cm6o
+29063:DEKALB~MO:ca6t;ca6r;ca6n;cf6n;cg6s
+29065:DENT~MO:dr82;dr84;dp84;dq87;dk87;di84;di80;dm80
+29067:DOUGLAS~MO:d58j;d38j;d38f;d68f;dc8e;de8e;de8j
+29069:DUNKLIN~MO:ea8l;ed8l;ed8p;ed91;e991;e791;ea8t;eb8q;e98o
+29071:FRANKLIN~MO:e07o;dr7o;dn7o;dn7f;dt7h;e07g;e07j
+29073:GASCONADE~MO:dk7n;dj7f;dm7f;dn7f;dn7o;dl7p;dk7p
+29075:GENTRY~MO:ca6g;cf6g;cf6l;cf6n;ca6n;ca6l
+29077:GREENE~MO:cp8e;cp8b;cp88;cv88;d088;d18e
+29079:GRUNDY~MO:cm6l;cl6j;cr6i;cr6n;cr6o;cm6o
+29081:HARRISON~MO:cl6j;cm6l;cf6l;cf6g;cf6d;ci6d;cl6d
+29083:HENRY~MO:ci7l;ci7j;cq7j;cq7k;cq7p;ci7p
+29085:HICKORY~MO:d07s;d07v;cu81;cp81;cq7s
+29087:HOLT~MO:c46l;c46n;c56p;c56q;c16o;bt6j;c26j
+29089:HOWARD~MO:d179;d276;d474;d875;d77a
+29091:HOWELL~MO:de8j;de8e;dk8e;dk8h;dl8p;de8p
+29093:IRON~MO:ds81;e281;e482;e488;e189;e083;dr84;dr82
+29095:JACKSON~MO:cg77;ch78;ch7c;ch7e;ca7e;ca7a;ca79
+29097:JASPER~MO:cb8a;ci8a;cj8b;cj8f;cb8f
+29099:JEFFERSON~MO:e57k;e77p;e57r;e27q;e07o;e07j
+29101:JOHNSON~MO:ch7e;ch7c;cq7c;cq7j;ci7j
+29103:KNOX~MO:de6o;da6o;d96m;d96h;de6h;de6i
+29105:LACLEDE~MO:d97v;dc84;dc87;d687;d387;d37v
+29107:LAFAYETTE~MO:cm77;cq75;cq7b;cq7c;ch7c;ch78
+29109:LAWRENCE~MO:cp8e;cp8g;cp8i;cj8i;cj8f;cj8b;cp8b
+29111:LEWIS~MO:dl6n;dg6o;de6o;de6i;dk6i;dk6j
+29113:LINCOLN~MO:ds7b;do79;do77;dv75;e07a
+29115:LINN~MO:d26m;d26t;cs6t;cr6o;cr6n
+29117:LIVINGSTON~MO:cm6o;cr6o;cs6t;cs6v;cm6v;cm6s
+29119:MCDONALD~MO:cb8q;cb8n;cb8l;cj8l;cj8q
+29121:MACON~MO:d26m;d96m;da6o;da6u;d46u;d26t
+29123:MADISON~MO:e488;e482;e982;e983;e888
+29125:MARIES~MO:df7s;dc7s;dc7n;dk7n;dk7p
+29127:MARION~MO:dg6o;dl6n;dm6r;dn6s;di6t;dg6t
+29129:MERCER~MO:co6d;cr6c;cr6g;cr6i;cl6j;cl6d
+29131:MILLER~MO:d97s;d57p;d67l;d87l;dc7m;dc7n;dc7s
+29133:MISSISSIPPI~MO:ej8g;el8d;eo8d;eo8e;eo8h;eo8k;em8k
+29135:MONITEAU~MO:d67g;d77b;d97f;d87l;d67l;d37g
+29137:MONROE~MO:dg6t;di6t;di73;da73;da6u
+29139:MONTGOMERY~MO:dm77;do77;do79;dm7f;dj7f;dj78
+29141:MORGAN~MO:d07o;d07j;d07g;d37g;d67l;d57p
+29143:NEW MADRID~MO:ej8n;ej8q;ed8p;ed8l;eg8l;eg8g;ej8g;em8k;ek8n;ej8n
+29145:NEWTON~MO:cj8l;cb8l;cb8g;cb8f;cj8f;cj8i
+29147:NODAWAY~MO:c46l;c26j;c26d;c66d;ca6d;ca6g;ca6l
+29149:OREGON~MO:dk8h;dr8h;ds8i;ds8o;do8p;dl8p
+29151:OSAGE~MO:df7h;dj7f;dk7n;dc7n;dc7m
+29153:OZARK~MO:de8j;de8p;d88p;d58p;d58j
+29155:PEMISCOT~MO:ed91;ed8p;ej8q;ei8t;eh90
+29157:PERRY~MO:ed82;e983;e982;e981;ec7t;ef7u;ei83
+29159:PETTIS~MO:cq7k;cq7j;cq7c;cq7b;d07c;d07g;d07j
+29161:PHELPS~MO:dk7p;dl7p;dm80;di80;di84;df84;df7s
+29163:PIKE~MO:dp6u;ds71;dv75;do77;dm77;dm73
+29165:PLATTE~MO:c877;c573;c471;ca71;ca72;ca78
+29167:POLK~MO:cu81;cv88;cp88;cp85;co81;cp81
+29169:PULASKI~MO:dc84;d97v;d97s;dc7s;df7s;df84
+29171:PUTNAM~MO:d46h;d26h;cr6g;cr6c;cu6c;d36c
+29173:RALLS~MO:di73;di6t;dn6s;dp6u;dm73
+29175:RANDOLPH~MO:d46u;da6u;da73;da75;d875;d474
+29177:RAY~MO:cm71;cm77;ch78;cg77;cg72;cg71
+29179:REYNOLDS~MO:e18e;dt8d;dq87;dp84;dr84;e083;e189
+29181:RIPLEY~MO:ds8i;e38i;e48o;e18o;ds8o
+29183:ST. CHARLES~MO:e87c;e57a;e07g;dt7h;ds7b;e07a;e379;e67a
+29185:ST. CLAIR~MO:cp81;co81;ci7v;ci7t;ci7p;cq7p;cq7s
+29186:STE. GENEVIEVE~MO:ec7t;e981;e47u;e57r;e77p;e87q
+29187:ST. FRANCOIS~MO:e27q;e57r;e47u;e981;e982;e482;e281
+29189:ST. LOUIS~MO:e07j;e07g;e57a;e87c;e77d;e77h;e67h;e57k
+29195:SALINE~MO:cv73;d276;d179;d07c;cq7b;cq75
+29197:SCHUYLER~MO:d36c;d46c;d86c;d86g;d46h
+29199:SCOTLAND~MO:d86c;db6c;de6b;de6h;d96h;d86g
+29201:SCOTT~MO:ef8b;ej89;el8d;ej8g;eg8g
+29203:SHANNON~MO:dk87;dq87;dt8d;dq8d;dr8h;dk8h;dk8e
+29205:SHELBY~MO:de6o;dg6o;dg6t;da6u;da6o
+29207:STODDARD~MO:eg8g;eg8l;ed8l;ea8l;e88g;ea8d;ed8b;ef8b
+29209:STONE~MO:cp8q;cp8i;cp8g;ct8g;ct8k;ct8q
+29211:SULLIVAN~MO:cr6i;cr6g;d26h;d26m;cr6n
+29213:TANEY~MO:cu8q;ct8q;ct8k;d38j;d58j;d58p;d48p
+29215:TEXAS~MO:dk8e;de8e;dc8e;dc87;dc84;df84;di84;dk87
+29217:VERNON~MO:ci84;cb84;cb7t;cb7s;ci7t;ci7v
+29219:WARREN~MO:dn7f;dm7f;do79;ds7b;dt7h
+29221:WASHINGTON~MO:ds81;dr7o;e07o;e27q;e281
+29223:WAYNE~MO:e488;e888;ea8d;e88g;e28g;e18e;e189
+29225:WEBSTER~MO:d687;d68f;d38f;d18e;d088;d387
+29227:WORTH~MO:ca6g;ca6d;cc6d;cf6d;cf6g
+29229:WRIGHT~MO:dc8e;d68f;d687;dc87
+29510:ST. LOUIS City, MO:e77d;e77f;e77h
+30001:BEAVERHEAD~MT:5039;4t37;4p2m;4v2j;512n;542l;592r;5d3b;5l3e;5k3h;5j3h;5a3f;533h
+30003:BIG HORN~MT:7g31;7g35;7i35;7h3e;7n3f;7n3i;723g;6u3f;703b;6p3a;6q36;7136;722v;792t
+30005:BLAINE~MT:6l1q;6m1j;6o13;7716;721o;6t1o;6s1s
+30007:BROADWATER~MT:5m2p;5m2b;5q28;5v2g;5u2k;5r2j
+30009:CARBON~MT:6q36;6p3a;703b;6u3f;6p3f;6b3c;6b39;6o33
+30011:CARTER~MT:8j3h;8i3l;863k;8835;8a2v;8k35
+30013:CASCADE~MT:6023;5p25;5l1v;5m1p;5u1n;631o;621q;671u;6420;6529
+30015:CHOUTEAU~MT:6c1v;671u;621q;631o;5u1n;5v1i;5v1g;671f;6i1f;6m1j;6l1q
+30017:CUSTER~MT:8a2v;8835;7p34;7s2g;822h;842m;8c2m;8a2p
+30019:DANIELS~MT:8c1a;8d1i;831h;801h;8019
+30021:DAWSON~MT:8i2f;8e2i;872g;852b;8720;8820;8g24;8h29
+30023:DEER LODGE~MT:562e;5c2f;5c2h;542l;512n;4v2j;502j
+30025:FALLON~MT:8c2m;8e2l;8l2n;8l2p;8k2t;8k34;8k35;8a2v;8a2p
+30027:FERGUS~MT:6l1q;6s1s;731v;7224;6t24;6t2e;6p2d;6k2e;6f2d;6h24;6c1v
+30029:FLATHEAD~MT:4r0o;530q;5918;5c1c;5c1f;591m;551l;531k;521b;4q1c;4o1f;4k1c;4k19;4l16;4n16;4o0u;4r0v
+30031:GALLATIN~MT:5p3j;5m3e;5p2t;5k2p;5m2p;5r2j;5u2k;612k;602v;5s33;5r38
+30033:GARFIELD~MT:7722;7e1v;7k20;7q1r;7s1t;7r27;7t2a;7s2g;762e
+30035:GLACIER~MT:5918;530q;5p0u;5n18
+30037:GOLDEN VALLEY~MT:6p2d;6q2p;6o2p;6i2q;6f2m;6i2n;6k2e
+30039:GRANITE~MT:4u25;5523;5825;562e;502j;4v2j;4s2g
+30041:HILL~MT:6i1f;671f;6a11;6o13;6m1j
+30043:JEFFERSON~MT:5f2q;5c2h;5c2f;5g2d;5m2b;5m2p;5k2p
+30045:JUDITH BASIN~MT:6f2d;692c;6529;6420;671u;6c1v;6h24
+30047:LAKE~MT:501r;4r1r;4r1j;4o1i;4o1f;4q1c;521b;531k;501k
+30049:LEWIS AND CLARK~MT:5p25;5q28;5m2b;5g2d;5g29;5b24;5c1u;591t;591m;5c1f;5d1m;5m1p;5l1v
+30051:LIBERTY~MT:671f;5v1g;601e;611e;6310;6a11
+30053:LINCOLN~MT:4r0v;4o0u;4n16;4l16;4k19;4e1a;4d13;4913;4a0u;4c0l;4r0o
+30055:MCCONE~MT:811r;891r;8820;8720;852b;7t2a;7r27;7s1t;7q1r
+30057:MADISON~MT:5p2t;5m3e;5l3e;5d3b;592r;5f2q;5k2p
+30059:MEAGHER~MT:692c;682l;682m;612k;5u2k;5v2g;5q28;5p25;6023;6529
+30061:MINERAL~MT:4a1i;4b1i;4k1n;4o1t;4k21;4h1t
+30063:MISSOULA~MT:4r1r;501r;501k;531k;551l;5523;4u25;4o24;4l24;4k21;4o1t;4k1n
+30065:MUSSELSHELL~MT:6p2d;6t2e;772f;772k;732o;6q2p
+30067:PARK~MT:612k;682m;6638;6839;6b39;6b3c;683c;5r38;5s33;602v
+30069:PETROLEUM~MT:762e;772f;6t2e;6t24;7224;731v;7722
+30071:PHILLIPS~MT:731v;6s1s;6t1o;721o;7716;7j17;7e1v;7722
+30073:PONDERA~MT:5n18;601e;5v1g;5v1i;5c1c;5918
+30075:POWDER RIVER~MT:7n3f;7p34;8835;863k;853k;7q3j;7n3i
+30077:POWELL~MT:551l;591m;591t;5c1u;5b24;5g29;5g2d;5c2f;562e;5825;5523
+30079:PRAIRIE~MT:852b;872g;8e2i;8e2l;8c2m;842m;822h;7s2g;7t2a
+30081:RAVALLI~MT:4v2j;4p2m;4k2q;4h2n;4o24;4u25;4s2g
+30083:RICHLAND~MT:8n1u;8m29;8h29;8g24;8820;891r
+30085:ROOSEVELT~MT:831h;8d1i;8n1m;8n1u;891r;811r
+30087:ROSEBUD~MT:772k;772f;762e;7s2g;7p34;7n3f;7h3e;7i35;7g35;7g31;7g2n;772l
+30089:SANDERS~MT:4817;4913;4d13;4e1a;4k19;4k1c;4o1f;4o1i;4r1j;4r1r;4k1n;4b1i
+30091:SHERIDAN~MT:8o1i;8n1m;8d1i;8c1a;8o1b
+30093:SILVER BOW~MT:542l;5c2h;5f2q;592r
+30095:STILLWATER~MT:6i2q;6o2p;6o33;6b39;6839;6a32;6f32
+30097:SWEET GRASS~MT:6i2q;6f32;6a32;6839;6638;682m;682l;6f2m
+30099:TETON~MT:5c1f;5c1c;5v1i;5u1n;5m1p;5d1m
+30101:TOOLE~MT:5p0u;6310;611e;601e;5n18
+30103:TREASURE~MT:7g2n;7g31;792t;772l
+30105:VALLEY~MT:801h;831h;811r;7q1r;7k20;7e1v;7j17;8019
+30107:WHEATLAND~MT:6f2d;6k2e;6i2n;6f2m;682l;692c
+30109:WIBAUX~MT:8h29;8m29;8m2a;8l2n;8e2l;8e2i;8i2f
+30111:YELLOWSTONE~MT:772l;792t;722v;7136;6q36;6o33;6o2p;6q2p;732o;772k
+30113:YELLOWSTONE NATIONAL PARK, MT:5p3j;5r38;683c;5r3a;5q3g;5p3k
+31001:ADAMS~NE:ap6a;ap6h;aj6h;aj6a;ap6a
+31003:ANTELOPE~NE:ap5j;ap5g;ap5a;b05a;av5g;av5j
+31005:ARTHUR~NE:985r;995k;9g5l;9g5r
+31007:BANNER~NE:8m5k;8m5p;8d5p;8d5l;8d5j
+31009:BLAINE~NE:9v5m;9v5f;a15f;a75g;a75m
+31011:BOONE~NE:av5n;av5r;ap5s;ap5n;ap5j;av5j
+31013:BOX BUTTE~NE:905f;8n5e;8m5e;8m56;8v56
+31015:BOYD~NE:ad52;ad4v;an4v;ap51;aq53
+31017:BROWN~NE:a853;a75g;a15f;a151
+31019:BUFFALO~NE:aa6a;aa63;ad63;aj64;aj6a;ad6b
+31021:BURT~NE:bm5o;bi5o;bg5n;bg5i;bk5h;bm5l
+31023:BUTLER~NE:b564;b55t;b75u;bb5s;bb64
+31025:CASS~NE:bp64;bq67;bq69;bh69;bh65;bj64;bm64;bn64
+31027:CEDAR~NE:b65b;b45a;b452;b853;ba54;ba5b
+31029:CHASE~NE:966d;9768;9g68;9g6f;966e
+31031:CHERRY~NE:9k4t;a14u;a151;a15f;9v5f;9o5f;9g5e;995e;994t
+31033:CHEYENNE~NE:8v62;8l61;8m5p;905p;905t
+31035:CLAY~NE:ap6h;ap6a;av6a;av6h
+31037:COLFAX~NE:b75u;b75n;ba5n;bb5n;bb5s
+31039:CUMING~NE:bb5n;ba5n;ba5g;bd5g;bg5i;bg5n
+31041:CUSTER~NE:ad63;aa63;9v63;9v5s;9v5m;a75m;ad5m;ad5t
+31043:DAKOTA~NE:bi59;bj5d;be5d;bf58
+31045:DAWES~NE:8t4s;904s;8v56;8m56;8m4r
+31047:DAWSON~NE:9v69;9v63;aa63;aa6a;a76a;a269
+31049:DEUEL~NE:8v62;905t;975u;9762
+31051:DIXON~NE:bf58;be5d;bd5d;ba5b;ba54;bd55
+31053:DODGE~NE:bj5u;bh5u;bb5s;bb5n;bg5n;bi5o
+31055:DOUGLAS~NE:bo61;bj61;bh5u;bj5u;bo5u
+31057:DUNDY~NE:966l;966e;9g6f;9g6m;9e6m
+31059:FILLMORE~NE:b56h;av6h;av6a;b56b
+31061:FRANKLIN~NE:ae6n;ac6n;ad6g;aj6h;aj6n
+31063:FRONTIER~NE:9n6f;9o69;9v69;a269;a06g;9v6g
+31065:FURNAS~NE:9v6m;9v6g;a06g;a66g;a76g;a66n
+31067:GAGE~NE:bh6e;bh6j;bh6o;bd6o;bb6o;bb6h;bb6e
+31069:GARDEN~NE:975u;905t;905p;905f;985f;995k;985r
+31071:GARFIELD~NE:aj5g;aj5m;ad5m;ad5g
+31073:GOSPER~NE:a66g;a06g;a269;a76a
+31075:GRANT~NE:9g5l;995k;985f;995e;9g5e
+31077:GREELEY~NE:ap5n;ap5s;ap5t;aj5t;aj5m
+31079:HALL~NE:aj6a;aj64;ap64;ap67;ap6a
+31081:HAMILTON~NE:ap6a;ap67;av61;av64;av6a;ap6a
+31083:HARLAN~NE:a66n;a76g;ad6g;ac6n
+31085:HAYES~NE:9n6f;9g6f;9g68;9h69;9o69
+31087:HITCHCOCK~NE:9g6m;9g6f;9n6f;9n6m
+31089:HOLT~NE:aq53;ap5a;ap5g;aj5g;ad5g;ad52
+31091:HOOKER~NE:9g5e;9o5f;9o5l;9g5l
+31093:HOWARD~NE:ap64;aj64;aj5t;ap5t
+31095:JEFFERSON~NE:b56o;b56h;bb6h;bb6o
+31097:JOHNSON~NE:bh6j;bh6e;bm6e;bm6j
+31099:KEARNEY~NE:ad6g;ad6b;aj6a;aj6h
+31101:KEITH~NE:975u;985r;9g5r;9i5r;9i63;9762
+31103:KEYA PAHA~NE:a853;a151;a14u;aa4u;ad4v;ad52
+31105:KIMBALL~NE:8c60;8d5p;8m5p;8l61;8j61
+31107:KNOX~NE:b05a;ap5a;aq53;ap51;as52;b252;b452;b45a
+31109:LANCASTER~NE:bb64;bh65;bh69;bh6e;bb6e;bb6b
+31111:LINCOLN~NE:9h69;9i63;9i5r;9p5s;9v5s;9v63;9v69;9o69
+31113:LOGAN~NE:9p5l;9v5m;9v5s;9p5s
+31115:LOUP~NE:ad5g;ad5m;a75m;a75g
+31117:MCPHERSON~NE:9o5l;9p5l;9p5s;9i5r;9g5r;9g5l
+31119:MADISON~NE:b55g;b55n;av5n;av5j;av5g
+31121:MERRICK~NE:ap67;ap64;ap5t;as60;b15t;b25v;av61
+31123:MORRILL~NE:905f;905p;8m5p;8m5k;8n5e
+31125:NANCE~NE:av5r;b15t;as60;ap5t;ap5s
+31127:NEMAHA~NE:bt6j;bn6j;bm6j;bm6e;br6e
+31129:NUCKOLLS~NE:ap6n;ap6h;av6h;av6o;at6o
+31131:OTOE~NE:br6d;br6e;bm6e;bh6e;bh69;bq69
+31133:PAWNEE~NE:bn6j;bn6o;bk6o;bh6o;bh6j;bm6j
+31135:PERKINS~NE:9768;9767;9762;9i63;9h69;9g68
+31137:PHELPS~NE:aa6a;ad6b;ad6g;a76g;a66g;a76a
+31139:PIERCE~NE:b05a;b45a;b65b;b55g;av5g
+31141:PLATTE~NE:b25v;b15t;av5r;av5n;b55n;b75n;b75u;b55t
+31143:POLK~NE:b55t;b564;av64;av61;b25v
+31145:RED WILLOW~NE:9n6m;9n6f;9v6g;9v6m;9n6m
+31147:RICHARDSON~NE:c16o;c06o;bq6o;bn6o;bn6j;bt6j
+31149:ROCK~NE:ad52;ad5g;a75g;a853
+31151:SALINE~NE:b56b;bb6b;bb6e;bb6h;b56h
+31153:SARPY~NE:bj63;bj61;bo61;bp62;bp64;bn64;bm64;bj64
+31155:SAUNDERS~NE:bh5u;bj61;bj63;bj64;bh65;bb64;bb5s
+31157:SCOTTS BLUFF~NE:8m5k;8d5j;8e5d;8m5e;8n5e
+31159:SEWARD~NE:bb64;bb6b;b56b;b564
+31161:SHERIDAN~NE:995e;985f;905f;8v56;904s;994t
+31163:SHERMAN~NE:aj5t;aj64;ad63;ad5t
+31165:SIOUX~NE:8m56;8m5e;8e5d;8f52;8f4r;8m4r
+31167:STANTON~NE:b55g;ba5g;ba5n;b75n;b55n
+31169:THAYER~NE:b56h;b56o;av6o;av6h
+31171:THOMAS~NE:9v5m;9p5l;9o5l;9o5f;9v5f
+31173:THURSTON~NE:bk5h;bg5i;bd5g;bd5d;be5d;bj5d;bj5e
+31175:VALLEY~NE:aj5t;ad5t;ad5m;aj5m
+31177:WASHINGTON~NE:bn5r;bo5u;bj5u;bi5o;bm5o;bm5q
+31179:WAYNE~NE:ba5b;bd5d;bd5g;ba5g;b55g;b65b
+31181:WEBSTER~NE:aj6h;ap6h;ap6n;am6n;aj6n
+31183:WHEELER~NE:ap5j;ap5n;aj5m;aj5g;ap5g
+31185:YORK~NE:av6a;av64;b564;b56b
+32001:CHURCHILL~NV:2m5s;2i60;2g65;2f65;2362;205r;225l;1v5m;215f;2n5l
+32003:CLARK~NV:3e86;3e8b;3c8q;3189;2u84;317k;3q7q;3m88
+32005:DOUGLAS~NV:1s60;1p63;1p6a;1m66;1j60;1i5u;1j5t;1p5v
+32007:ELKO~NV:364i;3v4o;494q;4c4q;485d;455t;3e5o;3c5n;3d57;3755;3254
+32009:ESMERALDA~NV:2f6h;2k6r;2g7e;2973;226p
+32011:EUREKA~NV:3969;3067;3755;3d57;3c5n;3e5o
+32013:HUMBOLDT~NV:364i;3254;305b;2s5c;2t59;2o58;2p55;244t;284a;2m4e;354i
+32015:LANDER~NV:2m5s;2n5l;2s5c;305b;3254;3755;3067;2g65;2i60
+32017:LINCOLN~NV:317k;356u;3i71;3k6l;416o;406q;3v72;3t7c;3r7n;3q7q
+32019:LYON~NV:1v5m;225l;205r;2362;1v63;1u6d;1r6d;1p6a;1p63;1s60;1p5v;1n5r;1u5m
+32021:MINERAL~NV:1r6d;1u6d;1v63;2362;2f65;2a67;2f6h;226p
+32023:NYE~NV:2g65;3067;3969;3k6l;3i71;356u;317k;2u84;2g7e;2k6r;2f6h;2a67;2f65
+32027:PERSHING~NV:215f;1v5f;244t;2p55;2o58;2t59;2s5c;2n5l
+32029:STOREY~NV:1n5r;1p5m;1u5m
+32031:WASHOE~NV:1n5r;1j5s;1k5p;1k5n;1l5i;1s4n;1v48;284a;244t;1v5f;215f;1v5m;1u5m;1p5m
+32033:WHITE PINE~NV:3e5o;455t;4561;4468;416o;3k6l;3969
+32510:CARSON City, NV:1j5t;1j5s;1n5r;1p5v
+33001:BELKNAP~NH:lc3c;le37;lj3a;lj3f
+33003:CARROLL~NH:lf31;li2s;lk35;lm39;lj3a;le37;ld35;lf34;ld2v
+33005:CHESHIRE~NH:ld3s;l93t;l73t;l53l;la3l
+33007:COOS~NH:l82h;l82c;lc2a;li2s;lf31;ld2v;l82s;la2o
+33009:GRAFTON~NH:l632;l72u;l82s;ld2v;lf34;ld35;le37;lc3c;la3d;l43d;l539
+33011:HILLSBOROUGH~NH:lm3p;le3s;ld3s;la3l;la3j;lj3l;lj3o
+33013:MERRIMACK~NH:lj3f;lj3l;la3j;la3d;lc3c
+33015:ROCKINGHAM~NH:lj3f;lm3i;lp3g;lr3h;lq3l;lm3p;lj3o;lj3l
+33017:STRAFFORD~NH:ln3d;lp3g;lm3i;lj3f;lj3a;lm39
+33019:SULLIVAN~NH:l43d;la3d;la3j;la3l;l53l;l53k
+34001:ATLANTIC~NJ:kl64;kj60;kk5u;kl5s;kq5u;kq63	ks5v	kr60	ks5v	kr5v	kr61	ks5v	kr5v	kr60	kq60	kr60	kq60	kq61	kr61	kr60	kr60	kr60
+34003:BERGEN~NJ:kr52;kr53;kr54;kr56;kq56;kq57;kp56;kn50
+34005:BURLINGTON~NJ:kl5s;kg5o;kh5n;kj5l;kk5k;km5k;km5l;kq5u
+34007:CAMDEN~NJ:kf5q;kg5o;kl5s;kk5u
+34009:CAPE MAY~NJ:kn6b;kl66;kl64;kq63
+34011:CUMBERLAND~NJ:kl64;kl66;ke64;ki60;kj60
+34013:ESSEX~NJ:kp56;kq58;km58;kn55;kp56
+34015:GLOUCESTER~NJ:kk5u;kj60;ki60;kc5t;kc5s;kd5r;kf5r;kf5q
+34017:HUDSON~NJ:kr56;kq58;kp56;kq57;kq56
+34019:HUNTERDON~NJ:kg5h;kf5g;kc5d;kf59;ki59;kj5f
+34021:MERCER~NJ:kk5f;kn5h;km5k;kk5k;kg5h;kj5f
+34023:MIDDLESEX~NJ:kk5f;km5b;kp5a;kp5c;kq5d;kn5h
+34025:MONMOUTH~NJ:kq5d;ks5c;kt5j;km5l;km5k;kn5h
+34027:MORRIS~NJ:ki59;kf59;kg56;kj52;kn55;km58;kl59
+34029:OCEAN~NJ:ks5k;kt5q;kq5u;km5l;kt5j;ku5p	kt5t
+34031:PASSAIC~NJ:kj52;kk4v;km50;kn50;kp56;kn55
+34033:SALEM~NJ:kc62;kc5t;ki60;ke64;kc62
+34035:SOMERSET~NJ:kl59;km5b;kk5f;kj5f;ki59
+34037:SUSSEX~NJ:kg56;kf55;ke54;kd53;kg4u;kk4v;kj52
+34039:UNION~NJ:kl59;km58;kq58;kp59;kp5a;km5b
+34041:WARREN~NJ:kc5d;kc56;kd53;ke54;kf55;kg56;kf59
+35001:BERNALILLO~NM:6o9f;6o9d;6m98;749a;749d;759g;719g
+35003:CATRON~NM:6ba8;67a7;66ac;5naa;5p9v;5q9g;6d9j
+35005:CHAVES~NM:89ad;86ac;84ao;7kam;7kau;7cau;7eai;7kaj;7ma1;83a2
+35006:CIBOLA~NM:6l96;6m98;6o9d;6l9d;6k9k;6d9j;5q9g;5r99;649a;6494
+35007:COLFAX~NM:7m8a;7n8a;878b;868q;808q;7i8n
+35009:CURRY~NM:8i9j;8h9n;8h9v;879v;879p
+35011:DEBACA~NM:829l;819o;849p;83a2;7ma1;7m9s;7m9n
+35013:DONA ANA~NM:6gal;6mam;6uai;6sb6;6ob6;6pba;6eb8;6fap
+35015:EDDY~NM:84ao;84ba;80b9;7vb9;7jb8;7kau;7kam
+35017:GRANT~NM:5mai;5naa;66ac;69ad;6bao;62ap;60b5;5sb4;5tao
+35019:GUADALUPE~NM:7h9e;7i9b;829e;829l;7m9n;7m9s;7g9r
+35021:HARDING~NM:808q;868q;8f8t;8e94;8d9a;8a9a;8592;8092
+35023:HIDALGO~NM:5sb4;60b5;60b6;5vbf;5jbd;5lap;5mai;5tao
+35025:LEA~NM:86ac;89ad;8gad;8fah;8fap;8eb1;8db9;89ba;84ba;84ao
+35027:LINCOLN~NM:7kaj;7eai;7eaf;6vac;6vaa;6va7;74a7;76a4;779s;7g9r;7m9s;7ma1
+35028:LOS ALAMOS~NM:7590;738u;758s;758u
+35029:LUNA~NM:6bao;6fap;6eb8;60b6;60b5;62ap
+35031:MCKINLEY~NM:5u8m;6i8p;6m8p;6l96;6494;649a;5r99
+35033:MORA~NM:7d8u;7d8s;7g8s;7i8n;808q;8092
+35035:OTERO~NM:6sb6;6uai;6vac;7eaf;7eai;7cau;7kau;7jb8;7ib8;72b6
+35037:QUAY~NM:829l;829e;899d;8a9a;8d9a;8e94;8j94;8j97;8i9f;8i9j;879p;849p;819o
+35039:RIO ARRIBA~NM:6n86;7488;7b89;798m;7g8s;7d8s;758s;6s8q;6t8m;6j8k;6k8a
+35041:ROOSEVELT~NM:8h9v;8ga8;8gad;89ad;83a2;849p;879p;879v
+35043:SANDOVAL~NM:6m98;6l96;6m8p;6i8p;6j8k;6t8m;6s8q;758s;738u;7590;749a	758u
+35045:SAN JUAN~NM:6k8a;6j8k;6i8p;5u8m;6083;6a84;6m86;6n86
+35047:SAN MIGUEL~NM:899d;829e;7i9b;7h9e;7b9e;7d8u;8092;8592;8a9a
+35049:SANTA FE~NM:758u;758s;7d8s;7d8u;7b9e;749d;749a;7590
+35051:SIERRA~NM:69ad;66ac;67a7;6ba8;6vaa;6vac;6uai;6mam;6gal;6fap;6bao
+35053:SOCORRO~NM:709o;709r;779s;76a4;74a7;6va7;6vaa;6ba8;6d9j;6k9k
+35055:TAOS~NM:7i8n;7g8s;798m;7b89;7f89;7m8a
+35057:TORRANCE~NM:709o;719g;759g;749d;7b9e;7h9e;7g9r;779s;709r
+35059:UNION~NM:8k8m;8j8u;8j94;8e94;8f8t;868q;878b;8k8c;8l8d
+35061:VALENCIA~NM:6o9f;719g;709o;6k9k;6l9d;6o9d
+36001:ALBANY~NY:kn40;kn46;kh49;kh43;kl41
+36003:ALLEGANY~NY:j64q;j04s;iv4s;it4i;j04i;j54i
+36005:BRONX~NY:ks55;kr54;kr53;kt53	kt54	kt54
+36007:BROOME~NY:jr4m;jp4e;jt4e;ju4h;k34g;k44k;k34k
+36009:CATTARAUGUS~NY:in4t;il4u;ij4k;ir4i;it4i;iv4s
+36011:CAYUGA~NY:jn4b;ji4c;jg45;je3v;jf3t;ji40;jk47;jm48
+36013:CHAUTAUQUA~NY:ii4j;ij4k;il4u;ie4v;ic4v;ib4q
+36015:CHEMUNG~NY:jl4n;jg4o;jf4j;jj4i;jk4i
+36017:CHENANGO~NY:k34e;k34g;ju4h;jt4e;jr48;k346
+36019:CLINTON~NY:kd33;ka2p;ki2n;kj2v
+36021:COLUMBIA~NY:ks4d;kn4e;kn4d;kn46;ks44
+36023:CORTLAND~NY:jn4b;jm48;jr47;jr48;jt4e;jp4e;jo4f
+36025:DELAWARE~NY:k34g;k34e;kb48;kf4a;kg4e;kc4i;k84m;k44k
+36027:DUTCHESS~NY:ks4d;ku4k;ku4n;ko4q;ko4n;kn4e
+36029:ERIE~NY:il4f;ii4a;ip48;iq4c;ir4i;ij4k;ii4j
+36031:ESSEX~NY:km3d;ke3g;ka3d;ka3a;kc39;kb34;kd33;kj2v;km3d	kk30
+36033:FRANKLIN~NY:ka2p;kd33;kb34;kc39;ka3a;k73b;k12r
+36035:FULTON~NY:k83q;kf3p;kh3u;k83v
+36037:GENESEE~NY:iq4c;ip48;ip47;iv46;j049;j04b
+36039:GREENE~NY:kh49;kn46;kn4d;kg4e;kf4a
+36041:HAMILTON~NY:ke3g;kc3h;kf3n;kf3p;k83q;k63q;k33c;k73b;ka3a;ka3d
+36043:HERKIMER~NY:k23l;jv3d;k33c;k63q;k83q;k83v;k942;k343
+36045:JEFFERSON~NY:jm39;jr3b;jr3g;jn3j;jp3m;jk3n;ji3k;jk3h;jg3g	jg3k	jg3h	jh3h	jh3k	jh3e	jl3a	jh3k	jh3k
+36047:KINGS~NY:ks57;kt58;kr5a	kt58	ku59	kt59	kt59	kt58
+36049:LEWIS~NY:jq3q;jp3m;jn3j;jr3g;jr3b;jv3d;k23l
+36051:LIVINGSTON~NY:j74f;j54i;j04i;j04g;j14g;j04b;j049;j549
+36053:MADISON~NY:k343;k346;jr48;jr47;jo40;jq40
+36055:MONROE~NY:iv46;iu42;j642;j746;j549;j049
+36057:MONTGOMERY~NY:k83v;kh3u;kf42;ka42;k942
+36059:NASSAU~NY:kv58;ku55;l153;l356;kv58	l357	l058	l357	l158	l257	l257	l257	l058	l257	l158	l257	l058	l157	l157
+36061:NEW YORK~NY:kr54;ks55	ks55	kr58
+36063:NIAGARA~NY:ii4a;ih46;io43;ip47;ip48
+36065:ONEIDA~NY:k343;jq40;jq3q;k23l
+36067:ONONDAGA~NY:jo40;jr47;jm48;jk47;ji40
+36069:ONTARIO~NY:j549;j746;jc46;jd4a;j94b;j94f;j74f
+36071:ORANGE~NY:kf4t;kj4o;ko4n;ko4q;kp4s;km50;kk4v;kg4u
+36073:ORLEANS~NY:iu42;iv46;ip47;io43
+36075:OSWEGO~NY:ji40;jf3t;jk3n;jp3m;jq3q;jq40;jo40
+36077:OTSEGO~NY:k346;k343;k942;ka42;kb48;k34e
+36079:PUTNAM~NY:ko4q;ku4n;ku4q;kp4s
+36081:QUEENS~NY:kt58;ks57;ku55;kv58	kt5a;kv58	ku58	ku58	ku58	ku59	ku59
+36083:RENSSELAER~NY:kn46;kn40;kn3t;kr3s;ks40;ks44
+36085:RICHMOND~NY:kr59;kp5c;kp5a;kp59
+36087:ROCKLAND~NY:kr52;kn50;km50;kp4s
+36089:ST. LAWRENCE~NY:jr3b;jm39;jr2v;k12r;k73b;k33c;jv3d	jp31	jt2t	jm39	jv2s	jv2s	k02r	jm38	jt2u	jt2t	jm38
+36091:SARATOGA~NY:kl41;kh3u;kf3p;kf3n;km3m;kn3t;kn40
+36093:SCHENECTADY~NY:kf42;kh3u;kl41;kh43
+36095:SCHOHARIE~NY:kh49;kf4a;kb48;ka42;kf42;kh43
+36097:SCHUYLER~NY:jf4e;jh4d;jj4i;jf4j;jd4k;jc4g
+36099:SENECA~NY:jh4d;jf4e;jd4a;jc46;jg45;ji4c
+36101:STEUBEN~NY:j84q;j64q;j54i;j74f;j94f;jc4g;jd4k;jf4j;jg4o
+36103:SUFFOLK~NY:l153;lg4p;lc4v;ll4q;l356	la53	lg4r	lc51	lj4m	l357	li4q	lh4o	l556	le4u
+36105:SULLIVAN~NY:k84m;kc4i;kh4j;kg4m;kj4o;kf4t;ka4q
+36107:TIOGA~NY:jo4f;jp4e;jr4m;jq4m;jl4n;jk4i
+36109:TOMPKINS~NY:jk4i;jj4i;jh4d;ji4c;jn4b;jo4f
+36111:ULSTER~NY:ko4n;kj4o;kg4m;kh4j;kc4i;kg4e;kn4d;kn4e
+36113:WARREN~NY:kf3n;kc3h;ke3g;km3d;km3m
+36115:WASHINGTON~NY:km3m;km3d;kn3e;kq3l;kr3s;kn3t
+36117:WAYNE~NY:je3v;jg45;jc46;j746;j642
+36119:WESTCHESTER~NY:ku4q;ku51;kt53;kr53;kp4s
+36121:WYOMING~NY:ir4i;iq4c;j04b;j14g;j04g;j04i;it4i
+36123:YATES~NY:jd4a;jf4e;jc4g;j94f;j94b
+37001:ALAMANCE~NC:j08a;j489;j58g;j18h;j18g
+37003:ALEXANDER~NC:i88j;ic8h;ib8m;i88n
+37005:ALLEGHANY~NC:ic87;ic8a;i88c;i688
+37007:ANSON~NC:iv96;ip97;ip8v;is90;iv91
+37009:ASHE~NC:i88c;i58f;i18c;i189;i688
+37011:AVERY~NC:hu8f;hv8f;i18i;i18l;hv8l;hv8m;ht8j
+37013:BEAUFORT~NC:k48j;k38d;k88d;ka8c;kd8e;ka8g;kc8i;k58g;kc8k;k88l
+37015:BERTIE~NC:k889;jv87;k085;k184;k782
+37017:BLADEN~NC:jj91;jn96;jo99;jf99;jd93
+37019:BRUNSWICK~NC:jp99;jr99;jt9c;jt9h;jl9k;jk9i	ju9i	jm9j	ju9i	ju9h
+37021:BUNCOMBE~NC:hp8p;hr8q;ht8u;hs8v;hl91;hk8t;hi8s
+37023:BURKE~NC:i88n;i68r;i48s;i28s;hv8l;i18l
+37025:CABARRUS~NC:ih8r;io8q;il90
+37027:CALDWELL~NC:i18l;i18i;i48h;i88j;i88n
+37029:CAMDEN~NC:kh7v;kj81;ke80;ka7t;k97s;kc7r
+37031:CARTERET~NC:kg8u;k78v;k68v;k88t;kd8q;kj8o	kg8v	k990	kk8n	kj8p	kf8v	kj8p	kf8u	kk8o	kf8u
+37033:CASWELL~NC:j084;j484;j583;j589;j489;j08a
+37035:CATAWBA~NC:i68r;i88n;ib8m;ie8q
+37037:CHATHAM~NC:j58n;j28o;j18h;j58g;j98g;ja8f;ja8k;jb8l;ja8m
+37039:CHEROKEE~NC:h396;h896;h798;h49b;h29c;gv9c;gv98
+37041:CHOWAN~NC:k980;ka84;kc84;k986;k881
+37043:CLAY~NC:h59b;h49b;h798;hb9a
+37045:CLEVELAND~NC:ia92;i993;i493;i48s;i68r;i78u
+37047:COLUMBUS~NC:jk9i;jd9d;jf99;jo99;jp99
+37049:CRAVEN~NC:k68p;k08n;k18l;k48j;k88l;k88o;k68o;k98r;kd8q;k88t
+37051:CUMBERLAND~NC:jd93;jb91;ja8t;j98s;jg8q;jj91
+37053:CURRITUCK~NC:kf7r;kg7q;kl83;kh7v;kc7r;ke7r	ki7q;kk7v;ki7q	kh7q;kg7q;kh7q	kk7v	kj7u	kk7u	kj7u	kj7v	kj7v	kj7v	kj7v
+37055:DARE~NC:kl84;ko89;kl8b;kj8b	kp8j;ks8g;kq87;ks8h	kl80	kn85	kn84
+37057:DAVIDSON~NC:il8h;iq8g;iq8h;ir8p;ip8p;il8m
+37059:DAVIE~NC:il8h;il8m;ih8k;ig8g;ij8g
+37061:DUPLIN~NC:jp92;jn8q;jr8p;jt8s;ju8t;jv91
+37063:DURHAM~NC:jc8b;ja8f;j98g;j889;ja88
+37065:EDGECOMBE~NC:jv89;k08c;js8f;jp8c;jq87
+37067:FORSYTH~NC:ij8c;ip8b;iq8g;il8h;ij8g
+37069:FRANKLIN~NC:jm87;jj8e;jf8b;jf89;jh86
+37071:GASTON~NC:i78u;if8t;ie92;ia92
+37073:GATES~NC:k47t;k97s;ka7t;kb7v;k980;k881
+37075:GRAHAM~NC:h396;h492;h992;h895;h896
+37077:GRANVILLE~NC:jf8b;jc8b;ja88;ja86;ja84;j982;ja82;je82;jf89
+37079:GREENE~NC:js8g;k08k;jr8m;jq8i
+37081:GUILFORD~NC:iq8h;iq8g;ip8b;j08a;j18g
+37083:HALIFAX~NC:jv87;jv89;jq87;jm87;jm81;k085
+37085:HARNETT~NC:jh8p;jg8q;j98s;j88q;ja8m;jb8l;je8l
+37087:HAYWOOD~NC:hk8t;hl91;hj94;hf90;hd8t;hd8s;hh8q;hi8s
+37089:HENDERSON~NC:hs90;hr94;ho96;hl91;hs8v
+37091:HERTFORD~NC:k184;k07u;k47t;k881;k782
+37093:HOKE~NC:jb91;j794;j590;ja8t
+37095:HYDE~NC:kj8b;kl8b;ki8h;kd8h;kd8e;ka8c;ke8b	km8m
+37097:IREDELL~NC:ib8m;ic8h;ie8h;ig8g;ih8k;ih8r;ie8r;ie8q
+37099:JACKSON~NC:hj94;hi99;hh99;hd94;hf90
+37101:JOHNSTON~NC:jk8o;jh8p;je8l;jj8e;jl8g;jn8i
+37103:JONES~NC:k88t;k68v;ju8t;jt8s;k08n;k68p
+37105:LEE~NC:ja8m;j88q;j58n
+37107:LENOIR~NC:k08k;k18l;k08n;jt8s;jr8p;jr8m
+37109:LINCOLN~NC:if8t;i78u;i68r;ie8q;ie8r
+37111:MCDOWELL~NC:hv8l;i28s;ht8u;hr8q;ht8o;hv8m
+37113:MACON~NC:hd94;hh99;hb9a;h798;h896;h895
+37115:MADISON~NC:hi8s;hh8q;hi8n;hm8l;hn8m;hp8p
+37117:MARTIN~NC:k88d;k38d;k08c;jv89;jv87;k889
+37119:MECKLENBURG~NC:il90;ih94;ig93;ie92;if8t;ie8r;ih8r
+37121:MITCHELL~NC:ht8o;ho8k;hr8i;ht8j;hv8m
+37123:MONTGOMERY~NC:j28u;is90;ip8p;ir8p;iv8o
+37125:MOORE~NC:j590;j28u;iv8o;j28o;j58n;j88q;j98s;ja8t
+37127:NASH~NC:jl8g;jj8e;jm87;jq87;jp8c
+37129:NEW HANOVER~NC:k099;ju9g;jt9c;jr99	jv9e	k09a	jv9c	jv9b	jv9b	jv9c
+37131:NORTHAMPTON~NC:k085;jm81;jm80;jo80;ju7u;k07u;k184
+37133:ONSLOW~NC:k68v;k78v;k593;k390;k494;k296;jv91;ju8t	k593	k791	k792	k791
+37135:ORANGE~NC:j489;j589;j889;j98g;j58g
+37137:PAMLICO~NC:k88l;kc8k;ke8k;kb8n;ke8m;kc8p;k88o
+37139:PASQUOTANK~NC:kh82;ke82;kb7v;ka7t;ke80
+37141:PENDER~NC:jr99;jp99;jo99;jn96;jp92;jv91;k296;k099	k198;k296	k099	k099	k099	k198
+37143:PERQUIMANS~NC:kc84;ka84;k980;kb7v;ke82;kf83;kb82;ke84
+37145:PERSON~NC:j883;j982;ja84;ja86;ja88;j889;j589;j583
+37147:PITT~NC:k18l;k08k;js8g;js8f;k08c;k38d;k48j
+37149:POLK~NC:i193;ht94;hr94;hs90
+37151:RANDOLPH~NC:iq8h;j18g;j18h;j28o;iv8o;ir8p
+37153:RICHMOND~NC:iv91;is90;j28u;j590;j295;iv96
+37155:ROBESON~NC:j698;j795;j794;jb91;jd93;jf99;jd9d;j698
+37157:ROCKINGHAM~NC:j084;j08a;ip8b;io86;it85
+37159:ROWAN~NC:ip8p;io8q;ih8r;ih8k;il8m
+37161:RUTHERFORD~NC:ht8u;i28s;i48s;i493;i293;i193;hs90;hs8v
+37163:SAMPSON~NC:jn96;jj91;jg8q;jh8p;jk8o;jn8q;jp92
+37165:SCOTLAND~NC:j794;j795;j698;j295;j590
+37167:STANLY~NC:is90;ip8v;il90;io8q;ip8p
+37169:STOKES~NC:io86;ip8b;ij8c;ij86;io86
+37171:SURRY~NC:ij8c;id8d;ic8a;ic87;id87;ig87;ij86
+37173:SWAIN~NC:hd8t;hf90;hd94;h895;h992;h492;h890
+37175:TRANSYLVANIA~NC:hj94;hl91;ho96;hm97;hk98;hi99
+37177:TYRRELL~NC:kd87;ki85;kj8b;ke8b
+37179:UNION~NC:ip97;im97;ii98;ih94;il90;ip8v
+37181:VANCE~NC:jg81;jh86;jf89;je82
+37183:WAKE~NC:jj8e;je8l;jb8l;ja8k;ja8f;jc8b;jf8b
+37185:WARREN~NC:jh86;jg81;jk80;jm80;jm81;jm87
+37187:WASHINGTON~NC:kd87;ke8b;ka8c;k88d;k889
+37189:WATAUGA~NC:hv8f;i18c;i58f;i48h;i18i
+37191:WAYNE~NC:jq8i;jr8m;jr8p;jn8q;jk8o;jn8i
+37193:WILKES~NC:ic8h;i88j;i48h;i58f;i88c;ic8a;id8d;ie8h
+37195:WILSON~NC:jq8i;jn8i;jl8g;jp8c;js8f;js8g
+37197:YADKIN~NC:ij8g;ig8g;ie8h;id8d;ij8c
+37199:YANCEY~NC:hp8p;hn8m;ho8k;ht8o;hr8q
+38001:ADAMS~ND:9d34;9d36;9135;912u;922v;9d31
+38003:BARNES~ND:av2r;aq2r;aq2g;b02g;b32g;b32r
+38005:BENSON~ND:aj21;ap23;ap24;ag24;aa24;aa1q;ae1q;ah1q
+38007:BILLINGS~ND:922h;8v2h;8v2o;8q2n;8q2a;912b
+38009:BOTTINEAU~ND:a61e;a61n;a51n;9r1m;9n1m;9n1d
+38011:BOWMAN~ND:9135;8k34;8k2t;912u
+38013:BURKE~ND:9g1d;9g1h;9d1l;961l;961j;951c
+38015:BURLEIGH~ND:9v2d;a62d;a52q;9u2q;9r2j;9r2g
+38017:CASS~ND:b82r;b32r;b32g;b62g;bd2g;bd2i;be2q;be2r
+38019:CAVALIER~ND:b11f;b11o;as1o;ak1n;ak1f
+38021:DICKEY~ND:av32;av38;am38;ai38;ai31;au32
+38023:DIVIDE~ND:8o1i;8o1b;951c;961j
+38025:DUNN~ND:912b;9225;9725;9822;9b24;9c27;9d2i;922h
+38027:EDDY~ND:ap29;ag29;ag24;ap24;ap28
+38029:EMMONS~ND:a52q;a72q;a831;a737;a037;9v2u;9u2q
+38031:FOSTER~ND:ag29;ap29;ap2e;ag2e
+38033:GOLDEN VALLEY~ND:8q2a;8q2n;8l2p;8l2n;8m2a
+38035:GRAND FORKS~ND:bd28;b628;b128;b11u;ba1u;ba1v
+38037:GRANT~ND:9d34;9d31;9d2p;9d2n;9n2p;9m2u;9q30;9j35
+38039:GRIGGS~ND:aq2g;ap2e;ap29;ap28;b028;b02g
+38041:HETTINGER~ND:922v;932o;9d2p;9d31
+38043:KIDDER~ND:a62d;a72d;ad2e;ad2r;a72q;a52q
+38045:LAMOURE~ND:aq2r;av2r;au32;ai31;ai2r
+38047:LOGAN~ND:ai31;a831;a72q;ad2r;ai2r
+38049:MCHENRY~ND:9r1o;9r1m;a51n;a524;a023;9s23
+38051:MCINTOSH~ND:ai38;a937;a737;a831;ai31
+38053:MCKENZIE~ND:961s;991v;9822;9725;9225;912b;8q2a;8m2a;8m29;8n1u
+38055:MCLEAN~ND:9r2g;9o2e;9m28;9c27;9b24;9h22;9s23;a023;9v2d
+38057:MERCER~ND:9m28;9o2e;9h2e;9h2j;9d2i;9c27
+38059:MORTON~ND:9u2q;9v2u;9q30;9m2u;9n2p;9d2n;9d2i;9h2j;9r2j
+38061:MOUNTRAIL~ND:9822;991v;961s;961l;9d1l;9g1l;9h22;9b24
+38063:NELSON~ND:ap24;ap23;as1u;b11u;b128;b028;ap28
+38065:OLIVER~ND:9r2g;9r2j;9h2j;9h2e;9o2e
+38067:PEMBINA~ND:ba1o;b11o;b11f;b91f
+38069:PIERCE~ND:ae1n;ae1q;aa1q;aa24;a724;a524;a51n;a61n
+38071:RAMSEY~ND:aj21;ah1q;ai1q;ak1n;as1o;as1u;ap23
+38073:RANSOM~ND:av2r;b32r;b82r;b832;av32;au32
+38075:RENVILLE~ND:9g1d;9n1d;9n1m;9r1m;9r1o;9i1n;9i1i;9g1h
+38077:RICHLAND~ND:b82r;be2r;bg37;bh38;b838;b832
+38079:ROLETTE~ND:a61e;ae1f;ae1n;a61n
+38081:SARGENT~ND:av38;av32;b832;b838
+38083:SHERIDAN~ND:a62d;9v2d;a023;a524;a724;a72d
+38085:SIOUX~ND:9v2u;a037;9d36;9d34;9j35;9q30
+38087:SLOPE~ND:8k2t;8l2p;8q2n;8v2o;932o;922v;912u
+38089:STARK~ND:8v2o;8v2h;922h;9d2i;9d2n;9d2p;932o
+38091:STEELE~ND:b028;b128;b628;b62g;b32g;b02g
+38093:STUTSMAN~ND:ad2e;ag2e;ap2e;aq2g;aq2r;ai2r;ad2r
+38095:TOWNER~ND:ak1f;ak1n;ai1q;ah1q;ae1q;ae1n;ae1f
+38097:TRAILL~ND:b628;bd28;bd2b;bd2g;b62g
+38099:WALSH~ND:ba1u;b11u;as1u;as1o;b11o;ba1o
+38101:WARD~ND:9h22;9g1l;9d1l;9g1h;9i1i;9i1n;9r1o;9s23
+38103:WELLS~ND:a72d;a724;aa24;ag24;ag29;ag2e;ad2e
+38105:WILLIAMS~ND:961s;8n1u;8n1m;8o1i;961j;961l
+39001:ADAMS~OH:h176;h076;h06v;h36u;h56u;h676
+39003:ALLEN~OH:gp5u;gp61;gi61;gj5u;gp5s
+39005:ASHLAND~OH:hf5m;hg5n;hg5t;hf5v;he60;hc5o;hd5m
+39007:ASHTABULA~OH:hs55;i252;i254;i35a;ht5b;hs57
+39009:ATHENS~OH:hi6m;hj6i;hk6i;hn6j;hq6o;hp6o;hi6p
+39011:AUGLAIZE~OH:gi61;gp61;gp63;go64;gj67
+39013:BELMONT~OH:i46a;hu6a;hu69;hu65;i264;i564;i566
+39015:BROWN~OH:gt74;gr75;gr6r;gt6r;gt6v;h06v;h076
+39017:BUTLER~OH:gf6o;gf6n;gk6m;gl6m;gm6r;gg6s
+39019:CARROLL~OH:i15s;i15v;hs60;hr5s;hu5q
+39021:CHAMPAIGN~OH:h06c;gp6d;go6a;go68;gv68;gv6a
+39023:CLARK~OH:gp6g;gp6d;h06c;gu6h;gp6g
+39025:CLERMONT~OH:gn6s;gr6r;gr75;gp74;go73;gn70
+39027:CLINTON~OH:gv6l;h06o;gt6r;gr6r;gq6l
+39029:COLUMBIANA~OH:hu5q;hu5n;i55m;i65q;i45s;i15s
+39031:COSHOCTON~OH:hn61;ho65;hn66;hh67;hh65;hg61
+39033:CRAWFORD~OH:h65p;h85o;h85u;h75u;h35v;h35p
+39035:CUYAHOGA~OH:hl5h;hi5h;hg5d;hm5a;ho5b;ho5f
+39037:DARKE~OH:ge69;ge68;gj67;gj6a;gk6g;gj6g;ge6g;ge6f
+39039:DEFIANCE~OH:gb5k;gh5j;gk5o;gi5o;gc5n
+39041:DELAWARE~OH:h264;h563;h965;h966;h969;h469
+39043:ERIE~OH:hc5g;hc5i;h55j;h45h	h65d
+39045:FAIRFIELD~OH:he6c;hg6h;hb6j;h96f;ha6c
+39047:FAYETTE~OH:gu6i;h46i;h46l;h36o;h06o;gv6l
+39049:FRANKLIN~OH:h969;ha6c;h96f;h46g;h36a;h469
+39051:FULTON~OH:gn5d;gn5h;gh5i;gg5e;gh5e
+39053:GALLIA~OH:hk74;hk75;hf70;hg6s;hi6s;hl6t
+39055:GEAUGA~OH:hs57;ht5b;ht5e;ho5f;ho5b
+39057:GREENE~OH:gp6g;gu6h;gu6i;gv6l;gq6l;go6l
+39059:GUERNSEY~OH:hu69;ho6c;hn66;ho65;hs64;hu65
+39061:HAMILTON~OH:gn70;gk6v;gj70;gg70;gg6s;gm6r;gn6s
+39063:HANCOCK~OH:gp5u;gp5s;go5n;gu5n;gv5q;gu5t
+39065:HARDIN~OH:gp61;gp5u;gu5t;gv5v;h063;gu63;gp63
+39067:HARRISON~OH:i15v;i264;hu65;hs64;hs60
+39069:HENRY~OH:gk5o;gh5j;gh5i;gn5h;go5j;go5n
+39071:HIGHLAND~OH:h46r;h36u;h06v;gt6v;gt6r;h06o;h36o
+39073:HOCKING~OH:hi6m;hb6n;hb6l;hb6j;hg6h;hj6i
+39075:HOLMES~OH:hn5s;hn5t;hn61;hg61;hf5v;hg5t
+39077:HURON~OH:h65k;h55j;hc5i;hd5m;hc5o;h85o;h65p
+39079:JACKSON~OH:hg6s;hf70;he70;hc6v;hb6r;hc6q
+39081:JEFFERSON~OH:i45s;i55v;i563;i564;i264;i15v;i15s
+39083:KNOX~OH:hh65;h966;h965;ha61;he60;hf5v;hg61
+39085:LAKE~OH:hs55;hs57;ho5b;hm5a
+39087:LAWRENCE~OH:hh78;hg78;hf77;hc76;he70;hf70;hk75
+39089:LICKING~OH:hh6c;he6c;ha6c;h969;h966;hh65;hh67
+39091:LOGAN~OH:go68;go64;gp63;gu63;gv68
+39093:LORAIN~OH:hc5i;hc5g;hg5d;hi5h;hf5m;hd5m
+39095:LUCAS~OH:h05e;gt5e;go5j;gn5h;gn5d;go5d;gs5c
+39097:MADISON~OH:gu6i;gu6h;h06c;gv6a;h36a;h46g;h46i
+39099:MAHONING~OH:hu5i;i45h;i55m;hu5n;ht5l
+39101:MARION~OH:h75u;h563;h264;h063;gv5v;h35v
+39103:MEDINA~OH:hi5h;hl5h;hl5m;hg5n;hf5m
+39105:MEIGS~OH:hi6s;hi6p;hp6o;hq6q;ho6u;hl6t
+39107:MERCER~OH:gd64;gd61;gi61;gj67;ge68
+39109:MIAMI~OH:gk6g;gj6a;go6a;gp6d;gp6g
+39111:MONROE~OH:i36f;i26g;hu6f;hu6a;i46a;i46c
+39113:MONTGOMERY~OH:gl6m;gk6m;gj6g;gk6g;gp6g;go6l
+39115:MORGAN~OH:hk6i;hj6e;hp6d;hq6g;hn6j
+39117:MORROW~OH:h563;h75u;h85u;ha61;h965
+39119:MUSKINGUM~OH:hj6e;hh6c;hh67;hn66;ho6c;hp6d
+39121:NOBLE~OH:hq6g;hp6d;ho6c;hu69;hu6a;hu6f
+39123:OTTAWA~OH:h45f;h15g;h75e;h25g;gt5g;gt5e;h05e	h55c	h55b	h55b	h45c	h45c
+39125:PAULDING~OH:gi5s;gc5s;gc5n;gi5o
+39127:PERRY~OH:hh6c;hj6e;hk6i;hj6i;hg6h;he6c
+39129:PICKAWAY~OH:h46l;h46i;h46g;h96f;hb6j;hb6l
+39131:PIKE~OH:hc6v;h56u;h36u;h46r;hb6r
+39133:PORTAGE~OH:hu5i;ht5l;hp5m;ho5f;ht5e
+39135:PREBLE~OH:gk6m;gf6n;gf6k;ge6g;gj6g
+39137:PUTNAM~OH:gp5s;gj5u;gi5s;gi5o;gk5o;go5n
+39139:RICHLAND~OH:he60;ha61;h85u;h85o;hc5o
+39141:ROSS~OH:hb6r;h46r;h36o;h46l;hb6l;hb6n;hc6q
+39143:SANDUSKY~OH:gt5g;h25g;h45h;h55j;h65k;gu5l
+39145:SCIOTO~OH:h973;h676;h56u;hc6v;he70;hc76
+39147:SENECA~OH:h65k;h65p;h35p;gv5q;gu5n;gu5l
+39149:SHELBY~OH:go64;go68;go6a;gj6a;gj67
+39151:STARK~OH:ht5l;hu5n;hu5q;hr5s;hn5t;hn5s;hm5o;hp5m
+39153:SUMMIT~OH:hl5h;ho5f;hp5m;hm5o;hl5m
+39155:TRUMBULL~OH:hu5i;ht5e;ht5b;i35a;i35b;i45h
+39157:TUSCARAWAS~OH:hs60;hs64;ho65;hn61;hn5t;hr5s
+39159:UNION~OH:h264;h469;h36a;gv6a;gv68;gu63;h063
+39161:VAN WERT~OH:gc5s;gi5s;gj5u;gi61;gd61;gc5t
+39163:VINTON~OH:hc6q;hb6n;hi6m;hi6p;hi6s;hg6s
+39165:WARREN~OH:gl6m;go6l;gq6l;gr6r;gn6s;gm6r
+39167:WASHINGTON~OH:hu6k;hq6o;hn6j;hq6g;hu6f;i26g;i16i
+39169:WAYNE~OH:hl5m;hm5o;hn5s;hg5t;hg5n
+39171:WILLIAMS~OH:gb5k;gb5i;gb5f;gg5e;gh5i;gh5j
+39173:WOOD~OH:gt5e;gt5g;gu5l;gu5n;go5n;go5j
+39175:WYANDOT~OH:gu5t;gv5q;h35p;h35v;gv5v
+40001:ADAIR~OK:cd98;cd9a;c89a;c890;cc90;cc91
+40003:ALFALFA~OK:aj8q;ak8g;am8g;aq8g;aq8o;ap8q
+40005:ATOKA~OK:bha6;bha1;bla1;bm9s;bs9u;bqa6;bna6
+40007:BEAVER~OK:9v8n;9v8p;9n8o;9h8o;9i8f;9m8f;9u8f;9v8f
+40009:BECKHAM~OK:a79j;a69j;9v9k;9u9k;9u9i;9u9d;a79c;a79d
+40011:BLAINE~OK:ai96;ai90;ao90;ao98;am9b;ai9b
+40013:BRYAN~OK:bfa7;bha6;bna6;brac;bpac;biae;bfab
+40015:CADDO~OK:am9f;ap9f;ap9p;ah9o;ai9k;ai9d;ai9b;am9b
+40017:CANADIAN~OK:ap9f;am9f;am9b;ao98;av98;av9f;av9g
+40019:CARTER~OK:b49v;b4a2;baa3;baa6;b9a8;b0a8;b0a4;b19v
+40021:CHEROKEE~OK:c392;c590;c890;c89a;c49a;c297
+40023:CHOCTAW~OK:c1ab;brac;bna6;bqa6;c4a6;c4aa
+40025:CIMARRON~OK:938e;928n;908n;8k8m;8l8d;928e
+40027:CLEVELAND~OK:b79o;b49l;av9g;av9f;b79f
+40029:COAL~OK:bla1;bha1;bga0;bh9r;bm9r;bm9s
+40031:COMANCHE~OK:ao9v;aha1;ae9t;ae9o;ah9o;ap9p;ap9s
+40033:COTTON~OK:ao9v;aoa3;aoa6;aka7;aha6;aha1
+40035:CRAIG~OK:c48h;c58h;c58n;c58q;c18q;bv8o;c08h
+40037:CREEK~OK:be9a;be95;be90;bj90;bn92;bn96;bl96;bl9a
+40039:CUSTER~OK:a796;ai96;ai9b;ai9d;a79d;a79c
+40041:DELAWARE~OK:cb8n;cb8q;cc90;c890;c590;c58q;c58n
+40043:DEWEY~OK:a792;a78v;ad90;ai90;ai96;a796
+40045:ELLIS~OK:a192;9u94;9u91;9v8p;9v8n;a48n;a48v;a78v;a792;a495
+40047:GARFIELD~OK:b38o;b390;av90;ap90;ap8q;aq8o
+40049:GARVIN~OK:b49v;b19v;av9s;av9p;ba9p;ba9t
+40051:GRADY~OK:av9g;av9p;av9s;ap9s;ap9p;ap9f
+40053:GRANT~OK:b38o;aq8o;aq8g;au8g;b38g
+40055:GREER~OK:a69j;a89p;a29q;9v9k
+40057:HARMON~OK:9u9k;9v9k;a29q;a29u;9v9u;9t9t;9t9q
+40059:HARPER~OK:a98j;a98n;a48n;9v8n;9v8f;a68g;a78g
+40061:HASKELL~OK:c89g;c79l;c19l;bv9h;c19h;c59e
+40063:HUGHES~OK:bm9r;bh9r;bg9o;bh9h;bo9h;bn9j
+40065:JACKSON~OK:a8a2;a5a1;9v9u;a29u;a29q;a89p;aa9s
+40067:JEFFERSON~OK:aoa6;aoa3;b0a4;b0a8;b0ab;aqab
+40069:JOHNSTON~OK:bfa7;baa6;baa3;bba0;bga0;bha1;bha6
+40071:KAY~OK:b78g;bd8h;bd8l;b88o;b38o;b38g
+40073:KINGFISHER~OK:ap90;av90;av98;ao98;ao90
+40075:KIOWA~OK:a89p;a69j;a79j;ai9k;ah9o;ae9o;ae9t;aa9s
+40077:LATIMER~OK:c79l;c59s;bu9s;bu9m;c19l
+40079:LE FLORE~OK:ce9f;ce9n;ce9r;ce9v;c7a0;c59s;c79l;c89g
+40081:LINCOLN~OK:b799;b794;be95;be9a;be9e;b79d
+40083:LOGAN~OK:b794;b799;av98;av90;b390;b490;b494
+40085:LOVE~OK:b2ab;b0ab;b0a8;b9a8;baaa;b9aa;b7ae;b6ab
+40087:MCCLAIN~OK:b79o;ba9n;ba9p;av9p;av9g;b49l
+40089:MCCURTAIN~OK:c4aa;c4a6;c7a0;ce9v;cea5;ceaa;cdag;caaf
+40091:MCINTOSH~OK:bn9j;bo9h;bo9f;br9c;c19c;c19h;bv9h
+40093:MAJOR~OK:ai90;ad90;ad8p;aj8q;ap8q;ap90;ao90
+40095:MARSHALL~OK:bfab;baaa;b9a8;baa6;bfa7
+40097:MAYES~OK:c392;bv92;c18q;c58q;c590
+40099:MURRAY~OK:ba9t;bba0;baa3;b4a2;b49v
+40101:MUSKOGEE~OK:c19h;c19c;br9c;br96;c297;c49a;c59e
+40103:NOBLE~OK:b390;b38o;b88o;bb8p;b98q;ba8v;b490
+40105:NOWATA~OK:bu8h;c08h;bv8o;bq8o;bq8h
+40107:OKFUSKEE~OK:bo9h;bh9h;bh9d;be9f;be9e;be9a;bl9a;bo9f
+40109:OKLAHOMA~OK:b799;b79d;b79f;av9f;av98
+40111:OKMULGEE~OK:bo9f;bl9a;bl96;bn96;bq96;br96;br9c
+40113:OSAGE~OK:b88o;bd8l;bd8h;bg8h;bn8h;bn8r;bn90;bj90;bd8p;b98q;bb8p
+40115:OTTAWA~OK:c58n;c58h;cb8g;cb8l;cb8n
+40117:PAWNEE~OK:bj90;be90;ba8v;b98q;bd8p
+40119:PAYNE~OK:b494;b490;ba8v;be90;be95;b794
+40121:PITTSBURG~OK:bv9h;c19l;bu9m;bu9s;bs9u;bm9s;bm9r;bn9j
+40123:PONTOTOC~OK:bga0;bba0;ba9t;ba9p;ba9n;bc9o;bg9o;bh9r
+40125:POTTAWATOMIE~OK:be9e;be9f;bc9f;bc9o;ba9n;b79o;b79f;b79d
+40127:PUSHMATAHA~OK:bqa6;bs9u;bu9s;c59s;c7a0;c4a6
+40129:ROGER MILLS~OK:9u9d;9u99;9u94;a192;a495;a792;a796;a79c
+40131:ROGERS~OK:br90;bq8r;bq8o;bv8o;c18q;bv92
+40133:SEMINOLE~OK:bh9d;bh9h;bg9o;bc9o;bc9f;be9f
+40135:SEQUOYAH~OK:c59e;c49a;c89a;cd9a;ce9f;c89g
+40137:STEPHENS~OK:ao9v;ap9s;av9s;b19v;b0a4;aoa3
+40139:TEXAS~OK:928n;938e;998e;9g8e;9i8f;9h8o;9f8o;988n
+40141:TILLMAN~OK:aa9s;ae9t;aha1;aha6;aca5;a8a2
+40143:TULSA~OK:bn92;bj90;bn90;bn8r;bq8r;br90;bq96;bn96
+40145:WAGONER~OK:c392;c297;br96;bq96;br90;bv92
+40147:WASHINGTON~OK:bq8o;bq8r;bn8r;bn8h;bo8h;bq8h
+40149:WASHITA~OK:a79d;ai9d;ai9k;a79j
+40151:WOODS~OK:a98j;a78g;ad8g;ak8g;aj8q;ad8p
+40153:WOODWARD~OK:ad8p;ad90;a78v;a48v;a48n;a98n;a98j
+41001:BAKER~OR:2v35;2s34;302u;2u2s;312s;322o;3e2p;3k2q;3i2u;3c37;3332
+41003:BENTON~OR:102a;152b;122j;0r2h
+41005:CLACKAMAS~OR:1b23;1b22;1e20;1p23;1p27;1n2e;1e2a
+41007:CLATSOP~OR:181o;111l;121d;171e;191f;1a1h	131c;121c	131d
+41009:COLUMBIA~OR:1a1h;1b1h;1c1h;1f1k;1f1o;1f1r;1d1q;181o
+41011:COOS~OR:0f3c;0f37;0c36;0i2r;0n2t;0n30;0j3c
+41013:CROOK~OR:2839;1s31;1s2p;262o;262q;2e2v;2c36
+41015:CURRY~OR:0k3c;0e3i;0h3m;0f3q;0a3o;0a38;0c36;0f37;0f3c;0j3c
+41017:DESCHUTES~OR:1j2p;1j2m;1s2p;1s31;2839;283b;1m36;1e34
+41019:DOUGLAS~OR:0r2o;112s;1031;1b36;1c3a;173e;0q3f;0k3c;0j3c;0n30;0n2t;0i2r;0k2n
+41021:GILLIAM~OR:2828;2b27;2822;2g23;2e2d;2g2h;272f;272e
+41023:GRANT~OR:2h2j;2n2k;2v2m;322o;312s;2u2s;302u;2s34;2v35;2u39;2c36;2e2v
+41025:HARNEY~OR:284a;2b3t;243r;283b;2839;2c36;2u39;2m4e
+41027:HOOD RIVER~OR:1o1v;1u1v;1u20;1s28;1p27;1p23
+41029:JACKSON~OR:0n3s;0q3f;173e;1240
+41031:JEFFERSON~OR:1n2f;272j;262o;1s2p;1j2m;1l2h
+41033:JOSEPHINE~OR:0h3m;0e3i;0k3c;0q3f;0n3s;0j3r;0f3q
+41035:KLAMATH~OR:1e34;1m36;1i3m;1o3n;1k45;1d43;1240;173e;1c3a;1b36
+41037:LAKE~OR:284a;1v48;1k45;1o3n;1i3m;1m36;283b;243r;2b3t
+41039:LANE~OR:1e34;1b36;1031;112s;0r2o;0k2n;0n2g;0r2h;122j;1j2p
+41041:LINCOLN~OR:0r2h;0n2g;0s22;1023;102a
+41043:LINN~OR:122j;152b;1l2h;1j2m;1j2p
+41045:MALHEUR~OR:3f3b;3d3f;3c3j;354i;2m4e;2u39;2v35;3332;3c37
+41047:MARION~OR:1825;1b23;1e2a;1n2e;1n2f;1l2h;152b
+41049:MORROW~OR:2e2d;2g23;2i23;2o23;2m28;2p2b;2n2k;2h2j;2g2h
+41051:MULTNOMAH~OR:1d1q;1f1r;1k20;1o1v;1p23;1e20
+41053:POLK~OR:102a;1023;1825;152b
+41055:SHERMAN~OR:272e;212a;2328;2428;2423;2822;2b27;2828
+41057:TILLAMOOK~OR:1023;0s22;111l;181o;161p;181r;151t;1421;1020;1023
+41059:UMATILLA~OR:2v2m;2n2k;2p2b;2m28;2o23;2t23;3926;3928;362f;2u2f
+41061:UNION~OR:3928;3c29;3b2i;3e2p;322o;2v2m;2u2f;362f
+41063:WALLOWA~OR:3n2c;3q2h;3m2n;3k2q;3e2p;3b2i;3c29;3928;3926;3e27;3f27;3m29
+41065:WASCO~OR:272e;272f;272j;1n2f;1n2e;1p27;1s28;1u20;2423;2428;2328;212a
+41067:WASHINGTON~OR:1b22;151t;181r;161p;181o;1d1q;1e20
+41069:WHEELER~OR:2e2v;262q;262o;272j;272f;2g2h;2h2j
+41071:YAMHILL~OR:1b22;1b23;1825;1023;1020;1421;151t
+42001:ADAMS~PA:jn63;jk63;jh64;jg60;jk5s
+42003:ALLEGHENY~PA:i85t;ib5p;ih5o;ig61;ib5s;ic5s
+42005:ARMSTRONG~PA:ih5i;im5g;im5i;ik5q;ih5o;if5f
+42007:BEAVER~PA:i85t;i65t;i65q;i55m;ia5m;ib5p
+42009:BEDFORD~PA:j566;iv67;j05t;j05s;j55r;j75t
+42011:BERKS~PA:k75l;k55o;k05l;js5j;k35e;k85h
+42013:BLAIR~PA:j25k;j25j;j55j;j55r;j05s
+42015:BRADFORD~PA:jl4n;jq4m;js4s;jr4v;jj4v;ji50;jg4o
+42017:BUCKS~PA:kg5l;k95h;ka5f;kc5d;kf5g;kg5h;kk5k;kj5l;kh5n
+42019:BUTLER~PA:ib5p;ia5m;ia5h;ib5f;if5f;ih5o
+42021:CAMBRIA~PA:ir5r;is5l;j25k;j05s;j05t;iq5u
+42023:CAMERON~PA:j153;j455;j45a;j25a;iu53
+42025:CARBON~PA:k455;k85a;k65b;k45c;k05a
+42027:CENTRE~PA:jc5d;jh5a;jf5f;jb5i;j55j;j25j;j55b;j659
+42029:CHESTER~PA:k55o;k75l;kc5n;ka5s;k85t;k85u;k75v;k360
+42031:CLARION~PA:ih5i;if5f;ih5a;il5a;im5g
+42033:CLEARFIELD~PA:j25j;j25k;is5l;is5h;is5c;j25a;j45a;j55b
+42035:CLINTON~PA:jh5a;jc5d;j659;j55b;j45a;j455;j954
+42037:COLUMBIA~PA:jt5a;js5d;jq5c;jn57;jp54;jr53
+42039:CRAWFORD~PA:ie52;if56;ia59;i35b;i35a;i254
+42041:CUMBERLAND~PA:jg60;jf5u;je5s;jm5n;jn5o;jn5p;jk5s
+42043:DAUPHIN~PA:jl5i;jn5h;jo5g;jr5i;jp5k;jr5p;jq5q;jn5p;jn5o;jm5n
+42045:DELAWARE~PA:kc5n;kd5p;kf5r;kd5r;kc5s;ka5s
+42047:ELK~PA:im5a;in54;iu53;j25a;is5c
+42049:ERIE~PA:ie52;i254;i252;ib4q;ic4v;ie4v
+42051:FAYETTE~PA:in69;im69;ij6a;ig6a;if65;ig62;io63
+42053:FOREST~PA:in54;im5a;il5a;ih5a;ig56
+42055:FRANKLIN~PA:jg60;jh64;j966;ja61;jb5v;jc5q;jd5q;je5s;jf5u
+42057:FULTON~PA:j75t;jb5v;ja61;j966;j566
+42059:GREENE~PA:if65;ig6a;ia6b;i86c;i867
+42061:HUNTINGDON~PA:jc5q;jb5v;j75t;j55r;j55j;jb5i;j95o;jb5o
+42063:INDIANA~PA:is5l;ir5r;ik5q;im5i;is5h
+42065:JEFFERSON~PA:is5c;is5h;im5i;im5g;il5a;im5a
+42067:JUNIATA~PA:jl5h;jl5i;jd5q;jc5q;jb5o;jg5h
+42069:LACKAWANNA~PA:k150;k14r;k54r;k652;k554
+42071:LANCASTER~PA:k05l;k55o;k360;k260;k160;jq5q;jr5p
+42073:LAWRENCE~PA:i55m;i45h;ia5h;ia5m
+42075:LEBANON~PA:k05l;jr5p;jp5k;jr5i;js5j
+42077:LEHIGH~PA:k85h;k35e;k45c;k65b;ka5f;k95h
+42079:LUZERNE~PA:k455;k05a;jt5a;jr53;jr52;k150;k554
+42081:LYCOMING~PA:j954;j952;ji50;jj4v;jp54;jn57;jm57;jk58;jh5a
+42083:MC KEAN~PA:iv4s;j04s;j153;iu53;in54;in4t
+42085:MERCER~PA:ia59;ib5f;ia5h;i45h;i35b
+42087:MIFFLIN~PA:jf5f;jg5h;jb5o;j95o;jb5i
+42089:MONROE~PA:k455;k554;k652;k752;kd53;kc56;k85a
+42091:MONTGOMERY~PA:k75l;k85h;k95h;kg5l;kd5p;kc5n
+42093:MONTOUR~PA:jn57;jq5c;jm5b;jm57
+42095:NORTHAMPTON~PA:kc56;kc5d;ka5f;k65b;k85a
+42097:NORTHUMBERLAND~PA:js5d;jo5g;jn5h;jl5i;jl5h;jm5d;jk59;jk58;jm57;jm5b;jq5c
+42099:PERRY~PA:jm5n;je5s;jd5q;jl5i
+42101:PHILADELPHIA~PA:kd5p;kg5l;kh5n;kg5o;kf5q;kf5r
+42103:PIKE~PA:kf4t;kg4u;kd53;k752;ka4q
+42105:POTTER~PA:j952;j954;j455;j153;j04s;j64q;j84q
+42107:SCHUYLKILL~PA:k45c;k35e;js5j;jr5i;jo5g;js5d;jt5a;k05a
+42109:SNYDER~PA:jg5h;jf5f;jm5d;jl5h
+42111:SOMERSET~PA:iq5u;j05t;iv67;iu68;in69;io63
+42113:SULLIVAN~PA:jr4v;jr52;jr53;jp54;jj4v
+42115:SUSQUEHANNA~PA:k54r;k14r;js4s;jq4m;jr4m;k34k
+42117:TIOGA~PA:jg4o;ji50;j952;j84q
+42119:UNION~PA:jf5f;jh5a;jk58;jk59;jm5d
+42121:VENANGO~PA:if56;ig56;ih5a;if5f;ib5f;ia59
+42123:WARREN~PA:il4u;in4t;in54;ig56;if56;ie52;ie4v
+42125:WASHINGTON~PA:if65;i867;i866;i763;i65v;i65t;i85t;ig61;ig62
+42127:WAYNE~PA:ka4q;k752;k652;k54r;k34k;k44k;k84m
+42129:WESTMORELAND~PA:io63;ig62;ig61;ih5o;ik5q;ir5r;iq5u
+42131:WYOMING~PA:js4s;k14r;k150;jr52;jr4v
+42133:YORK~PA:k160;jt61;jq62;jn63;jk5s;jn5p;jq5q
+44001:BRISTOL~RI:lq4b;lr4b	lp4b	lp4b;lq4b
+44003:KENT~RI:lo4d;lk4g;lk4f;lj4d;lo4b
+44005:NEWPORT~RI:lr4c;ls4c;lt4f	lr4e	lp4f	lq4e	lq4f	lr4h	lq4d	lp4d
+44007:PROVIDENCE~RI:lo4b;lj4d;li48;lm47;ln47;lp4b
+44009:WASHINGTON~RI:lk4l;ll4j;lk4g;lo4d;lp4j	lo4m
+45001:ABBEVILLE~SC:ho9n;ht9h;hv9j;hu9p;hr9r
+45003:AIKEN~SC:i4a2;i99s;ia9r;ig9u;iea2;i9a8;i7a7
+45005:ALLENDALE~SC:ijaa;ifag;icaa;ibaa;iha8
+45007:ANDERSON~SC:hk9j;hm9f;hq9b;ht9h;ho9n;hn9m
+45009:BAMBERG~SC:ina6;ijaa;iha8;iga2
+45011:BARNWELL~SC:iga2;iha8;ibaa;i9a8;iea2
+45013:BEAUFORT~SC:iraj;iram;ipai;itaj;isan	ipar;imao;ioal	ioaj;inag;ioaf;itai	iqap	ital	iuak	isaj	isaj	iqan	ipal;ioak	ipal	ipam	ipal
+45015:BERKELEY~SC:j7a1;jba2;j5ab;j1a7;ita4;iva0;j09v
+45017:CALHOUN~SC:iq9u;ioa0;ii9t;ii9q;io9r;ip9t
+45019:CHARLESTON~SC:j1a7;j5ab;j5ad;j2af;j4af;j0ae;j0ai;ivai;iuab;j1ab	jba2;jda3;j5ab	j8aa	j9a8	jca4	j9a8	j5ae	j5ad	j7ab	j8aa	j6ab	jca5	jca5	jca5	jca4	j5ab	jca5
+45021:CHEROKEE~SC:i993;i999;i598;i293;i493
+45023:CHESTER~SC:i999;ih98;ii9d;ia9e
+45025:CHESTERFIELD~SC:ir9f;io9b;im97;ip97;iv96;j19b
+45027:CLARENDON~SC:ip9t;j19m;j29n;j09v;iva0;iq9u
+45029:COLLETON~SC:ita8;iuab;ivai;itai;ioaf;ijaa;ina6	j0ai;ivai
+45031:DARLINGTON~SC:iv9k;ir9f;j19b;j49e
+45033:DILLON~SC:j69f;j59e;j698;jd9d;jc9e
+45035:DORCHESTER~SC:j1ab;iuab;ita8;ina6;ita4;j1a7
+45037:EDGEFIELD~SC:i39r;i39q;i99s;i4a2;i3a2
+45039:FAIRFIELD~SC:ic9k;ia9f;ia9e;ii9d;ii9f;ij9i
+45041:FLORENCE~SC:j09k;iv9k;j49e;j59e;j69f;ja9n;j29n;j19m
+45043:GEORGETOWN~SC:jd9o;jg9q;je9v;je9s;jd9u;jda3;jba2;j7a1;jb9n	jea0
+45045:GREENVILLE~SC:hq9b;ho97;hm97;ho96;hr94;ht94;hv9b;ht9h
+45047:GREENWOOD~SC:i39q;i39r;hu9p;hv9j;i49m;i59n
+45049:HAMPTON~SC:ifag;ijaa;ioaf;inag;ilaf;iiaj;igaj
+45051:HORRY~SC:jc9e;jd9d;jk9i;jl9k;jg9q;jd9o;ja9k
+45053:JASPER~SC:imao;ipar;ikap;iiaj;ilaf;inag;ioaj;ioak;ipal;ioal
+45055:KERSHAW~SC:ip9j;in9l;ij9i;ii9f;io9b;ir9f
+45057:LANCASTER~SC:im97;io9b;ii9f;ii9d;ih98;ig93;ih94;ii98
+45059:LAURENS~SC:ht9h;hv9b;i49e;i79f;i49m;hv9j
+45061:LEE~SC:iv9k;j09k;iu9m;ip9j;ir9f
+45063:LEXINGTON~SC:ic9l;ii9q;ii9t;ig9u;ia9r;ib9n
+45065:MCCORMICK~SC:hu9p;i39r;i3a2;i1a0;hr9s;hr9r
+45067:MARION~SC:j69f;jc9e;ja9k;jd9o;jb9n;ja9n
+45069:MARLBORO~SC:iv96;j295;j698;j59e;j49e;j19b
+45071:NEWBERRY~SC:i49m;i79f;ia9f;ic9k;ic9l;ib9n;i59n
+45073:OCONEE~SC:hm9f;hk9j;hj9j;hi9i;he9g;he9f;hh99;hi99;hk98
+45075:ORANGEBURG~SC:iea2;ig9u;ii9t;ioa0;iq9u;iva0;ita4;ina6;iga2
+45077:PICKENS~SC:hq9b;hm9f;hk98;hm97;ho97
+45079:RICHLAND~SC:io9r;ii9q;ic9l;ic9k;ij9i;in9l
+45081:SALUDA~SC:i59n;ib9n;ia9r;i99s;i39q
+45083:SPARTANBURG~SC:i193;i293;i598;i49e;hv9b;ht94
+45085:SUMTER~SC:iu9m;j09k;j19m;ip9t;io9r;in9l;ip9j
+45087:UNION~SC:i79f;i49e;i598;i999;ia9e;ia9f
+45089:WILLIAMSBURG~SC:ja9n;jb9n;j7a1;j09v;j29n
+45091:YORK~SC:ig93;ih98;i999;i993;ia92;ie92
+46003:AURORA~SD:ak4d;aq4d;aq4f;aq4m;al4l;ak4l
+46005:BEADLE~SD:b049;aq48;al48;al40;au40;b042
+46007:BENNETT~SD:994l;9k4m;9k4t;994t
+46009:BON HOMME~SD:at4s;b24s;b252;as52
+46011:BROOKINGS~SD:b942;bc42;bi42;bi49;bc49;b949
+46013:BROWN~SD:av38;av3f;av3l;al3l;am3e;am38
+46015:BRULE~SD:ab4i;ad4d;ai4d;ak4d;ak4l;ad4l
+46017:BUFFALO~SD:aa48;ad48;ai48;ai4d;ad4d
+46019:BUTTE~SD:8i3t;8i3l;8j3h;903i;903m;8v3u;8o3t
+46021:CAMPBELL~SD:a037;a737;a937;a93e;a03d;a23b
+46023:CHARLES MIX~SD:al4o;as4r;at4s;as52;ap51;an4v;al4t;ad4l;ak4l;al4l
+46025:CLARK~SD:b53n;b53t;b542;b042;au40;av3n
+46027:CLAY~SD:bd4u;bd55;ba54;b853;b84u;bc4u
+46029:CODINGTON~SD:b53n;b83n;bc3n;bc3q;bc3t;b53t
+46031:CORSON~SD:a03d;a13g;9j3f;9d3e;9d36;a037;a23b
+46033:CUSTER~SD:8g4i;8g4h;8h4b;924c;904f;8u4j
+46035:DAVISON~SD:as4m;aq4m;aq4f;au4f;au4m
+46037:DAY~SD:b83k;b83n;b53n;av3n;av3l;av3f;b83f
+46039:DEUEL~SD:bi3t;bi41;bi42;bc42;bc3t;bc3q;bi3q
+46041:DEWEY~SD:9s3s;9n3t;9n3o;9i3o;9j3f;a13g;a23k;a03q
+46043:DOUGLAS~SD:as4m;as4r;al4o;al4l;aq4m
+46045:EDMUNDS~SD:am3e;al3l;ab3k;a93k;a93e
+46047:FALL RIVER~SD:8u4j;8t4s;8m4r;8f4r;8g4i
+46049:FAULK~SD:ae3r;ab3r;ab3k;al3l;al3r
+46051:GRANT~SD:b83k;bi3k;bi3l;bi3q;bc3q;bc3n;b83n
+46053:GREGORY~SD:al4t;an4v;ad4v;aa4u;aa4l;ad4l
+46055:HAAKON~SD:9n3t;9m47;9n48;9n4b;9b4a;9c40
+46057:HAMLIN~SD:b542;b53t;bc3t;bc42;b942
+46059:HAND~SD:al3r;al40;al48;ai48;ad48;ae3r
+46061:HANSON~SD:b34f;b34m;au4m;au4f;b04f
+46063:HARDING~SD:8j3h;8k35;8k34;9135;903i
+46065:HUGHES~SD:9u41;a941;a948;a548
+46067:HUTCHINSON~SD:b54m;b54s;b24s;at4s;as4r;as4m;au4m;b34m
+46069:HYDE~SD:ad48;aa48;a948;a941;a93r;ab3r;ae3r
+46071:JACKSON~SD:9b4a;9n4b;9n4e;9l4e;9k4m;994l;994f
+46073:JERAULD~SD:aq48;aq4d;ak4d;ai4d;ai48;al48
+46075:JONES~SD:a048;a04g;9n4e;9n4b;9n48
+46077:KINGSBURY~SD:b949;b649;b049;b042;b542;b942
+46079:LAKE~SD:b94f;b64f;b649;b949;bc49;bc4f
+46081:LAWRENCE~SD:8o3t;8p46;8h45;8h44;8i3t
+46083:LINCOLN~SD:bc4m;bg4m;bg4q;bi4u;bd4u;bc4u
+46085:LYMAN~SD:ad4d;ab4i;ad4l;aa4l;a94g;a14h;a04g;a048;a548;a948;aa48
+46087:MCCOOK~SD:b54m;b34m;b34f;b64f;b94f;b94m
+46089:MCPHERSON~SD:ai38;am38;am3e;a93e;a937
+46091:MARSHALL~SD:b83f;av3f;av38;b838
+46093:MEADE~SD:9c40;9842;9647;8p46;8o3t;8v3u;903m;9c3n
+46095:MELLETTE~SD:a04g;a14h;a14n;9k4m;9l4e;9n4e
+46097:MINER~SD:b34f;b04f;b049;b649;b64f
+46099:MINNEHAHA~SD:b94f;bc4f;bi4f;bi4m;bg4m;bc4m;b94m
+46101:MOODY~SD:bi49;bi4f;bc4f;bc49
+46103:PENNINGTON~SD:9c40;9b4a;994f;904f;924c;8h4b;8h45;8p46;9647;9842
+46105:PERKINS~SD:903m;903i;9135;9d36;9d3e;9c3n
+46107:POTTER~SD:a93r;a03q;a23k;a93k;ab3k;ab3r
+46109:ROBERTS~SD:bd3f;bi3k;b83k;b83f;b838;bh38
+46111:SANBORN~SD:b04f;au4f;aq4f;aq4d;aq48;b049
+46113:SHANNON~SD:994t;904s;8t4s;8u4j;904f;994f;994l
+46115:SPINK~SD:al40;al3r;al3l;av3l;av3n;au40
+46117:STANLEY~SD:9n3t;9s3s;9u41;a548;a048;9n48;9m47
+46119:SULLY~SD:9s3s;a03q;a93r;a941;9u41
+46121:TODD~SD:9k4t;9k4m;a14n;a14u
+46123:TRIPP~SD:a94g;aa4l;aa4u;a14u;a14n;a14h
+46125:TURNER~SD:bc4u;b84u;b54s;b54m;b94m;bc4m
+46127:UNION~SD:bh58;bi59;bf58;bd55;bd4u;bi4u;bg51;bf54
+46129:WALWORTH~SD:a03d;a93e;a93k;a23k;a13g
+46135:YANKTON~SD:b84u;b853;b452;b252;b24s;b54s
+46137:ZIEBACH~SD:9c40;9c3n;9d3e;9j3f;9i3o;9n3o;9n3t
+47001:ANDERSON~TN:gu8r;gt8o;gr8m;gs8l;h18j;h28l
+47003:BEDFORD~TN:ft93;g393;g397;fv99;fu99
+47005:BENTON~TN:f78r;f98o;fa8q;f98v;fa92;f792;f68t
+47007:BLEDSOE~TN:gj95;gi97;gf93;gh8v;gm8u
+47009:BLOUNT~TN:h890;h492;h090;h08s;h58q
+47011:BRADLEY~TN:go9d;gm9d;gm97;gn96;gp98;gp9d
+47013:CAMPBELL~TN:h18j;gs8l;gt8e;h08d;h28g
+47015:CANNON~TN:g38t;g58t;g78v;g692;g392
+47017:CARROLL~TN:f792;f193;ev93;ev8u;f18s;f68t
+47019:CARTER~TN:ht8b;hu8f;ht8j;hr8i;hp8g;hp8e
+47021:CHEATHAM~TN:fl8o;fj8o;fl8l;fo8m;fn8s;fl8t
+47023:CHESTER~TN:ev9e;eu9a;f197;f59a;f59b
+47025:CLAIBORNE~TN:h68h;h28g;h08d;h28d;h58d;h88c;ha8f
+47027:CLAY~TN:gf8f;gf8h;gc8j;g78i;g78g;gc8f;ge8f
+47029:COCKE~TN:hi8n;hh8q;hd8s;hc8p;hc8l;hd8j
+47031:COFFEE~TN:g393;g392;g692;g895;g899;g399;g397
+47033:CROCKETT~TN:eq96;em94;em92;eo90;es93
+47035:CUMBERLAND~TN:gg8r;gi8o;gl8n;go8r;gn8t;gm8u;gh8v
+47037:DAVIDSON~TN:fq8l;ft8o;fu8r;ft8t;fn8s;fo8m
+47039:DECATUR~TN:fa99;fa9a;f79a;f792;fa92
+47041:DEKALB~TN:g88p;gb8r;ga8u;g78v;g58t;g58q
+47043:DICKSON~TN:fg8u;ff8r;fg8o;fj8o;fl8o;fl8t;fl8u
+47045:DYER~TN:eo90;em92;ei92;eh90;ei8t;ek8s;ep8s
+47047:FAYETTE~TN:en9j;ej9j;ej9c;el9c;ep9b;ep9j
+47049:FENTRESS~TN:gl8n;gi8o;gh8j;gi8f;gm8g;gn8j
+47051:FRANKLIN~TN:g899;g99a;g99f;g39f;g39d;g399
+47053:GIBSON~TN:es93;eo90;ep8s;er8s;ev8u;ev93
+47055:GILES~TN:fr9b;fr9g;fm9g;fl98;fp98
+47057:GRAINGER~TN:hc8i;h98k;h68m;h58l;h68h;ha8f;hb8g
+47059:GREENE~TN:hi8n;hd8j;he8i;hj8e;hl8k;hm8l
+47061:GRUNDY~TN:gd98;g99a;g899;g895;gc94
+47063:HAMBLEN~TN:hc8l;hb8k;ha8k;h98k;hc8i;he8i;hd8j
+47065:HAMILTON~TN:gg9b;gi97;gj95;gl95;gm97;gm9d;gi9e;gh9e;gf9e
+47067:HANCOCK~TN:h88c;hf8b;hh8b;hb8g;ha8f
+47069:HARDEMAN~TN:ev9i;es9j;ep9j;ep9b;er9b;eu9a;ev9e
+47071:HARDIN~TN:f59i;f59b;f59a;f79a;fa9a;fb9h;f89i
+47073:HAWKINS~TN:hj8e;he8i;hc8i;hb8g;hh8b;hk8b
+47075:HAYWOOD~TN:em94;eq96;er9b;ep9b;el9c;ek98
+47077:HENDERSON~TN:f193;f792;f79a;f59a;f197
+47079:HENRY~TN:f98o;f78r;f68t;f18s;f18m;f28m;f88l
+47081:HICKMAN~TN:fl8u;fl90;fj94;ff96;fd91;fg8u
+47083:HOUSTON~TN:fa8q;f98o;fe8n;fg8o;ff8r
+47085:HUMPHREYS~TN:fa8q;ff8r;fg8u;fd91;fa92;f98v
+47087:JACKSON~TN:g78k;g78i;gc8j;gc8l;g88n
+47089:JEFFERSON~TN:hc8p;h68n;h68m;h98k;ha8k;hb8k;hc8l
+47091:JOHNSON~TN:i188;i189;i18c;hv8f;hu8f;ht8b;hv88
+47093:KNOX~TN:h08s;gu8r;h28l;h58l;h68m;h68n;h58q
+47095:LAKE~TN:ek8s;ei8t;ej8q;ej8n;ek8n;el8n
+47097:LAUDERDALE~TN:ei92;em92;em94;ek98;ef99;ee96
+47099:LAWRENCE~TN:fg9h;fg99;fk98;fl98;fm9g
+47101:LEWIS~TN:fk98;fg99;fe98;ff96;fj94
+47103:LINCOLN~TN:g39d;g39f;fs9g;fr9g;fr9b;fu99;fv99
+47105:LOUDON~TN:h090;gr90;gq90;gu8r;h08s
+47107:MCMINN~TN:gq90;gr90;gr91;gs97;gp98;gn96
+47109:MCNAIRY~TN:ev9i;ev9e;f59b;f59i
+47111:MACON~TN:g78i;g78k;g58k;g18j;g28g;g58g;g78g
+47113:MADISON~TN:es93;ev93;f193;f197;eu9a;er9b;eq96
+47115:MARION~TN:gf9e;gd9e;g99f;g99a;gd98;gg9b
+47117:MARSHALL~TN:ft93;fu99;fr9b;fp98;fr92;fs92
+47119:MAURY~TN:fr92;fp98;fl98;fk98;fj94;fl90
+47121:MEIGS~TN:gq90;gn96;gm97;gl95;go8u
+47123:MONROE~TN:h090;h492;h396;gv98;gs97;gr91;gr90
+47125:MONTGOMERY~TN:fi8i;fl8h;fl8l;fj8o;fg8o;fe8n;fd8i
+47127:MOORE~TN:g39d;fv99;g397;g399
+47129:MORGAN~TN:gt8o;go8r;gl8n;gn8j;gr8m
+47131:OBION~TN:er8s;ep8s;ek8s;el8n;et8m
+47133:OVERTON~TN:gh8j;gi8o;gc8l;gc8j;gf8h
+47135:PERRY~TN:fa92;fd91;ff96;fe98;fa99
+47137:PICKETT~TN:gf8f;gj8f;gm8e;gm8g;gi8f;gh8j;gf8h
+47139:POLK~TN:gv98;gv9c;gr9d;gp9d;gp98;gs97
+47141:PUTNAM~TN:gi8o;gg8r;gb8r;g88p;g88n;gc8l
+47143:RHEA~TN:gn8t;go8u;gl95;gj95;gm8u
+47145:ROANE~TN:gt8o;gu8r;gq90;go8u;gn8t;go8r
+47147:ROBERTSON~TN:fo8m;fl8l;fl8h;fq8h;fs8h;fq8l
+47149:RUTHERFORD~TN:ft93;fs92;ft8t;fu8r;g38t;g392;g393
+47151:SCOTT~TN:gm8g;gm8e;gt8e;gs8l;gr8m;gn8j
+47153:SEQUATCHIE~TN:gi97;gg9b;gd98;gc94;gd94;gf93
+47155:SEVIER~TN:hc8p;hd8s;hd8t;h890;h58q;h68n
+47157:SHELBY~TN:ed9h;eb9f;ec9d;ej9c;ej9j;ei9j;e99k
+47159:SMITH~TN:g88p;g58q;g38m;g58k;g78k;g88n
+47161:STEWART~TN:f88l;f78i;fd8i;fe8n;f98o
+47163:SULLIVAN~TN:hj8e;hk8b;ho8a;hp8a;hq8a;hv88;ht8b;hp8e
+47165:SUMNER~TN:fq8l;fs8h;fv8g;g28g;g18j;g18m;ft8o
+47167:TIPTON~TN:ef99;ek98;el9c;ej9c;ec9d;eb9c
+47169:TROUSDALE~TN:g18m;g18j;g58k;g38m
+47171:UNICOI~TN:hp8g;hr8i;ho8k;hn8m;hm8l;hl8k
+47173:UNION~TN:h28g;h68h;h58l;h28l;h18j
+47175:VAN BUREN~TN:gh8v;gf93;gd94;gc8v;ge8u;gf8v
+47177:WARREN~TN:g78v;ga8u;gc8v;gd94;gc94;g895;g692
+47179:WASHINGTON~TN:hj8e;hp8e;hp8g;hl8k
+47181:WAYNE~TN:fb9h;fa9a;fa99;fe98;fg99;fg9h
+47183:WEAKLEY~TN:er8s;et8m;f18m;f18s;ev8u
+47185:WHITE~TN:gh8v;gf8v;ge8u;gc8v;ga8u;gb8r;gg8r
+47187:WILLIAMSON~TN:ft8t;fs92;fr92;fl90;fl8u;fl8t;fn8s
+47189:WILSON~TN:g18m;g38m;g58q;g58t;g38t;fu8r;ft8o
+48001:ANDERSON~TX:c2bn;brbo;bqbm;bmbf;c0bd
+48003:ANDREWS~TX:8hb9;8db9;8eb1;8rb2;8qba;8pba
+48005:ANGELINA~TX:c6bq;c8bo;cgbt;ckc0;cfc1;cdc1;c9bv;c7bq
+48007:ARANSAS~TX:bbdk;b9do;b9dl;b7dm	b6dt;bado;b7dt	b4do;b7do;b5ds;b3dp;b3do
+48009:ARCHER~TX:acak;acac;akac;akaj;akak
+48011:ARMSTRONG~TX:9e9p;989p;969o;969g;9e9h
+48013:ATASCOSA~TX:aid5;ald9;amdb;ajde;abdd;acd5;acd2
+48015:AUSTIN~TX:becl;beck;blcj;bncq;bmcs;bkcr
+48017:BAILEY~TX:8ma9;8ga8;8h9v;8na0
+48019:BANDERA~TX:accp;accq;a9cs;a2cq;a0cq;a0cl;aaco
+48021:BASTROP~TX:b3co;aucj;b2cc;b3cd;b7cj
+48023:BAYLOR~TX:a4ak;a4ad;a4ab;acac;acak
+48025:BEE~TX:b2dj;avdn;ardm;aodd;ardd
+48027:BELL~TX:arc3;aqc1;aqc0;b2bs;b4bs;b7c2;b3c6
+48029:BEXAR~TX:ajcs;amcv;aid5;acd2;accq;accp;aecp
+48031:BLANCO~TX:ancc;amcd;akcj;aicl;afch;agcb;ajcb
+48033:BORDEN~TX:92b2;93aq;95aq;9baq;9ab3
+48035:BOSQUE~TX:b4bk;avbm;atbl;apbe;arbd;avbb;b1bb
+48037:BOWIE~TX:cban;caam;caaf;cdag;ckah;ckan
+48039:BRAZORIA~TX:buda;bpd3;bpd2;c0cs;c3ct;c6d3	c4d6
+48041:BRAZOS~TX:blce;bjcd;bec7;bjc2;blc5
+48043:BREWSTER~TX:86c3;8icg;8mcj;8gcl;88d3;7uct;80c7
+48045:BRISCOE~TX:9e9p;9g9p;9fa1;9ea1;98a1;989p
+48047:BROOKS~TX:afe7;ake7;ame7;aoe8;aneg;aieg;ageg
+48049:BROWN~TX:abbd;afbk;aabo;a9bo;a7bo;a7bd;a8bd
+48051:BURLESON~TX:bjcd;bdcf;b8ca;bec7
+48053:BURNET~TX:aic3;aic1;aqc1;arc3;aoc8;ancc;ajcb
+48055:CALDWELL~TX:aucj;b3co;aucr;aqcn;atck
+48057:CALHOUN~TX:b9dg;bddd;bhdi;bcdk;bbdi	bbdo	bidd;bide;bedd
+48059:CALLAHAN~TX:a7bd;a1bc;a1b4;a9b4;a8bd
+48061:CAMERON~TX:apeu;apeo;b1en;b4f0;b0f2	b3en;b3eo;b4eu	b3ev	b4eu
+48063:CAMP~TX:c4as;c4ar;c9as;caau;c4au
+48065:CARSON~TX:9e98;9e9h;969g;9798;9e98
+48067:CASS~TX:ckau;cbau;cban;ckan;ckar
+48069:CASTRO~TX:90a0;8va0;8oa0;8p9o;8u9o;909o
+48071:CHAMBERS~TX:c7cn;cfcm;chct;cgcs;cfct;cact;cbcp;c8cr
+48073:CHEROKEE~TX:c0bd;bvbc;c6bc;c7bi;c8bo;c6bq;c2bn
+48075:CHILDRESS~TX:9na2;9n9p;9t9q;9t9t;9ta2
+48077:CLAY~TX:aqab;aqaj;akaj;akac;aka7;aoa6
+48079:COCHRAN~TX:8mah;8fah;8gad;8ga8;8ma9
+48081:COKE~TX:9hbb;9obc;9nbj;9fbj;9fbb
+48083:COLEMAN~TX:9vbm;a0bc;a1bc;a7bd;a7bo;a1bn
+48085:COLLIN~TX:bgas;bbas;bbak;bial;bjal;bjas
+48087:COLLINGSWORTH~TX:9t9q;9n9p;9m9p;9m9h;9u9i;9u9k
+48089:COLORADO~TX:becl;bkcr;bdd3;bdd2;bed1;bacr
+48091:COMAL~TX:ajcs;aecp;aicl;akcj;aocp
+48093:COMANCHE~TX:abbd;ahb9;ambg;aibk;afbk
+48095:CONCHO~TX:a1bn;a1bv;9pbv;9pbl;9vbm
+48097:COOKE~TX:b2ab;b6ab;b7ae;b9aa;b9ak;b3ak;b1ak
+48099:CORYELL~TX:avbm;b2bs;aqc0;ambp;atbl
+48101:COTTLE~TX:9la2;9na2;9ta2;9ta4;9sab;9lab
+48103:CRANE~TX:8hbo;8hbi;8obi;8obt;8mbt
+48105:CROCKETT~TX:8uc0;8mbt;8obt;90bt;97bu;9cbu;9cc5;9bcd;8vcc;91c7;8vc5
+48107:CROSBY~TX:95ai;96aa;9daa;9dai
+48109:CULBERSON~TX:7gbo;7ib8;7jb8;7vb9;7sbq;7fc1
+48111:DALLAM~TX:8j8u;8k8m;908n;908v
+48113:DALLAS~TX:b8b4;b8as;bbas;bgas;bfb0;bfb5
+48115:DAWSON~TX:93aq;92b2;8rb2;8raq;8taq
+48117:DEAF SMITH~TX:8u9g;8u9o;8p9o;8h9n;8i9j;8i9f
+48119:DELTA~TX:c1al;bpao;bpak;bpaj
+48121:DENTON~TX:bbak;bbas;b8as;b2as;b3ak;b9ak
+48123:DEWITT~TX:b3da;avdb;asd7;aud5;b4d0;b8d5
+48125:DICKENS~TX:9laj;9dai;9daa;9lab
+48127:DIMMIT~TX:9ndl;9ndc;a2dd;a2dl
+48129:DONLEY~TX:9e9h;9m9h;9m9p;9g9p;9e9p
+48131:DUVAL~TX:ake7;afe7;abe5;abdo;aido;akdo
+48133:EASTLAND~TX:aib5;ahb9;abbd;a8bd;a9b4;ahb5
+48135:ECTOR~TX:8obi;8hbi;8hbh;8hb9;8pba;8pbi
+48137:EDWARDS~TX:9uce;9tci;9qci;9pcq;9ocq;9fcq;9fcd;9oce
+48139:ELLIS~TX:bgb8;bhb9;babd;b7ba;b7b4;b8b4;bfb5
+48141:EL PASO~TX:70bi;6pba;6ob6;6sb6;72b6
+48143:ERATH~TX:arbd;apbe;ambg;ahb9;aib5;aob5;aqba
+48145:FALLS~TX:bbbo;bebu;bbc0;b7c2;b4bs
+48147:FANNIN~TX:bpac;bpaj;bpak;bjal;bial;biae
+48149:FAYETTE~TX:beck;becl;bacr;b5cr;b3co;b7cj;bbch
+48151:FISHER~TX:9pb4;9ib3;9iar;9kar;9qar
+48153:FLOYD~TX:96aa;96a1;98a1;9ea1;9daa
+48155:FOARD~TX:9ta4;a4a7;a4ab;a4ad;9tab;9sab
+48157:FORT BEND~TX:bmcs;bncq;bqco;c0cs;bpd2
+48159:FRANKLIN~TX:c4ar;c4as;c1at;c1al;c4al
+48161:FREESTONE~TX:bmbf;bqbm;bkbq;bgbj;bmbf
+48163:FRIO~TX:abdd;a2dd;a2d4;acd5
+48165:GAINES~TX:8rb2;8eb1;8fap;8map;8raq
+48167:GALVESTON~TX:c6d3;c3ct;c6ct;c9d0	c5d5	cad0;cfct;cgcs	cact	c8cu
+48169:GARZA~TX:9dai;9dar;9baq;95aq;95ai
+48171:GILLESPIE~TX:afch;aach;a5ch;a5ce;a5ca;aaca;agcb
+48173:GLASSCOCK~TX:92ba;98bb;98bj;90bj;91ba
+48175:GOLIAD~TX:b5df;b2dj;ardd;avdb;b3da
+48177:GONZALES~TX:b3co;b5cr;b4d0;aud5;asd3;ard0;aucr
+48179:GRAY~TX:9e9h;9e98;9m99;9m9h
+48181:GRAYSON~TX:b9ak;b9aa;baaa;bfab;biae;bial;bbak
+48183:GREGG~TX:ccb7;c6b8;c6b5;cbb3
+48185:GRIMES~TX:bqcg;bmcg;blce;blc5;bpc4;bqc9
+48187:GUADALUPE~TX:aucr;ard0;amcv;ajcs;aocp;aqcn
+48189:HALE~TX:8ua9;8va0;90a0;96a1;96aa
+48191:HALL~TX:9m9p;9n9p;9na2;9la2;9fa1;9g9p
+48193:HAMILTON~TX:aibk;ambg;apbe;atbl;ambp;albp
+48195:HANSFORD~TX:988n;9f8o;9f90;9790
+48197:HARDEMAN~TX:a4a7;9ta4;9ta2;9t9t;9v9u;a5a1
+48199:HARDIN~TX:cfci;cdci;cbcb;cdcb;clca;ckcg;ckch
+48201:HARRIS~TX:bqcj;c2ck;c5ch;c7cn;c8cr;c6ct;c3ct;c0cs;bqco;boch
+48203:HARRISON~TX:ckb7;ceb7;ccb7;cbb3;cab0;ckb2
+48205:HARTLEY~TX:8j8u;908v;8v97;8j97;8j94
+48207:HASKELL~TX:a2as;9sar;9saj;a4ak;a4as
+48209:HAYS~TX:atck;aqcn;aocp;akcj;amcd
+48211:HEMPHILL~TX:9u99;9m99;9n91;9u91;9u94
+48213:HENDERSON~TX:bhb9;bgb8;bmb8;bvb8;bvbc;c0bd;bmbf
+48215:HIDALGO~TX:aieg;aneg;aoej;apeo;apeu;aeeq
+48217:HILL~TX:b8bh;b4bk;b1bb;b7ba;babd;bcbi;b9bk
+48219:HOCKLEY~TX:8ma9;8ua9;8uai;8mah
+48221:HOOD~TX:avb4;avb9;aqba;aob5;aob4
+48223:HOPKINS~TX:c1al;c1at;bsat;bpas;bpao
+48225:HOUSTON~TX:brc0;brbo;c2bn;c6bq;c7bq;c0c1;btc3
+48227:HOWARD~TX:92b2;9ab3;9abb;98bb;92ba
+48229:HUDSPETH~TX:7fc1;7ec2;70bi;72b6;7ib8;7gbo
+48231:HUNT~TX:bjal;bpak;bpao;bpas;boav;bmav;bjav;bjas
+48233:HUTCHINSON~TX:9790;9f90;9e98;9798
+48235:IRION~TX:9cbu;97bu;98bl;9gbm;9gbu
+48237:JACK~TX:arak;aras;apas;ajar;akak;akaj;aqaj
+48239:JACKSON~TX:bedd;bddd;b9d6;bdd2;bdd3;bid8;bidd
+48241:JASPER~TX:clbv;cnbu;cncg;ckcg;clca;cic1;cfc1;ckc0
+48243:JEFF DAVIS~TX:86c3;80c7;7ec2;7fc1;7sbq;84c1
+48245:JEFFERSON~TX:cocl;cpcr;chct;cfcm;cfci;ckch
+48247:JIM HOGG~TX:ageg;a8eg;a8e7;abe5;afe7
+48249:JIM WELLS~TX:ardq;aoe0;ane0;ame7;ake7;akdo;apdp
+48251:JOHNSON~TX:avbb;avb9;avb4;b0b4;b7b4;b7ba;b1bb
+48253:JONES~TX:a1b4;9pb4;9qar;9sar;a2as;a1b4
+48255:KARNES~TX:aodd;amdb;ald9;asd3;aud5;asd7;avdb;ardd
+48257:KAUFMAN~TX:bjav;bmav;bmb8;bgb8;bfb5;bfb0
+48259:KENDALL~TX:afch;aicl;aecp;accp;aaco;aach
+48261:KENEDY~TX:aoe8;are7;ase7;b1e7;aued;b0ek;aoej;aneg	b1e9;b2ek	b1e7;b2e7	b0ed
+48263:KENT~TX:9dar;9dai;9laj;9kar;9iar
+48265:KERR~TX:9uce;a5ce;a5ch;aach;aaco;a0cl;9tci
+48267:KIMBLE~TX:9oce;9oc6;a2c6;a2ca;a5ca;a5ce;9uce
+48269:KING~TX:9saj;9laj;9lab;9sab;9tab
+48271:KINNEY~TX:9dd1;9fcq;9ocq;9nd4;9fd4
+48273:KLEBERG~TX:aoe8;ame7;ane0;aoe0;b2e2;ave7;ave2;ate7;are4;ase7;are7	b3e2;b4e2;b2e7;b1e7
+48275:KNOX~TX:a4ad;a4ak;9saj;9tab
+48277:LAMAR~TX:bpaj;bpac;brac;c1ab;c1al
+48279:LAMB~TX:8na0;8oa0;8va0;8ua9;8ma9
+48281:LAMPASAS~TX:albp;ambp;aqc0;aqc1;aic1;agbt
+48283:LA SALLE~TX:abdo;a2do;a2dl;a2dd;abdd
+48285:LAVACA~TX:b8d5;b4d0;b5cr;bacr;bed1;bdd2;b9d6
+48287:LEE~TX:bdcf;bbch;b7cj;b3cd;b5cc;b8ca
+48289:LEON~TX:brc0;bjc2;bibr;bkbq;bqbm;brbo
+48291:LIBERTY~TX:c7cn;c5ch;c4ce;c9cb;cbcb;cdci;cfci;cfcm
+48293:LIMESTONE~TX:bgbj;bkbq;bibr;bebu;bbbo;b9bk;bcbi
+48295:LIPSCOMB~TX:9n91;9n8o;9v8p;9u91
+48297:LIVE OAK~TX:amdb;aodd;ardm;apdp;akdo;aido;ajde
+48299:LLANO~TX:aaca;aac2;aic3;ajcb;agcb
+48301:LOVING~TX:80b9;84ba;89ba;89bh;85bg;82bc
+48303:LUBBOCK~TX:8uai;8ua9;96aa;95ai
+48305:LYNN~TX:8taq;8uai;95ai;95aq;93aq
+48307:MCCULLOCH~TX:a2c2;a1bv;a1bn;a7bo;a9bo;a8c2
+48309:MCLENNAN~TX:avbm;b4bk;b8bh;b9bk;bbbo;b4bs;b2bs
+48311:MCMULLEN~TX:abdo;abdd;ajde;aido
+48313:MADISON~TX:blc5;bjc2;brc0;btc3;bpc4
+48315:MARION~TX:cab0;caau;cbau;ckau;ckb2
+48317:MARTIN~TX:8qba;8rb2;92b2;92ba;91ba
+48319:MASON~TX:aaca;a5ca;a2ca;a2c6;a2c2;a8c2;aac2
+48321:MATAGORDA~TX:bid8;bpd3;buda;bhdj;bndf;bkdf;bldc;bide;bidd
+48323:MAVERICK~TX:9fd4;9nd4;9ndc;9ndl;9ldl
+48325:MEDINA~TX:a2d4;a2cq;a9cs;accq;acd2;acd5
+48327:MENARD~TX:a1bv;a2c2;a2c6;9oc6;9pbv
+48329:MIDLAND~TX:90bj;8pbi;8pba;8qba;91ba;91be
+48331:MILAM~TX:b7c2;bbc0;bec7;b8ca;b5cc;b3c6
+48333:MILLS~TX:aabo;afbk;aibk;albp;agbt
+48335:MITCHELL~TX:9fbb;9abb;9ab3;9ib3;9hbb
+48337:MONTAGUE~TX:arak;aqaj;aqab;b0ab;b2ab;b1ak
+48339:MONTGOMERY~TX:c2ck;bqcj;bqcg;bqc9;c1cb;c4ce;c5ch
+48341:MOORE~TX:8v97;908v;9790;9798
+48343:MORRIS~TX:c9as;c9al;caam;cban;cbau;caau
+48345:MOTLEY~TX:9la2;9lab;9daa;9ea1;9fa1
+48347:NACOGDOCHES~TX:c7bi;cebi;cfbl;cgbt;c8bo
+48349:NAVARRO~TX:bcbi;babd;bhb9;bmbf;bgbj
+48351:NEWTON~TX:cnbu;crbu;csbu;csc4;cqcd;cqcg;cncg
+48353:NOLAN~TX:9hbb;9ib3;9pb4;9pbc;9obc
+48355:NUECES~TX:b0dt;b3dv;b2e2;aoe0;ardq	b4e2;b3e2;b6dt;b7dt
+48357:OCHILTREE~TX:9n8o;9n91;9f90;9f8o;9h8o
+48359:OLDHAM~TX:8j97;8v97;8u9g;8i9f
+48361:ORANGE~TX:cocl;ckch;ckcg;cncg;cqcg;cqcj;cpck
+48363:PALO PINTO~TX:ajar;apas;aob4;aob5;aib5;ahb5;ahas
+48365:PANOLA~TX:ceb7;ckb7;ckbb;clbf;cebf
+48367:PARKER~TX:apas;aras;b0as;b0b4;avb4;aob4
+48369:PARMER~TX:8oa0;8na0;8h9v;8h9n;8p9o;8p9s
+48371:PECOS~TX:8mbt;8uc0;8vc5;8mc6;8mcc;8jcb;8icg;86c3;84c1;8dbm;8hbo
+48373:POLK~TX:cbcb;c9cb;c3c5;c9bv;cdc1;cdcb
+48375:POTTER~TX:969g;8u9g;8v97;9798
+48377:PRESIDIO~TX:7ec2;80c7;7uct;7kcl
+48379:RAINS~TX:bsat;btb1;boav;bpas
+48381:RANDALL~TX:969o;909o;8u9o;8u9g;969g
+48383:REAGAN~TX:90bt;90bj;98bj;98bl;97bu
+48385:REAL~TX:9qci;9tci;a0cl;a0cq;9pcq
+48387:RED RIVER~TX:caam;c9al;c4al;c1al;c1ab;c4aa;caaf
+48389:REEVES~TX:84c1;7sbq;7vb9;80b9;82bc;85bg;87bl;8dbm
+48391:REFUGIO~TX:b4do;b3do;avdn;b2dj;b5df;b9dg;bbdi;bbdk;b7dm
+48393:ROBERTS~TX:9f90;9n91;9m99;9e98
+48395:ROBERTSON~TX:bec7;bbc0;bebu;bibr;bjc2;bec7
+48397:ROCKWALL~TX:bjas;bjav;bfb0;bgas
+48399:RUNNELS~TX:9nbj;9obc;9pbc;a0bc;9vbm;9pbl
+48401:RUSK~TX:cebi;c7bi;c6bc;c6b8;ccb7;ceb7;cebf
+48403:SABINE~TX:crbu;cnbu;clbv;cmbn;cobm
+48405:SAN AUGUSTINE~TX:cfbl;cmbn;clbv;ckc0;cgbt
+48407:SAN JACINTO~TX:c1cb;c1c4;c3c5;c9cb;c4ce
+48409:SAN PATRICIO~TX:ardq;apdp;ardm;avdn;b3do;b3dp;b5ds;b0dt
+48411:SAN SABA~TX:aic3;aac2;a8c2;a9bo;aabo;agbt;aic1
+48413:SCHLEICHER~TX:9cc5;9cbu;9gbu;9pbv;9oc6
+48415:SCURRY~TX:9baq;9dar;9iar;9ib3;9ab3
+48417:SHACKELFORD~TX:a1b4;a2as;a4as;a9as;a9b4
+48419:SHELBY~TX:cobm;cmbn;cfbl;cebi;cebf;clbf;cnbi
+48421:SHERMAN~TX:9790;908v;908n;928n;988n
+48423:SMITH~TX:bvbc;bvb8;btb2;c4b4;c6b5;c6b8;c6bc
+48425:SOMERVELL~TX:avb9;avbb;arbd;aqba
+48427:STARR~TX:a4ek;a8eg;ageg;aieg;aeeq
+48429:STEPHENS~TX:abas;ahas;ahb5;a9b4;a9as
+48431:STERLING~TX:9fbb;9fbj;9ebl;98bl;98bj;98bb;9abb
+48433:STONEWALL~TX:9sar;9qar;9kar;9laj;9saj
+48435:SUTTON~TX:9oc6;9oce;9fcd;9bcd;9cc5
+48437:SWISHER~TX:909o;969o;989p;98a1;96a1;90a0
+48439:TARRANT~TX:b0b4;b0as;b2as;b8as;b8b4;b7b4
+48441:TAYLOR~TX:a1b4;a1bc;a0bc;9pbc;9pb4
+48443:TERRELL~TX:8vc5;91c7;8vcc;8ucm;8mcj;8icg;8jcb;8mcc;8mc6
+48445:TERRY~TX:8taq;8raq;8map;8mah;8uai
+48447:THROCKMORTON~TX:a4ak;acak;abas;a9as;a4as
+48449:TITUS~TX:c4ar;c4al;c9al;c9as
+48451:TOM GREEN~TX:9gbu;9gbm;98bl;9ebl;9fbj;9nbj;9pbl;9pbv
+48453:TRAVIS~TX:aoc8;b2cc;aucj;atck;amcd;ancc
+48455:TRINITY~TX:c7bq;c9bv;c3c5;c1c4;c0c1
+48457:TYLER~TX:cfc1;cic1;clca;cdcb;cdc1
+48459:UPSHUR~TX:c6b5;c4b4;c4au;caau;cab0;cbb3
+48461:UPTON~TX:8obi;8pbi;90bj;90bt;8obt
+48463:UVALDE~TX:a2cq;a2d4;9nd4;9ocq;9pcq;a0cq
+48465:VAL VERDE~TX:9dd1;94cm;8ucm;8vcc;9bcd;9fcd;9fcq
+48467:VAN ZANDT~TX:btb1;btb2;bvb8;bmb8;bmav;boav
+48469:VICTORIA~TX:bddd;b9dg;b5df;b3da;b8d5;b9d6
+48471:WALKER~TX:btc3;c0c1;c1c4;c1cb;bqc9;bpc4
+48473:WALLER~TX:bmcg;bqcg;bqcj;boch;bqco;bncq;blcj
+48475:WARD~TX:8hbo;8dbm;87bl;85bg;89bh;8hbh;8hbi
+48477:WASHINGTON~TX:blcj;beck;bbch;bdcf;bjcd;blce;bmcg
+48479:WEBB~TX:9ve0;9ldl;9ndl;a2dl;a2do;abdo;abe5;a8e7;a0e7
+48481:WHARTON~TX:bid8;bdd3;bkcr;bmcs;bpd2;bpd3
+48483:WHEELER~TX:9u9i;9m9h;9m99;9u99;9u9d
+48485:WICHITA~TX:acac;aca5;aha6;aka7;akac
+48487:WILBARGER~TX:a4ab;a4a7;a5a1;a8a2;aca5;acac
+48489:WILLACY~TX:aoej;b0ek;b1en;apeo	b2ek;b3en	b1en
+48491:WILLIAMSON~TX:aoc8;arc3;b3c6;b5cc;b3cd;b2cc
+48493:WILSON~TX:ard0;asd3;ald9;aid5;amcv
+48495:WINKLER~TX:8db9;8hb9;8hbh;89bh;89ba
+48497:WISE~TX:b1ak;b3ak;b2as;b0as;aras;arak
+48499:WOOD~TX:c4as;c4au;c4b4;btb2;btb1;bsat;c1at
+48501:YOAKUM~TX:8map;8fap;8fah;8mah
+48503:YOUNG~TX:acak;akak;ajar;ahas;abas
+48505:ZAPATA~TX:a8eg;a4ek;a0e7;a8e7
+48507:ZAVALA~TX:a2dd;9ndc;9nd4;a2d4
+49001:BEAVER~UT:4l76;4k76;3v72;406q;4l6u;4l6v;4n73
+49003:BOX ELDER~UT:565b;535b;5058;4t5d;4r54;4o54;4n5a;4p5g;485d;4c4q;4p4t;544v;5553	525b;505c
+49005:CACHE~UT:5b5b;565b;5553;544v;554v;5d50
+49007:CARBON~UT:5r6d;5p6j;5b6h;596c;5a6a;5f6b
+49009:DAGGETT~UT:5u5m;6a5o;695v;685r;5t5q
+49011:DAVIS~UT:565l;535j;515f;565g	515i	525k;515k
+49013:DUCHESNE~UT:5r6d;5f6b;5f69;5h5q;5t5q
+49015:EMERY~UT:5m6t;5n75;5572;576o;596c;5b6h;5p6j
+49017:GARFIELD~UT:5c7l;4g7g;4k76;4l76;4t77;5n7c
+49019:GRAND~UT:6477;5n75;5m6t;5p6j;666k;666n
+49021:IRON~UT:3t7c;3v72;4k76;4g7g;4c7h
+49023:JUAB~UT:5266;5569;526h;4u6h;4s6g;4s6c;4468;4561;4u64;4v68
+49025:KANE~UT:567t;4v7u;4g7r;4b7q;4c7h;4g7g;5c7l
+49027:MILLARD~UT:4s6g;4u6h;4t6m;4l6u;406q;416o;4468;4s6c
+49029:MORGAN~UT:575m;565l;565g;5c5c;5d5h
+49031:PIUTE~UT:4n73;4l6v;4v71;4t77;4l76
+49033:RICH~UT:5c5c;5b5b;5d50;5j51;5h59;5g5f;5d5h
+49035:SALT LAKE~UT:515k;525k;535j;565l;575m;585q;575r;4v5r;505n
+49037:SAN JUAN~UT:5n75;6477;637d;637j;627q;6083;5j81;597v;4v7u;567t;5c7l;5n7c
+49039:SANPETE~UT:5a6a;596c;576o;4t6m;4u6h;526h;5569
+49041:SEVIER~UT:4t6m;576o;5572;4v71;4l6v;4l6u
+49043:SUMMIT~UT:5d5h;5g5f;5g5k;5t5m;5u5m;5t5q;5h5q;585q;575m
+49045:TOOELE~UT:4u64;4561;455t;485d;4p5g;4s5g;4r5k;4s5i;4t5n;505n;4v5r
+49047:UINTAH~UT:5p6j;5r6d;5t5q;685r;695v;6867;676h;666k;5p6j
+49049:UTAH~UT:575r;5b65;5f69;5f6b;5a6a;5569;5266;4v68;4u64;4v5r
+49051:WASATCH~UT:5h5q;5f69;5b65;575r;585q
+49053:WASHINGTON~UT:4b7q;3r7n;3t7c;4c7h
+49055:WAYNE~UT:5n7c;4t77;4v71;5572;5n75
+49057:WEBER~UT:565g;515f;505c;525b;535b;565b;5b5b;5c5c	505f
+50001:ADDISON~VT:ks3b;kn3d;kl38;km34;kp32;kq35;ku36;kt38
+50003:BENNINGTON~VT:l13v;kv3v;ks40;kr3s;kq3l;kv3k;l03l;ku3o
+50005:CALEDONIA~VT:l72u;l632;l132;l22u;kv2t;l02r;l42m
+50007:CHITTENDEN~VT:kl2t;kl2r;kp2s;kr2v;kq35;kp32;km34
+50009:ESSEX~VT:l82s;l72u;l42m;l42i;l82h;la2o
+50011:FRANKLIN~VT:ks2k;ks2o;kp2s;kl2r;kk2m
+50013:GRAND ISLE~VT:kk2p;kj2r;ki2m	kl2t	kj2p
+50015:LAMOILLE~VT:kp2s;ks2o;l02r;kv2t;kr2v
+50017:ORANGE~VT:l632;l539;kt38;ku36;l132
+50019:ORLEANS~VT:l42m;l02r;ks2o;ks2k;l42i
+50021:RUTLAND~VT:kn3e;kn3d;ks3b;kv3d;kv3k;kq3l
+50023:WASHINGTON~VT:kr2v;kv2t;l22u;l132;ku36;kq35
+50025:WINDHAM~VT:ku3o;l03l;l53k;l53l;l73t;l13v
+50027:WINDSOR~VT:kv3d;ks3b;kt38;l539;l43d;l53k;l03l;kv3k
+51001:ACCOMACK~VA:kg78;kf77;kg6v;kg6u;kj6t;kh78	kk70;kl6t	kk6v	kd73	kf71	kk6u	ke73
+51003:ALBEMARLE~VA:j573;j672;ja73;jc73;jc76;ja7a;j87c;j477;j976
+51005:ALLEGHANY~VA:ih7h;ik7b;iq7c;iq7e;il7h;ii7i;il7e;il7f;il7e;in7d;in7e;in7d
+51007:AMELIA~VA:jn7i;jl7k;jf7j;jf7i;jg7g;jk7g
+51009:AMHERST~VA:j47j;j37j;j17i;it7g;j07c;j57g
+51011:APPOMATTOX~VA:j57g;j67g;ja7i;j97l;j77m;j47j
+51013:ARLINGTON~VA:jo6j;jo6i;jp6h;jp6i;jq6j;jp6j
+51015:AUGUSTA~VA:iu70;j573;j477;j07a;ir78;ir76;it71;j176;j175;j176;j377;j477;j476;j377
+51017:BATH~VA:il79;im75;ir76;ir78;iq7c;ik7b
+51019:BEDFORD~VA:ip7o;ip7n;it7i;it7g;j17i;j17l;iv7r;it7r;it7l;it7m
+51021:BLAND~VA:ia7u;i481;i380;i67s;i97q;ib7s
+51023:BOTETOURT~VA:il7h;iq7e;it7i;ip7n;il7l
+51025:BRUNSWICK~VA:jo7p;jo80;jm80;jk80;jj7s;jj7n;jl7o
+51027:BUCHANAN~VA:hm7t;hr7o;hv7t;ht7v;hp81
+51029:BUCKINGHAM~VA:j67g;j87c;ja7a;jd7c;jc7j;ja7i
+51031:CAMPBELL~VA:j37j;j47j;j77m;j67q;j47q;iv7r;j17l
+51033:CAROLINE~VA:jt73;jr75;jp77;jl74;jo6v;jr70
+51035:CARROLL~VA:ig87;id87;ic86;ib85;i983;id81;if80;ii84
+51036:CHARLES City~VA:js7g;js7f;jt7c;k17e
+51037:CHARLOTTE~VA:j97q;j67q;j77m;j97l;jd7o;jd7r;jb7v
+51041:CHESTERFIELD~VA:jk7g;jm7c;jn7c;jq7e;js7f;js7g;jr7g;jr7i;jq7i;jn7i
+51043:CLARKE~VA:jb6e;je6g;jd6i;jc6j;ja6i
+51045:CRAIG~VA:ii7i;il7h;il7l;ij7n;ig7o;ig7m
+51047:CULPEPER~VA:jd70;jb6s;je6o;jj6t;jk6t;jj6u
+51049:CUMBERLAND~VA:jd7c;je7a;jg7c;jg7g;jf7i;jc7j
+51051:DICKENSON~VA:hm7t;hp81;hn83;hj7v
+51053:DINWIDDIE~VA:jr7j;jr7m;jp7p;jo7p;jl7o;jl7k;jn7i;jq7i
+51057:ESSEX~VA:jr70;js70;ju71;k276;k277;jt73
+51059:FAIRFAX~VA:jo6n;jj6k;jl6g;jp6h;jo6i;jo6j;jp6j;jq6k;jm6j;jm6k;jn6k;jn6j
+51061:FAUQUIER~VA:jb6m;jc6j;jd6i;jh6j;jk6q;jj6t;je6o
+51063:FLOYD~VA:ii84;if80;ig7v;il7r;ik80
+51065:FLUVANNA~VA:jd7c;ja7a;jc76;jf77;je7a
+51067:FRANKLIN~VA:it7r;it7v;in81;ik80;il7r;ip7o
+51069:FREDERICK~VA:j66b;j86c;jb6e;ja6i;j86j;j56j;j56i;ja6h;ja6f;j96h
+51071:GILES~VA:ia7n;ig7m;ig7o;ie7q;ib7s;i97q
+51073:GLOUCESTER~VA:k679;k77a;k77b;k87e;k77f;k47c;k379	k87e
+51075:GOOCHLAND~VA:jg7c;je7a;jf77;jj7a;jm7a;jm7c
+51077:GRAYSON~VA:i983;ib85;ic86;id87;ic87;i688;i189;i188;i288;i684
+51079:GREENE~VA:j86v;j86u;jb71;ja73;j672
+51081:GREENSVILLE~VA:jo7p;jp7p;js7s;ju7u;jo80;jq7s;jr7s
+51083:HALIFAX~VA:j583;j484;j47q;j67q;j97q;jb7v;jd80;ja82;j982;j883;j77v;j880;j87v;j77v
+51085:HANOVER~VA:jp77;jt7a;js7c;jm7a;jj7a;jk74;jl74
+51087:HENRICO~VA:jn7c;jm7c;jm7a;js7c;jt7c;js7f;jq7e;jq7c
+51089:HENRY~VA:it7v;it85;io86;in81;ir83
+51091:HIGHLAND~VA:in6v;it71;ir76;im75
+51093:ISLE OF WIGHT~VA:k37l;k57h;k87l;k47r;k37r
+51095:JAMES City~VA:k17e;k37c;k47d;k47f;k67g;k67h
+51097:KING AND QUEEN~VA:jt73;k277;k379;k47c;k27a;jr75
+51099:KING GEORGE~VA:js6t;js70;jr70;jo6v;jo6t
+51101:KING WILLIAM~VA:jr75;k27a;k17a;jt7a;jp77
+51103:LANCASTER~VA:k375;k574;k776	k977
+51105:LEE~VA:hf8b;h88c;h58d;h88b;hg85;hh87
+51107:LOUDOUN~VA:jl6g;jj6k;jh6j;jd6i;je6g;jf6c;jg6c;jj6d
+51109:LOUISA~VA:jc76;jc73;jg73;jk74;jj7a;jf77
+51111:LUNENBURG~VA:jf7m;jj7n;jj7s;jd7r;jd7o
+51113:MADISON~VA:jd70;jb71;j86u;j96q;jb6s
+51115:MATHEWS~VA:k77b;k77a;ka7b	k97a
+51117:MECKLENBURG~VA:jb7v;jd7r;jj7s;jk80;jg81;je82;ja82;jd80
+51119:MIDDLESEX~VA:k277;k276;k878;k679;k379
+51121:MONTGOMERY~VA:ig7o;ij7n;il7r;ig7v;if7t;ig7s;ie7q
+51125:NELSON~VA:j07a;j477;j87c;j67g;j57g;j07c
+51127:NEW KENT~VA:jt7c;js7c;jt7a;k17a;k37c;k17e
+51131:NORTHAMPTON~VA:kf7g;kf77;kg78	kf7f	kh7a	kf7f	kf7b	kg7b	kh7b	kg7c	kg7f	kf7g	kg7e	kg7c	kf7g	kg7e	kg7b
+51133:NORTHUMBERLAND~VA:k776;k574;k272;k371;k872;k573
+51135:NOTTOWAY~VA:jf7m;jf7j;jl7k;jl7o;jj7n
+51137:ORANGE~VA:jj6u;jg73;jc73;ja73;jb71;jd70
+51139:PAGE~VA:j56s;j86n;j96o;j96q;j86u;j86v
+51141:PATRICK~VA:in81;io86;ij86;ig87;ii84;ik80
+51143:PITTSYLVANIA~VA:j484;j084;it85;it7v;it7r;iv7r;j47q;j084;j183;j084
+51145:POWHATAN~VA:jm7c;jk7g;jg7g;jg7c
+51147:PRINCE EDWARD~VA:jf7j;jf7m;jd7o;j97l;ja7i;jc7j;jf7i
+51149:PRINCE GEORGE~VA:jr7j;jr7i;jr7g;js7g;k07h;ju7j;jr7m
+51153:PRINCE WILLIAM~VA:jn6q;jk6q;jh6j;jj6k;jo6n;jk6l
+51155:PULASKI~VA:ib7s;ie7q;ig7s;if7t;ig7v;if80;id81;ia7u
+51157:RAPPAHANNOCK~VA:j96o;jb6m;je6o;jb6s;j96q
+51159:RICHMOND~VA:ju71;k272;k574;k375
+51161:ROANOKE~VA:ij7n;il7l;ip7n;ip7o;il7r;im7o;io7n;im7n
+51163:ROCKBRIDGE~VA:iq7e;iq7c;ir78;j07a;j07c;it7g;it7i;iu7d;iu7e;it7d
+51165:ROCKINGHAM~VA:j16p;j56s;j86v;j672;j573;iu70;iv6q;j270
+51167:RUSSELL~VA:hp81;ht7v;hv82;hu83;ho88;hm85;hn83
+51169:SCOTT~VA:ho88;ho8a;hk8b;hh8b;hf8b;hh87;hm85
+51171:SHENANDOAH~VA:j56s;j16p;j56j;j86j;j86n
+51173:SMYTH~VA:i288;hu83;hv82;i380;i481;i684
+51175:SOUTHAMPTON~VA:k37r;k47r;k47t;k07u;ju7u;js7s;k27m;k37l
+51177:SPOTSYLVANIA~VA:jl74;jk74;jg73;jj6u;jk6t;jm6u;jo6v
+51179:STAFFORD~VA:jm6u;jk6t;jj6t;jk6q;jn6q;jo6t;jo6v
+51181:SURRY~VA:k57h;k37l;k27m;ju7j;k07h
+51183:SUSSEX~VA:k27m;js7s;jp7p;jr7m;ju7j
+51185:TAZEWELL~VA:hv7t;i47q;i67s;i380;hv82;ht7v
+51187:WARREN~VA:j86j;ja6i;jc6j;jb6m;j96o;j86n
+51191:WASHINGTON~VA:i288;i188;hv88;hq8a;hp8a;ho8a;ho88;hu83
+51193:WESTMORELAND~VA:k371;k272;ju71;js70;js6t
+51195:WISE~VA:hj7v;hn83;hm85;hh87;hg85;hg84;hj7v;hj84;hj85;hj84
+51197:WYTHE~VA:i481;ia7u;id81;i983;i684
+51199:YORK~VA:k47f;k47d;k87g;k97h;k87i;k67g;k47f	k87f
+51510:ALEXANDRIA City, VA:jq6k;jp6j;jq6j
+51515:BEDFORD City, VA:it7m;it7l;it7m
+51520:BRISTOL City, VA:hq8a;hp8a
+51530:BUENA VISTA City, VA:iu7d;iu7e
+51540:CHARLOTTESVILLE City, VA:j976
+51550:CHESAPEAKE City, VA:kc7m;kf7o;kf7r;ke7r;kc7r;k97s;k97m;kb7n;kb7m;kc7m
+51560:CLIFTON FORGE City, VA:in7e;in7d;in7e
+51570:COLONIAL HEIGHTS City, VA:jq7i
+51580:COVINGTON City, VA:il7f;il7e;il7f
+51590:DANVILLE City, VA:j183;j084;j183
+51595:EMPORIA City, VA:jr7s;jq7s
+51600:FAIRFAX City, VA:jm6k;jm6j;jn6j;jn6k
+51610:FALLS CHURCH City, VA:jo6i;jo6j
+51620:FRANKLIN City, VA:k37r
+51630:FREDERICKSBURG City, VA:jm6u
+51640:GALAX City, VA:ic86;ib85
+51650:HAMPTON City, VA:k97h;k97j;k87i
+51660:HARRISONBURG City, VA:j270
+51670:HOPEWELL City, VA:jr7g;js7g
+51678:LEXINGTON City, VA:it7d
+51680:LYNCHBURG City, VA:j17l;j17i;j37j
+51683:MANASSAS City, VA:jk6l
+51685:MANASSAS PARK City, VA:jk6l
+51690:MARTINSVILLE City, VA:ir83
+51700:NEWPORT NEWS City, VA:k67h;k67g;k87i;k97j
+51710:NORFOLK City, VA:kc7m;ka7k;kc7k	kb7m;kc7m
+51720:NORTON City, VA:hj85;hj84;hj85
+51730:PETERSBURG City, VA:jq7i;jr7i;jr7j;jq7i
+51735:POQUOSON City, VA:k87g;k97h
+51740:PORTSMOUTH City, VA:kb7n;k97m;k97l
+51750:RADFORD City, VA:ig7s;if7t
+51760:RICHMOND City, VA:jn7c;jq7c;jq7e
+51770:ROANOKE City, VA:im7o;im7n;io7n
+51775:SALEM City, VA:im7n;im7o
+51780:SOUTH BOSTON City, VA:j880;j77v;j87v
+51790:STAUNTON City, VA:j176;j175
+51800:SUFFOLK City, VA:k47r;k87l;k87o;k97l;k97m;k97s;k47t
+51810:VIRGINIA BEACH City, VA:ki7q;kg7n;kg7q;kf7o;kc7m;kc7k;kf7k	kh7o	kg7q;kf7r;kf7o	kh7q	kh7q	kg7n	kg7o	kc7k	kc7k
+51820:WAYNESBORO City, VA:j477;j377;j476
+51830:WILLIAMSBURG City, VA:k47f
+51840:WINCHESTER City, VA:ja6f;ja6h;j96h;ja6f
+53001:ADAMS~WA:3a1o;2s1k;2t1h;311i;331c;3f1f;3d1m
+53003:ASOTIN~WA:3k20;3m21;3m29;3f27;3i20
+53005:BENTON~WA:2i23;2j1v;2l1k;2r1l;2r1t;2t1v;2t23;2o23
+53007:CHELAN~WA:2b0v;2c0s;2d0n;2g0m;2g0j;2g0f;2k0g;2m0o;2r0t;2k13;2m18
+53009:CLALLAM~WA:1o0g;1n0k;140d;1504
+53011:CLARK~WA:1f1o;1m1n;1k20;1f1r
+53013:COLUMBIA~WA:391q;3d1r;3f21;3e27;3926;3a22;3720;391q
+53015:COWLITZ~WA:1c1h;1d1d;1o1h;1m1n;1f1o;1f1k
+53017:DOUGLAS~WA:350r;360v;2m19;2m18;2k13;2r0t;2t0q;2u0t
+53019:FERRY~WA:3h0s;3d10;3d12;3710;3c0d;3j0f
+53021:FRANKLIN~WA:2t1v;2r1t;2r1l;2s1k;3a1o;391q
+53023:GARFIELD~WA:3k20;3i20;3f27;3e27;3f21;3d1r;3i1r
+53025:GRANT~WA:2m19;360v;3610;331c;311i;2t1h;2s1k;2r1l;2l1k;2l1i
+53027:GRAYS HARBOR~WA:1d10;1g11;1f16;1d15;1413;1410;1811;1410;150l;1f0o
+53029:ISLAND~WA:1r0e;1u0b;1u0e;1s0e;1u0l	1v0j;1t0g;1v0f
+53031:JEFFERSON~WA:1f0o;150l;140d;1n0k;1o0g;1r0g;1r0l;1l0o	1r0i	1p0f
+53033:KING~WA:1t0n;2c0s;2b0v;2612;2617;1r10	1q0v;1r0s
+53035:KITSAP~WA:1q0q;1q0u;1m0t;1k0q;1r0k;1s0o;1q0n;1o0r	1r0q	1r0r
+53037:KITTITAS~WA:2617;2612;2b0v;2m18;2m19;2l1i;2e1g;2e1d
+53039:KLICKITAT~WA:2j1v;2i23;2g23;2822;2423;1u20;1u1v;1v1p
+53041:LEWIS~WA:221j;211j;1o1h;1d1d;1b1d;1d15;1f16;1q1a;231c
+53043:LINCOLN~WA:3610;3710;3d12;3j15;3g1f;3f1f;331c
+53045:MASON~WA:1i11;1g11;1d10;1f0o;1l0o;1i0s;1m0s;1j0s;1k0q;1m0t	1k10
+53047:OKANOGAN~WA:2k0g;2k0d;2k07;3c0d;3710;3610;360v;350r;2u0t;2t0q;2r0t;2m0o
+53049:PACIFIC~WA:131d;131c;121c;1416;141b;1715;1413;1d15;1b1d;161d	1419
+53051:PEND OREILLE~WA:3t13;3o12;3q0n;3o0n;3s0h;400i;400l
+53053:PIERCE~WA:1r10;2617;231c;1q1a;1m12	1q0u;1m11;1m0t	1n12	1n10
+53055:SAN JUAN~WA:1r05;1q06	1r0a;1r08	1p09;1o06	1r08	1s09	1s08
+53057:SKAGIT~WA:1v0b;2008;2k0d;2k0g;2g0f;2g0j;200e;1t0a	1u09	1t09
+53059:SKAMANIA~WA:211j;1v1p;1u1v;1o1v;1k20;1m1n;1o1h
+53061:SNOHOMISH~WA:200k;1v0f;200e;2g0j;2g0m;2d0n;2c0s;1t0n
+53063:SPOKANE~WA:3t13;3s15;3q1g;3q1i;3g1f;3j15;3m16;3o12
+53065:STEVENS~WA:3j0f;3s0h;3o0n;3q0n;3o12;3m16;3j15;3d12;3d10;3h0s
+53067:THURSTON~WA:1q1a;1f16;1g11;1i11;1m12
+53069:WAHKIAKUM~WA:191f;171e;161d;1b1d;1d1d;1c1h;1b1h	1a1h
+53071:WALLA WALLA~WA:391q;3720;3a22;3926;2t23;2t1v
+53073:WHATCOM~WA:1v00;2k07;2k0d;2008	1u05	1r00	1v06
+53075:WHITMAN~WA:3i1r;3d1r;391q;3a1o;3d1m;3f1f;3g1f;3q1i;3p1k;3n1v;3m21;3k20
+53077:YAKIMA~WA:2j1v;1v1p;211j;221j;231c;2617;2e1d;2e1g;2l1i;2l1k
+54001:BARBOUR~WV:ie6m;if6k;ii6i;ij6j;ij6l;ig6p
+54003:BERKELEY~WV:ja67;jd69;jb6e;j86c
+54005:BOONE~WV:i07e;i07i;hv7i;hq7e;hr7b
+54007:BRAXTON~WV:ic6u;ia72;i773;i470;i56v;ia6r
+54009:BROOKE~WV:i563;i55v;i65v;i763
+54011:CABELL~WV:hk75;hk74;hn76;hn78;hl7b;hh78
+54013:CALHOUN~WV:i06s;i26q;i36q;i56v;i470;i472
+54015:CLAY~WV:i773;i378;i373;i472;i470
+54017:DODDRIDGE~WV:i86h;i96h;i96m;i76o;i66o;i56k
+54019:FAYETTE~WV:i87b;ia7f;i87g;i27e;i378
+54021:GILMER~WV:i36q;i66o;i76o;ia6r;i56v
+54023:GRANT~WV:iq6j;io6j;iq6g;iv6h;iu6p;iq6n
+54025:GREENBRIER~WV:ik7b;ih7h;ic7h;ia7f;i87b;ie76;if77;ih7a;il79
+54027:HAMPSHIRE~WV:j56i;iv6h;j26a;j46a;j66b
+54029:HANCOCK~WV:i45s;i65q;i65t;i65v;i55v
+54031:HARDY~WV:j56i;j56j;j16p;iv6q;iu6p;iv6h
+54033:HARRISON~WV:if6k;ie6m;id6n;i96m;i96h;i96g;ie6h
+54035:JACKSON~WV:ht6t;hu72;hs73;hq72;ho6u;hq6q;hs6r
+54037:JEFFERSON~WV:jf6c;je6g;jb6e;jd69
+54039:KANAWHA~WV:hr7b;hp79;hs73;hu72;i373;i378;i27e;i07e
+54041:LEWIS~WV:id6u;ic6u;ia6r;i76o;i96m;id6n
+54043:LINCOLN~WV:hn78;hp79;hr7b;hq7e;hm7g;hl7h;hl7b
+54045:LOGAN~WV:hp7l;hm7g;hq7e;hv7i;ht7l
+54047:MCDOWELL~WV:hv7n;i47o;i47q;hv7t;hr7o;hs7n
+54049:MARION~WV:ia6d;ih6f;ie6h;i96g
+54051:MARSHALL~WV:i866;i867;i86c;i46c;i46a;i566
+54053:MASON~WV:hl6t;ho6u;hq72;hn74;hn76;hk74
+54055:MERCER~WV:i77l;ia7n;i97q;i67s;i47q;i47o;i57m
+54057:MINERAL~WV:it6d;j069;j26a;iv6h;iq6g
+54059:MINGO~WV:hp7l;ht7l;hs7n;hr7o;hl7k;hk7j;hl7h;hm7g
+54061:MONONGALIA~WV:ig6a;ij6a;ii6f;ih6f;ia6d;ia6b
+54063:MONROE~WV:ic7h;ih7h;ii7i;ig7m;ia7n
+54065:MORGAN~WV:ja67;j86c;j66b;j46a;j668
+54067:NICHOLAS~WV:i378;i773;ia72;ie76;i87b
+54069:OHIO~WV:i763;i866;i566;i564;i563
+54071:PENDLETON~WV:iu70;it71;in6v;io6t;iq6n;iu6p;iv6q
+54073:PLEASANTS~WV:i06m;hu6k;i16i;i36k
+54075:POCAHONTAS~WV:im75;il79;ih7a;if77;ig74;il6s;io6t;in6v
+54077:PRESTON~WV:ii6i;ii6f;ij6a;im69;io6j;ij6j
+54079:PUTNAM~WV:hn76;hn74;hq72;hs73;hp79;hn78
+54081:RALEIGH~WV:i07i;i07e;i27e;i87g;i97i;i77l;i57m
+54083:RANDOLPH~WV:ij6l;iq6n;io6t;il6s;ig74;if6u;ig6p
+54085:RITCHIE~WV:i66o;i36q;i26q;hv6n;i06m;i36k;i56k
+54087:ROANE~WV:i472;i373;hu72;ht6t;i06s
+54089:SUMMERS~WV:i97i;i87g;ia7f;ic7h;ia7n;i77l
+54091:TAYLOR~WV:if6k;ie6h;ih6f;ii6f;ii6i
+54093:TUCKER~WV:iq6n;ij6l;ij6j;io6j;iq6j
+54095:TYLER~WV:i26g;i36f;i86h;i56k;i36k;i16i
+54097:UPSHUR~WV:if6u;id6u;id6n;ie6m;ig6p
+54099:WAYNE~WV:hi7h;hg7c;hg78;hh78;hl7b;hl7h;hk7j
+54101:WEBSTER~WV:if6u;ig74;if77;ie76;ia72;ic6u;id6u
+54103:WETZEL~WV:i46c;i86c;ia6b;ia6d;i96g;i96h;i86h;i36f
+54105:WIRT~WV:i26q;i06s;ht6t;hs6r;hv6n
+54107:WOOD~WV:hs6r;hq6q;hp6o;hq6o;hu6k;i06m;hv6n
+54109:WYOMING~WV:i07i;i57m;i47o;hv7n;hs7n;ht7l;hv7i
+55001:ADAMS~WI:e545;e745;e945;e94a;ea4h;e74h;e449
+55003:ASHLAND~WI:dm2r;dn2o;dr2q;dr31;du32;du35;dq36;dm36;dm33	dn2n;dq2l	ds2i	dq2k	do2k	dq2j	dp2i	do2m	dr2k	do2j	dp2j	dp2l	do2i
+55005:BARRON~WI:df3j;de3l;d83l;d73d;d93d;df3d
+55007:BAYFIELD~WI:de2o;dm2k;dm2r;dm33;df33	dl2j	dm2j	dn2j	dk2k
+55009:BROWN~WI:f03s;f042;et44;er44;eq3u;ep3s;et3s;et3u
+55011:BUFFALO~WI:dg48;dg4b;dc48;d944;da41;df40;dg40
+55013:BURNETT~WI:d533;d833;d93d;d73d;cu3d;cv3c
+55015:CALUMET~WI:es4a;eo4a;eo44;er44;et44;et4a
+55017:CHIPPEWA~WI:dn3j;dn3o;do3r;de3r;de3l;df3j
+55019:CLARK~WI:dn3o;dv3n;dv3u;e042;dp43;do40;do3r
+55021:COLUMBIA~WI:ea4i;e74h;ea4h;ee4g;eh4g;ei4n;e84n
+55023:CRAWFORD~WI:dm4u;dm4s;dn4p;dl4m;ds4l;ds4q
+55025:DANE~WI:ei4n;ei4o;ei4v;ed4v;e74v;e74p;e84n
+55027:DODGE~WI:eh4g;ej4g;ep4h;ep4o;eo4o;ei4o;ei4n
+55029:DOOR~WI:f53o;f53h;f83f	f93d	f43r;f03r;f33n	f93f	f43i	fa3c	f93f
+55031:DOUGLAS~WI:d92p;de2o;df33;d833;d533;d52v;d52q
+55033:DUNN~WI:d83v;d83s;d83l;de3l;de3r;de3v
+55035:EAU CLAIRE~WI:dl40;dg40;df40;de3v;de3r;do3r;do40
+55037:FLORENCE~WI:ei33;ep35;eq37;em39;ej39
+55039:FOND DU LAC~WI:eo4a;es4a;es4h;ep4h;ej4g;ei4b
+55041:FOREST~WI:ej39;em39;em3f;ej3f;ee3e;ee36;ef33;ei33
+55043:GRANT~WI:e056;dt57;dq54;dm4u;ds4q;dv4p;e051
+55045:GREEN~WI:ee56;ed56;e856;e750;e74v;ed4v
+55047:GREEN LAKE~WI:ef4a;ei49;ei4b;ej4g;eh4g;ee4g
+55049:IOWA~WI:dv4p;e24q;e74p;e74v;e750;e051
+55051:IRON~WI:e22v;e135;du35;du32;dr31;dr2q;ds2r
+55053:JACKSON~WI:e046;e047;do4a;dl4a;dl40;do40;dp43;e042
+55055:JEFFERSON~WI:eo4u;el4v;ei4v;ei4o;eo4o
+55057:JUNEAU~WI:e04h;e04f;e047;e046;e545;e449;e74h
+55059:KENOSHA~WI:f254;et55;es55;es53;f251
+55061:KEWAUNEE~WI:f042;f03s;f03r;f43r;f342
+55063:LA CROSSE~WI:dk4g;dk4e;di4b;dl4a;do4a;dp4g
+55065:LAFAYETTE~WI:e856;e756;e056;e051;e750
+55067:LANGLADE~WI:ea3e;ee3e;ej3f;ek3k;eg3m;ed3m;ea3l
+55069:LINCOLN~WI:ea3e;ea3l;e23l;e23g;e23d
+55071:MANITOWOC~WI:et44;f042;f342;f14a;et4a
+55073:MARATHON~WI:ed3m;ed3t;e53t;dv3u;dv3n;e23l;ea3l
+55075:MARINETTE~WI:em3f;em39;eq37;et38;et3f;f03e;ev3i;f13j;ev3m;er3l
+55077:MARQUETTE~WI:e94a;ef4a;ee4g;ea4h
+55078:MENOMINEE~WI:eg3m;ek3k;em3k;em3p
+55079:MILWAUKEE~WI:eu4u;eu4n;f04n;f14u
+55081:MONROE~WI:e047;e04f;dp4g;do4a
+55083:OCONTO~WI:ev3m;et3s;ep3s;ep3p;em3p;em3k;ek3k;ej3f;em3f;er3l
+55085:ONEIDA~WI:ee36;ee3e;ea3e;e23d;e137
+55087:OUTAGAMIE~WI:ej3u;el3u;eq3u;er44;eo44;ek44
+55089:OZAUKEE~WI:f04n;eu4n;eu4h;f14h
+55091:PEPIN~WI:d841;d83v;de3v;df40;da41;d944;d743;d642
+55093:PIERCE~WI:d13v;d03u;d03s;d83s;d83v;d841;d642
+55095:POLK~WI:d03l;d03k;d13h;cu3d;d73d;d83l
+55097:PORTAGE~WI:e945;e745;e740;e53v;e53t;ed3t;ee45
+55099:PRICE~WI:dq3h;dq3c;dq36;du35;e135;e137;e23d;e23g
+55101:RACINE~WI:f251;es53;er4u;eu4u;f14u
+55103:RICHLAND~WI:e24q;dv4p;ds4q;ds4l;ds4j;e14j;e24j
+55105:ROCK~WI:ei4v;el4v;em55;ej55;ee56;ed4v
+55107:RUSK~WI:df3d;dq3c;dq3h;dn3j;df3j
+55109:ST. CROIX~WI:d03l;d83l;d83s;d03s
+55111:SAUK~WI:e24q;e24j;e14j;e04h;e74h;ea4i;e84n;e74p
+55113:SAWYER~WI:dm33;dm36;dq36;dq3c;df3d;df33
+55115:SHAWANO~WI:ed3t;ed3m;eg3m;em3p;ep3p;ep3s;eq3u;el3u
+55117:SHEBOYGAN~WI:f14h;eu4h;es4h;es4a;et4a;f14a
+55119:TAYLOR~WI:e23g;e23l;dv3n;dn3o;dn3j;dq3h
+55121:TREMPEALEAU~WI:dg48;dg40;dl40;dl4a;di4b;dg4b
+55123:VERNON~WI:ds4l;dl4m;dl4k;dk4g;dp4g;e04f;e04h;e14j;ds4j
+55125:VILAS~WI:ee36;e137;e135;e22v;e430;ee32;ef33
+55127:WALWORTH~WI:es53;es55;en55;em55;el4v;eo4u;er4u
+55129:WASHBURN~WI:d833;df33;df3d;d93d
+55131:WASHINGTON~WI:eu4n;ep4o;ep4h;es4h;eu4h
+55133:WAUKESHA~WI:ep4o;eu4n;eu4u;er4u;eo4u;eo4o
+55135:WAUPACA~WI:ek44;ei45;ee45;ed3t;el3u;ej3u
+55137:WAUSHARA~WI:ei49;ef4a;e94a;e945;ee45;ei45
+55139:WINNEBAGO~WI:eo4a;ei4b;ei49;ei45;ek44;eo44
+55141:WOOD~WI:e740;e745;e545;e046;e042;dv3u;e53t;e53v
+56001:ALBANY~WY:7g5t;7e5t;7f5m;7i5m;7k52;7t56;7v53;7t5i;7s5v
+56003:BIG HORN~WY:7a41;6o3u;6p3f;6u3f;723g;743l;783p
+56005:CAMPBELL~WY:7q3j;853k;8443;834g;7n4f;7p3r
+56007:CARBON~WY:7150;7k52;7i5m;7f5m;7e5t;775s;715r;6p5q;6q5e;705f;7153
+56009:CONVERSE~WY:7k52;7m4f;7n4f;834g;854g;8451;7v53;7t56
+56011:CROOK~WY:8443;853k;863k;8i3l;8i3t;8h44
+56013:FREMONT~WY:6f47;6o4b;734c;744c;7150;7153;6d51;6e4p;694i;6749;6348;653u;6843;6b40;6e43
+56015:GOSHEN~WY:8751;8f52;8e5d;8d5j;8d5l;855j
+56017:HOT SPRINGS~WY:6e43;6o40;6q44;7248;734c;6o4b;6f47
+56019:JOHNSON~WY:783p;7p3r;7n4f;7m4f;794d;7a41
+56021:LARAMIE~WY:8d5l;8d5p;8c60;805v;7s5v;7t5i;855j
+56023:LINCOLN~WY:5k4o;5l4f;5m49;5s4b;5q4t;604v;5u5b;5h59;5j51
+56025:NATRONA~WY:744c;794d;7m4f;7k52;7150
+56027:NIOBRARA~WY:8451;854g;8g4h;8g4i;8f4r;8f52;8751
+56029:PARK~WY:633k;5q3g;5r3a;683c;6b3c;6p3f;6o3u;6o40;6e43;6b40;6843;653u
+56031:PLATTE~WY:855j;7t5i;7v53;8451;8751
+56033:SHERIDAN~WY:743l;723g;7n3i;7q3j;7p3r;783p
+56035:SUBLETTE~WY:694i;6e4p;6d51;604v;5q4t;5s4b;6348;6749
+56037:SWEETWATER~WY:5u5m;5t5m;5u5b;604v;6d51;7153;705f;6q5e;6p5q;6a5o
+56039:TETON~WY:653u;6348;5s4b;5m49;5n46;5o3t;5p3k;5q3g;633k
+56041:UINTA~WY:5u5b;5t5m;5g5k;5g5f;5h59
+56043:WASHAKIE~WY:734c;7248;6q44;6o40;6o3u;7a41;794d;744c
+56045:WESTON~WY:8g4h;854g;834g;8443;8h44;8h45;8h4b
+2013:ALEUTIANS EAST BOROUGH, AK:1me2;1pdu;1sdu;1tds;20dp;20dr;1uds;1udv;1ve0;1te1;1ve1;20e3;1ve4;1ue3;1te4;1te1;1se3;1re2;1re1;1pe3;1pe4;1oe5;1ne3;1me4;1me5;1je6;1he6;1he5;1ie3	1he8;1ie7;1ge7;1ge6;1ee8;1fe8	1me1;1le1	1ne4;1me4	1oe6;1me5;1me6	1re2;1qe2	1ve4;1ue4
+2016:ALEUTIANS WEST CENSUS AREA, AK:15do;14do;14dp	15do	16dr;15dr	1ae8	1deb;1aec;19ed;17ee;19ea;1beb;1cea;1ce8;1ee8;1fe8	0fem;0fel	0gej;0fej	0gek;0fek	0hek;0gek	0nej;0ueh;0reh;0reg;0ref;0nei;0meh;0mei;0kei;0jej;0hei;0hek;0iek;0kej;0kek	0oeh;0neh	0peh	16ee;14ee;16ec	14ef;13ee;13ef	12eg;12ef	0veh;10eg;0veg;0ueg	0jej;0jei
+2020:ANCHORAGE BOROUGH, AK:2ld4;2nd3;2pd3;2pd6;2pd7;2ld5
+2050:BETHEL CENSUS AREA, AK:20d0;1sd1;1td1;1rd2;1ld3;1kd3;1kd4;1jd5;1hd6;1hd7;1gd8;1id9;1kdc;1odb;1pdd;1ode;1pdg;1odh;1qdh;1qdg;1rdg;1sdd;1tdb;1ud8;1vd8;20d6;27d6;2dd6;2dd3;2ed3;2ed2;2ecv;2dd0;20d0	0vd8;10d9;0ud9;0td7;0ud7	0ud9	1gda;1gd9;1ed8;1bd9;1edc
+2060:BRISTOL BAY BOROUGH, AK:23dh;22dh;26dh;26dg;24dg;23dh
+2068:DENALI BOROUGH, AK:2scl;2rcl;2kck;2jcm;2hcm;2gco;2fco;2fcq;2gcq;2ect;2hct;2ncq;2tcp;2tcl
+2070:DILLINGHAM CENSUS AREA, AK:1sdd;1rdg;1qdg;1qdh;1rdi;1sdf;1tdg;1udg;20di;22di;22dh;23dh;24dg;24de;27dc;27d6;20d6;1vd8;1ud8;1tdb;1sdd	1udh;1tdh	1tdg;1sdh;1tdh
+2090:FAIRBANKS NORTH STAR BOROUGH, AK:2pch;2vcf;30cg;30ch;34ch;34cj;2ucl;2tcl;2scl;2rcl;2pcj;2pch
+2100:HAINES BOROUGH, AK:3nde;3ndc;3pdc;3pdd;3qdd;3sdf;3qdf;3qdi;3qdj;3pdh;3odg;3pdg;3pdf;3nde;3odd
+2110:JUNEAU BOROUGH, AK:3qdf;3sdf;3vdj;3tdl;3qdi;3qdf
+2122:KENAI PENINSULA BOROUGH, AK:2ed3;2id3;2id4;2kd5;2ld4;2ld5;2pd7;2pda;2odb;2lde;2hdf;2hde;2hda;2gd9;2edc;2ddd;2edd;2dde;2edg;2cdh;2bdh;2adh;2ade;2bde;2bdd;2ddb;2dd6;2dd3;2ed3
+2130:KETCHIKAN GATEWAY BOROUGH, AK:42du;44du;44e1;42e2;42e1;42du
+2150:KODIAK Island BOROUGH, AK:2cdh;2bdh;2bdi;29dj;29dl;28dm;26dn;25do;26dp;27dn;2adk;2cdk;2edg;2cdh	25du;25dt;26du	28du;28dv	2gdf;2hdg;2gdg;2gdf	2ddk;2fdg;2gdh;2idj;2gdk;2hdm;2gdn;2ddp;2cdr;2ddr;2cds;2ads;2bdq;2adn
+2164:LAKE AND PENINSULA BOROUGH, AK:26dh;22dh;22di;23dj;23dm;20dp;20dr;1uds;1udv;1ve0;22du;22ds;23dt;23dr;25ds;24dr;25dr;26dp;25do;26dn;28dm;29dl;29dj;2bdi;2bdh;2adh;2ade;2bde;2bdd;2ddb;2dd6;27d6;27dc;24de;24dg;26dg
+2170:MATANUSKA-SUSITNA BOROUGH, AK:2ed2;2ed3;2id3;2id4;2kd5;2ld4;2nd3;2pd3;2td3;2tcv;2ucv;2ucr;2ucp;2tcp;2ncq;2hct;2ect;2ecv;2ed2
+2180:NOME CENSUS AREA, AK:13co;14co;18cq;18cr;17cr;16cs;14cq;11cq;10cp;10cn	17ce;18ce	18ce	1ic9;1jce;1kce;1kcf;1ucf;1vcf;1vcg;1tcj;1ucn;1scp;1rcr;1pcr;1ncq;1ncp;1nco;1pcp;1rco;1qcl;1ock;1ncl;1kck;1eck;1dci;1cch;1ccg;19ce	1ach;19ci	1qcm	1pco
+2185:NORTH SLOPE BOROUGH, AK:1gc2;1cc1;1ec0;1ebu;1jbt;1lbs;1mbq;1obn;1rbn;1vbk;23bk;26bi;2cbk;2gbk;2ibm;2rbm;33bp;36bo;3cbq;3cc0;2vc0;2vc2;29c3;1nc1;1gc2
+2188:NORTHWEST ARCTIC BOROUGH, AK:1ic9;1jce;1kce;1kcf;1ucf;1ucd;22cc;22ca;28cb;28ca;2bc9;2cc7;2ac6;2ac5;29c4;29c3;1nc1;1gc2;1jc5;1kc7;1mc8;1lc9;1jc9
+2201:PRINCE OF WALES-OUTER KETCHIKAN AREA, AK:3tdv;3ue5;45e4;47e2;46dv;46du;44ds;44dt;42du;41e0;3uds;3tds;3tdv;42du;44du;44e1;42e2;42e1;42du
+2220:SITKA BOROUGH, AK:3ndl;3mdl;3odp;3rdt;3sdt;3rdq;3rdl;3odk;3ndl
+2232:SKAGWAY-YAKUTAT-ANGOON CENSUS AREA, AK:3kdg;3nde;3pdf;3pdg;3odg;3pdh;3qdj;3qdi;3tdl;3vdj;41dn;3tdo;3rdq;3rdl;3odk;3ndl;3mdl;3ndj;3jdg;3kdg	3pdc;3qdc;3qdd;3pdd	3odd
+2240:SOUTHEAST FAIRBANKS CENSUS AREA, AK:2ucl;2tcl;2tcp;2ucp;2ucr;2vcr;2vcq;36cr;36ct;38ct;39cu;3ad1;3cd1;3ccd;3acf;38cf;35ci;35cj;34cj;2ucl
+2261:VALDEZ-CORDOVA CENSUS AREA, AK:2pd6;2pd7;2pda;2odb;2rdb;2tda;30d9;33da;33dc;38da;3cdc;3cd9;3cd1;3ad1;39cu;38ct;36ct;36cr;2vcq;2vcr;2ucr;2ucv;2tcv;2td3;2pd3;2pd6
+2270:WADE HAMPTON CENSUS AREA, AK:1hd6;1ed3;1ed0;1icq;1lcr;1ncq;1pcr;1rcr;1rcv;1rd1;1sd1;1td1;1rd2;1ld3;1kd3;1kd4;1jd5;1hd6
+2280:WRANGELL-PETERSBURG CENSUS AREA, AK:3rdq;3sdt;3rdt;3rdv;3se0;3tdv;3tds;3uds;41e0;42du;44dt;44ds;42dr;41dq;41dp;41dn;3tdo;3rdq
+2282:YAKUTAT, AK:3cd9;3ed9;3gd8;3gda;3kde;3kdg;3jdg;3idf;3cdc;3cd9
+2290:YUKON-KOYUKUK CENSUS AREA, AK:30cg;30ch;34ch;34cj;35cj;35ci;38cf;3acf;3ccd;3cc0;2vc0;2vc2;29c3;29c4;2ac5;2ac6;2cc7;2bc9;28ca;28cb;22ca;22cc;1ucd;1ucf;1vcf;1vcg;1tcj;1ucn;1scp;1rcr;1rcv;1rd1;1sd1;20d0;2dd0;2ecv;2ect;2gcq;2fcq;2fco;2gco;2hcm;2jcm;2kck;2rcl;2pcj;2pch;2vcf;30cg
+15001:HAWAII~HI:6idt;6hds;6gdr;6fdq;6gdn;6fdl;6fdj;6edj;6edi;6edh;6fdg;6gdf;6gde;6gdd;6gdc;6fdc;6fdb;6gda;6hda;6jdc;6kdc;6nde;6odg;6odh;6pdh;6qdi;6qdj;6qdk;6sdk;6rdl;6qdn;6ndo;6mdo;6ldp;6kdq;6jdq;6jdr;6jds
+15003:HONOLULU~HI:5nco;5ocn;5pcn;5pco;5qcp;5qcq;5rcq;5rcr;5scs;5sct;5rcs;5qct;5qcs;5pcs;5ncs;5ncr;5mcq;5mcp;5lco;5nco
+15005:KALAWAO~HI:64ct;64cu;63cu
+15007:KAUAI~HI:59ck;58ck;56ck;56cj;55cj;54ci;55ci;55ch;57cg;58cg;59cg;5acg;5ach;59ci;5acj	51cj;51ci;51cj;52cj;51ck;50ck;50cm;50cl;50ck
+15009:MAUI~HI:6ed3;6fd4;6ed5;6dd5;6cd5;6bd6;6ad6;69d6;69d5;69d4;69d3;68d3;67d3;67d2;67d1;67d0;68d0;69d2;6ad1;6bd1;6cd1;6dd2;6dd3	64cv;62cv;60cv;60cu;61cu;60ct;63cu;64cu;66cu;66cv;65cv	67d7;67d6;68d6;68d7	65d3;64d4;63d3;63d2;63d1;64d1;65d2;65d3

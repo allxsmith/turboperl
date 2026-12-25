@@ -6,6 +6,7 @@ year: "2003"
 sidebar_position: 2003.01
 when: "By 2003, revived 2021"
 lang: "Java applet, later the browser"
+runs: true
 ---
 
 <Facts />
@@ -14,17 +15,45 @@ A choropleth map colors each county or state by a number: people, poverty, pollu
 
 You picked up to three measures from a list of more than 300, and each one got a slider. Move the poverty slider and the map of chemical releases changed with it, instantly, county by county. The numbers came from the 2000 Census, federal health data, the National Cancer Institute's cancer mortality figures and EPA's own air, water and toxics data.
 
+<Program src="dcmaps" name="DCMaps" height={760} />
+
+## Try this
+
+1. **Drag the ends of the top slider.** They decide which counties are red, yellow and light blue.
+2. **Tick the box beside another slider.** Now only the counties in its middle stretch keep their color. Drag that stretch and watch the pattern move.
+3. **Point at a county**, or touch it, to read its numbers.
+4. **Press and hold on the map** to zoom in. Click for the whole map again.
+5. **Point at a number on a slider** to find the counties behind it.
+6. **Open a topic, choose a data set**, then say which slider it goes on.
+7. **Try the Analyzer.** `Z = 100 * (Z - X) / X` makes a new map out of two old ones.
+
+The arrows step back and forward through the maps you made, the way a browser does.
+
 ## On stage
 
 He demonstrated it to the Washington Statistical Society on 11 December 2003, and the National Center for Health Statistics invited him to show it again in March 2004. [The DC Maps talk](/software/dc-maps-talk) has its own page, with what he covered.
 
 <Notice about="DC Maps" icon="lectern" from="Washington Statistical Society" when="Seminar announcement, December 2003">Data are displayed using a county-level choropleth map of the United States.</Notice>
 
-The notices give the address of the site itself, then a page under the name turboperl at his internet provider, Erols. That is the oldest home of turboperl on the web found so far.
+## The map in 32 letters
+
+The whole country, 3,143 counties, fits in one file of 159 KB. Every corner of a county is four characters: two for how far across, two for how far down, counted in base 32. One line of his own code turns it back into a place on the screen:
+
+```java
+point.x = this.mapRect.x + Integer.parseInt(s.substring(0, 2), 32);
+```
+
+## How it runs again
+
+It was a Java applet, and browsers no longer run those. So this is a port: his classes, taken from his `dcmaps.jar` of August 2005, written again in JavaScript piece by piece. The outlines and the data are his own files.
+
+- **Checked against the original.** We ran his applet and the port side by side, with the same sliders, on all 303 data sets that still have a file. Every county had the same color in both.
+- **Made for today's screens.** The layout bends to fit a phone, and buttons are bigger.
+- **Left out:** the right-click links to government websites, because that list was not saved.
 
 ## The applet, and after
 
-It began as a Java applet. A June 2014 log from turboperl.com shows `dcmaps.html` and `dcmaps.jar` still being served to visitors. Later, web browsers moved on from Java applets.
+His first page for it was at his internet provider, Erols. By 2005 it had moved to turboperl.com with new features: map history, a floating legend and the Analyzer. A June 2014 log shows `dcmaps.html` and `dcmaps.jar` still being served to visitors.
 
 In November 2021 it came back at turboperl.sdf.org, with Covid numbers on the map:
 
@@ -32,6 +61,6 @@ In November 2021 it came back at turboperl.sdf.org, with Covid numbers on the ma
 
 ## What we have, and what we are still looking for
 
-**Found:** The announcement of his 2003 talk, two newsletters, his 2021 message and the file names.
+**Found:** The applet in versions from 2003 and 2005, the map outlines, his help pages, and the data for 308 of the 378 entries on his 2004 list.
 
-**Still looking for:** The applet, its source, and the 2021 version. There is no screenshot. The year he first wrote it is not known, only that it was up and running by 2003.
+**Still looking for:** 70 data files, marked "file not saved" in the list. Also his Java source, the data sets he added by 2006, and the 2021 version.
