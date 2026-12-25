@@ -1,0 +1,2508 @@
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+        <TITLE> J MATH </TITLE>
+		<style type="text/css" media="screen">
+		textarea#input {
+		    //height:400px;
+		    //width: 100%;
+		    font-family:monospace; font-size:15px;
+        }
+		textarea#output {
+		    //height:270px;
+		    //width: 100%;
+		    font-family:monospace; font-size:14px;
+		    background:LightYellow;
+        }
+		div#uipanel {
+			font-family:Verdana;
+			font-size:12px;
+			width: 100%;
+			float:left;
+			background:#eeeeff;
+			height:30px;
+		}
+		</style>
+   <link rel="stylesheet" href="fit.css">
+
+   <link rel="shortcut icon" type="image/png" href="favicon.png">
+
+
+<script type="text/javascript" src="math.js"></script>
+<script type="text/javascript" src="stat.js"></script>
+<script type="text/javascript" src="geometry.js"></script>
+<script type="text/javascript" src="simplex.js"></script>
+<script type="text/javascript" src="matrix.js"></script>
+<script type="text/javascript" src="romberg.js"></script>
+<script type="text/javascript" src="fmin.js"></script>
+<script type="text/javascript" src="fzero.js"></script>
+<script type="text/javascript" src="money.js"></script>
+<script type="text/javascript" src="pentamino.js"></script>
+<script type="text/javascript" src="sudoku.js"></script>
+
+
+<!-- Cephes Math Library Release 2.8:  June, 2000 -->
+
+<script type="text/javascript" src="cephes/airy.js"></script>
+<script type="text/javascript" src="cephes/bdtr.js"></script>
+<script type="text/javascript" src="cephes/bernob.js"></script>
+<!--script type="text/javascript" src="cephes/bernum.js"></script-->
+<script type="text/javascript" src="cephes/beta.js"></script>
+<script type="text/javascript" src="cephes/btdtr.js"></script>
+<script type="text/javascript" src="cephes/chbevl.js"></script>
+<script type="text/javascript" src="cephes/chdtr.js"></script>
+<!--script type="text/javascript" src="cephes/cheby.js"></script-->
+<script type="text/javascript" src="cephes/const.js"></script>
+<script type="text/javascript" src="cephes/dawsn.js"></script>
+<script type="text/javascript" src="cephes/ei.js"></script>
+<script type="text/javascript" src="cephes/eigens.js"></script>
+<script type="text/javascript" src="cephes/ellie.js"></script>
+<script type="text/javascript" src="cephes/ellik.js"></script>
+<script type="text/javascript" src="cephes/ellpe.js"></script>
+<script type="text/javascript" src="cephes/ellpj.js"></script>
+<script type="text/javascript" src="cephes/ellpk.js"></script>
+<!--script type="text/javascript" src="cephes/euclid.js"></script-->
+<script type="text/javascript" src="cephes/expn.js"></script>
+<script type="text/javascript" src="cephes/fac.js"></script>
+<script type="text/javascript" src="cephes/fdtr.js"></script>
+<!--script type="text/javascript" src="cephes/fftr.js"></script-->
+<script type="text/javascript" src="cephes/fresnl.js"></script>
+<script type="text/javascript" src="cephes/gamma.js"></script>
+<script type="text/javascript" src="cephes/gdtr.js"></script>
+<script type="text/javascript" src="cephes/gels.js"></script>
+<script type="text/javascript" src="cephes/hyp2f1.js"></script>
+<script type="text/javascript" src="cephes/hyperg.js"></script>
+<script type="text/javascript" src="cephes/i0.js"></script>
+<script type="text/javascript" src="cephes/i1.js"></script>
+<script type="text/javascript" src="cephes/iv.js"></script>
+<script type="text/javascript" src="cephes/igam.js"></script>
+<script type="text/javascript" src="cephes/igami.js"></script>
+<script type="text/javascript" src="cephes/incbet.js"></script>
+<script type="text/javascript" src="cephes/incbi.js"></script>
+<script type="text/javascript" src="cephes/j0.js"></script>
+<script type="text/javascript" src="cephes/j1.js"></script>
+<script type="text/javascript" src="cephes/jn.js"></script>
+<script type="text/javascript" src="cephes/jv.js"></script>
+<script type="text/javascript" src="cephes/k0.js"></script>
+<script type="text/javascript" src="cephes/k1.js"></script>
+<script type="text/javascript" src="cephes/kn.js"></script>
+<script type="text/javascript" src="cephes/kolmogor.js"></script>
+<!--script type="text/javascript" src="cephes/levnsn.js"></script-->
+<script type="text/javascript" src="cephes/math.js"></script>
+<!--script type="text/javascript" src="cephes/minv.js"></script-->
+<script type="text/javascript" src="cephes/mtherr.js"></script>
+<!--script type="text/javascript" src="cephes/mtransp.js"></script-->
+<script type="text/javascript" src="cephes/nbdtr.js"></script>
+<script type="text/javascript" src="cephes/ndtr.js"></script>
+<script type="text/javascript" src="cephes/ndtri.js"></script>
+<script type="text/javascript" src="cephes/pdtr.js"></script>
+<!--script type="text/javascript" src="cephes/planck.js"></script-->
+<script type="text/javascript" src="cephes/polevl.js"></script>
+<!--script type="text/javascript" src="cephes/polmisc.js"></script-->
+<script type="text/javascript" src="cephes/polrt.js"></script>
+<script type="text/javascript" src="cephes/polylog.js"></script>
+<script type="text/javascript" src="cephes/polyn.js"></script>
+<!--script type="text/javascript" src="cephes/polyr.js"></script-->
+<script type="text/javascript" src="cephes/psi.js"></script>
+<script type="text/javascript" src="cephes/revers.js"></script>
+<script type="text/javascript" src="cephes/rgamma.js"></script>
+<script type="text/javascript" src="cephes/round.js"></script>
+<script type="text/javascript" src="cephes/sici.js"></script>
+<!--script type="text/javascript" src="cephes/simpsn.js"></script-->
+<!--script type="text/javascript" src="cephes/simq.js"></script-->
+<script type="text/javascript" src="cephes/spence.js"></script>
+<script type="text/javascript" src="cephes/stdtr.js"></script>
+<script type="text/javascript" src="cephes/struve.js"></script>
+<script type="text/javascript" src="cephes/yn.js"></script>
+<script type="text/javascript" src="cephes/yv.js"></script>
+<script type="text/javascript" src="cephes/zeta.js"></script>
+<script type="text/javascript" src="cephes/zetac.js"></script>
+
+
+<!-- StatLib---Applied Statistics algorithms -->
+   <script type="text/javascript" src="asa/asa047.js"></script>
+   <script type="text/javascript" src="asa/asa058.js"></script>
+   <script type="text/javascript" src="asa/asa136.js"></script>
+
+
+<!-- Statistical Distribution R routines -->
+   <script type="text/javascript" src="stat/beta.js"></script>
+   <script type="text/javascript" src="stat/binom.js"></script>
+   <script type="text/javascript" src="stat/cauchy.js"></script>
+   <script type="text/javascript" src="stat/chisq.js"></script>
+   <script type="text/javascript" src="stat/exp.js"></script>
+   <script type="text/javascript" src="stat/f.js"></script>
+   <script type="text/javascript" src="stat/gamma.js"></script>
+   <script type="text/javascript" src="stat/geom.js"></script>
+   <script type="text/javascript" src="stat/hyper.js"></script>
+   <script type="text/javascript" src="stat/lnorm.js"></script>
+   <script type="text/javascript" src="stat/logis.js"></script>
+   <script type="text/javascript" src="stat/nbinom.js"></script>
+   <script type="text/javascript" src="stat/norm.js"></script>
+   <script type="text/javascript" src="stat/pois.js"></script>
+   <script type="text/javascript" src="stat/t.js"></script>
+   <script type="text/javascript" src="stat/unif.js"></script>
+   <script type="text/javascript" src="stat/weibull.js"></script>
+
+
+<!-- GeoSphere R routines -->
+   <script type="text/javascript" src="geosphere/alongTrack.js"></script>
+   <script type="text/javascript" src="geosphere/antipodal.js"></script>
+   <script type="text/javascript" src="geosphere/areaPolygon.js"></script>
+   <script type="text/javascript" src="geosphere/bearing.js"></script>
+   <script type="text/javascript" src="geosphere/bearingRhumb.js"></script>
+   <script type="text/javascript" src="geosphere/cBuffer.js"></script>
+   <script type="text/javascript" src="geosphere/centroid.js"></script>
+   <script type="text/javascript" src="geosphere/destPoint.js"></script>
+   <script type="text/javascript" src="geosphere/destPointRhumb.js"></script>
+   <script type="text/javascript" src="geosphere/dist2gc.js"></script>
+   <script type="text/javascript" src="geosphere/dist2Line.js"></script>
+   <script type="text/javascript" src="geosphere/distCosines.js"></script>
+   <script type="text/javascript" src="geosphere/distHaversine.js"></script>
+   <script type="text/javascript" src="geosphere/distMeeus.js"></script>
+   <script type="text/javascript" src="geosphere/distRhumb.js"></script>
+   <script type="text/javascript" src="geosphere/distVincentyEllipsoid.js"></script>
+   <script type="text/javascript" src="geosphere/distVincentySphere.js"></script>
+   <script type="text/javascript" src="geosphere/finalBearing.js"></script>
+   <script type="text/javascript" src="geosphere/gcIntermediate.js"></script>
+   <script type="text/javascript" src="geosphere/gcIntersect.js"></script>
+   <script type="text/javascript" src="geosphere/gcIntersectBearing.js"></script>
+   <script type="text/javascript" src="geosphere/gcLat.js"></script>
+   <script type="text/javascript" src="geosphere/gcLon.js"></script>
+   <script type="text/javascript" src="geosphere/gcMaxLat.js"></script>
+   <script type="text/javascript" src="geosphere/greatCircle.js"></script>
+   <script type="text/javascript" src="geosphere/greatCircleBearing.js"></script>
+   <script type="text/javascript" src="geosphere/horizon.js"></script>
+   <script type="text/javascript" src="geosphere/mercator.js"></script>
+   <script type="text/javascript" src="geosphere/cartesian.js"></script>
+   <script type="text/javascript" src="geosphere/midPoint.js"></script>
+   <script type="text/javascript" src="geosphere/onGreatCircle.js"></script>
+   <script type="text/javascript" src="geosphere/perimeter.js"></script>
+   <script type="text/javascript" src="geosphere/randomCoordinates.js"></script>
+   <script type="text/javascript" src="geosphere/regularCoordinates.js"></script>
+   <script type="text/javascript" src="geosphere/helper.js"></script>
+
+<script>
+
+
+		/*
+		 * App:         J Math
+		 * Version:     1.2.5
+		 * Purpose:     Math/Stat javascript tool
+		 * Author:      turboperl
+		 *
+		 * Copyright 1998-2019 turboperl, all rights reserved.
+		 *
+		 * This app is free software, under either the GPL v2 license or a
+		 * BSD style license.
+		 *
+		 * This app is distributed in the hope that it will be useful,
+		 * but WITHOUT ANY WARRANTY; without even the implied warranty of
+		 * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+		 */
+
+
+String.prototype.ltrim = function () { return this.replace(/^\s+/, ''); }
+String.prototype.rtrim = function () { return this.replace(/\s+$/, ''); }
+String.prototype.ucfirst = function () { return this[0].toUpperCase() + this.substr(1).toLowerCase(); }
+
+Object.prototype.keys = function ()
+{
+   var keys=[];
+   for (var k in this)
+      if (this.hasOwnProperty(k))
+         keys.push(k);
+   return keys;
+}
+Object.prototype.reverse = function()
+{
+   var hash = {};
+   for (var k in this)
+      if (this.hasOwnProperty(k))
+         hash[this[k]] = k;
+   return hash;
+}
+
+/*
+ *
+ * Built-in protypes: 
+ *    map, any, every, find, findindex, filter (same as grep) -- all take callbacks
+ *
+ *
+ * Array.from("ABCDE") 
+ * >>> ['A','B','C','D','E']
+ *
+ *
+ *
+ */
+Array.prototype.grep = function (fn)
+// example: x.grep(function(e){return e <= 3}) where fn returns boolean
+// returns a vector of the elments of x for which the comparison operation is true,
+// in this example the values of x for which x[i] <= 3
+{
+   for (var i=0, z=[], l=this.length; i<l; i++)
+      if (fn(this[i],i)) z.push(this[i]);
+   return z;
+}
+Array.prototype.which = function (fn)
+// like grep only returns the indices when fn true
+// example: x.which(function(e){return e <= 3}) where fn returns boolean
+// returns a vector of the indices of x for which the comparison operation is true,
+// in this example the values of i for which x[i] <= 3
+// python: def which(x,fn): return [i for i,e in enumerate(x) if fn(e)]
+{
+   for (var i=0, z=[], l=this.length; i<l; i++)
+       if (fn(this[i],i)) z.push(i);
+   return z;
+}
+Array.prototype.flat = function()
+{
+   var b = Array.prototype.concat.apply([], this);
+   if (b.length != this.length) b = b.flat();
+   return b;
+}
+Array.prototype.sign  = function () { return this.map(function(x){return (x>0) ? 1 : (x<0 ? -1 : 0)}) }
+Array.prototype.trunc = function ()
+{
+   return this.map(function(x){return (x<0) ? Math.ceil(x) : Math.floor(x)});
+}
+Array.prototype.contains = function(c) {return (this.indexOf(c) != -1) }
+Array.prototype.indexesOf = function(c)
+{
+    var z=[];
+    for (var i=0,n=this.length; i<n; i++)
+        if (this[i] == c) z.push(i);
+    return z;
+}
+Array.prototype.count = function(c)
+{
+    for (var count=0, i=this.length; i--; )
+        if (this[i] == c) count++;
+    return count;
+}
+Array.prototype.isequal = function(y)
+{  // x.isequal(y) returns true if x==y element by element, false otherwise
+    if (this.length != y.length) return false;
+    for (var i=this.length; i--; )
+        if (this[i] != y[i]) return false;
+    return true;
+}
+Array.prototype.match = function(y)
+{  // x.match(y) returns an array of the same length as x with the elements
+   // of x which are in y (undefined otherwise)
+    var z=[];
+    for (var i=0,n=this.length; i<n; i++)
+        z.push((this[i] == y[i]) ? this[i] : undefined);
+    return z;
+}
+// set intersect, union, complement
+Array.prototype.intersect = function(x)
+{  // elements in both A and B
+    var z=[];
+    for (var i=0,n=this.length; i<n; i++)
+        if (x.indexOf(this[i]) != -1) z.push(this[i]);
+    return z;
+}
+Array.prototype.complement = function(x)
+{  // elements of A not in x
+    var z=[];
+    for (var i=0,n=this.length; i<n; i++)
+        if (x.indexOf(this[i]) == -1) z.push(this[i]);
+    return z;
+}
+Array.prototype.union = function(x)
+{  // elements of A,B
+    return this.concat(x);
+}
+
+/*
+ * Array.prototype.reduce - reduces array to a number
+ * example: this.reduce(function(x,y){return x+y}) is same as x.sum()
+ * example: this.reduce(function(x,y){return x*y}) is same as x.prod()
+ */
+Array.prototype.min  = function() { return this.reduce(function(x,y){return Math.min(x,y)}) }
+Array.prototype.max  = function() { return this.reduce(function(x,y){return Math.max(x,y)}) }
+Array.prototype.sum  = function() { return this.reduce(function(x,y){return x + y}) }
+Array.prototype.prod = function() { return this.reduce(function(x,y){return x * y}) }
+Array.prototype.any  = function() { return this.reduce(function(x,y){return x || y}) }
+Array.prototype.all  = function() { return this.reduce(function(x,y){return x && y}) }
+
+Array.prototype.cumsum = function()
+{
+   var len = this.length,
+      sums = this.slice();
+   for (var i=1; i<len; i++)
+      sums[i] += sums[i - 1];
+   return sums;
+}
+Array.prototype.cumprod = function()
+{
+   var len = this.length,
+      prods = this.slice();
+   for (var i=1; i<len; i++)
+      prods[i] *= prods[i - 1];
+   return prods;
+}
+Array.prototype.mean = function () { return this.sum() / this.length; }
+Array.prototype.gmean = function()
+{
+   for (var i=0,ret=1,l=this.length; i<l; i++)
+      ret *= Math.abs(this[i]);
+   return Math.pow(ret, 1 / this.length);
+}
+Array.prototype.hmean = function()
+{
+// the reciprocal of the arithmetic mean of the reciprocals.
+   return 1/rep(1,this.length).div(this).mean();
+}
+Array.prototype.moment = function (k,isSample)
+{
+   var mean = this.mean(),
+   n = this.length;
+   for (var i=0,sum=0; i<n; i++)
+      sum += Math.pow(this[i] - mean, k);
+   return isSample ? sum/(n-1) : sum/n;
+}
+Array.prototype.meandev = function ()
+{
+   var mean = this.mean(),
+       n = this.length;
+   for (var i=0,sum=0; i<n; i++)
+      sum += Math.abs(this[i] - mean);
+   return sum / n;
+}
+Array.prototype.ma = function (i,period)
+{
+   return this.slice(i-(period-1),i+1).mean();
+}
+
+//////////////// Polygon point array prototypes //////////////////////////////////
+
+
+Array.prototype.polyswap = function ()
+{  // polygon swaps lat for lon
+   return this.map(function(p){return [p[1],p[0]]});
+}
+/**
+ * Calculates the area of a spherical polygon where the sides of the polygon are great circle
+ * arcs joining the vertices.
+ *
+ * @param   {LatLon[]} polygon - Array of points defining vertices of the polygon
+ * @param   {number} [radius=6371e3] - (Mean) radius of earth (defaults to radius in metres).
+ * @returns {number} The area of the polygon, in the same units as radius.
+ *
+ * @example
+ *   var polygon = [new LatLon(0,0), new LatLon(1,0), new LatLon(0,1)];
+ *   var area = LatLon.areaOf(polygon); // 6.18e9 m²
+ */
+Array.prototype.areaSphericalPoly = function (radius)
+{
+    // uses method due to Karney: osgeo-org.1560.x6.nabble.com/Area-of-a-spherical-polygon-td3841625.html;
+    // for each edge of the polygon, tan(E/2) = tan(??/2)·(tan(?1/2) + tan(?2/2)) / (1 + tan(?1/2)·tan(?2/2))
+    // where E is the spherical excess of the trapezium obtained by extending the edge to the equator
+    var polygon = this;
+    var R = (radius === undefined) ? 6371e3 : radius;
+
+    // close polygon so that last point equals first point
+    var closed = polygon[0].isequal(polygon[polygon.length-1]);
+    if (!closed) polygon.push(polygon[0]);
+
+    var nVertices = polygon.length - 1;
+
+    var S = 0; // spherical excess in steradians
+    var toRad = Math.PI/180;
+    for (var v=0; v<nVertices; v++) {
+        var lat1 = polygon[v][1]   * toRad;
+        var lat2 = polygon[v+1][1] * toRad;
+        var dlon = (polygon[v+1][0] - polygon[v][0]) * toRad;
+        var E = 2 * Math.atan2(Math.tan(dlon/2) * (Math.tan(lat1/2)+Math.tan(lat2/2)), 1 + Math.tan(lat1/2)*Math.tan(lat2/2));
+        S += E;
+    }
+
+    if (isPoleEnclosedBy(polygon)) S = Math.abs(S) - 2*Math.PI;
+
+    var A = Math.abs(S * R*R); // area in units of R
+
+    if (!closed) polygon.pop(); // restore polygon to pristine condition
+
+    return A;
+
+    // returns whether polygon encloses pole: sum of course deltas around pole is 0° rather than
+    // normal ±360°: blog.element84.com/determining-if-a-spherical-polygon-contains-a-pole.html
+    function isPoleEnclosedBy(polygon) {
+        // TODO: any better test than this?
+        var S = 0;
+        var prevBrng = bearing(polygon[0],polygon[1]);
+        for (var v=0; v<polygon.length-1; v++) {
+            var initBrng = bearing(polygon[v],polygon[v+1]);
+            var finalBrng = finalBearing(polygon[v],polygon[v+1]);
+            S += (initBrng - prevBrng + 540) % 360 - 180;
+            S += (finalBrng - initBrng + 540) % 360 - 180;
+            prevBrng = finalBrng;
+        }
+        var initBrng = bearing(polygon[0],polygon[1]);
+        S += (initBrng - prevBrng + 540) % 360 - 180;
+        // TODO: fix (intermittant) edge crossing pole - eg (85,90), (85,0), (85,-90)
+        var enclosed = Math.abs(S) < 90; // 0°-ish
+        return enclosed;
+    }
+}
+Array.prototype.pathlength = function (fn)
+{  // polygon length
+   if (typeof fn === 'undefined')
+      fn = function(p1,p2){return Math.sqrt((p1[0]-p2[0])*(p1[0]-p2[0])+(p1[1]-p2[1])*(p1[1]-p2[1]))};
+   for (var i=0, len=this.length, d=0; i<len-1; i++)
+      d += fn(this[i],this[i+1]);
+   return d;
+}
+Array.prototype.area = function ()
+{  // polygon area
+   var area=0;
+   for (var i=0, len=this.length, j=len-1; i<len; j=i++)
+      area += (this[i][0] * this[j][1] - this[i][1] * this[j][0]);
+   return Math.abs(area)/2;
+}
+Array.prototype.perimeter = function (fn)
+{  // closed polygon length
+   if (typeof fn === 'undefined')
+      fn = function(p1,p2){return Math.sqrt((p1[0]-p2[0])*(p1[0]-p2[0])+(p1[1]-p2[1])*(p1[1]-p2[1]))};
+   for (var i=0, len=this.length, j=len-1, d=0; i<len; j=i++)
+      d += fn(this[i],this[j]);
+   return d;
+}
+Array.prototype.centroid = function ()
+{  // polygon centroid
+   var area=0,x=0,y=0;
+   for (var i=0, len=this.length, j=len-1; i<len; j=i++) {
+      var a = this[i];
+      var b = this[j]
+      f = a[0] * b[1] - b[0] * a[1];
+      x += (a[0] + b[0]) * f;
+      y += (a[1] + b[1]) * f;
+      area += f;
+    }
+    area *= 3;
+    return [x / area, y / area];
+}
+Array.prototype.box = function ()
+{  // polygon bounding box
+   var xmin,ymin,xmax,ymax;
+   for (var i=0; i<this.length; i++) {
+      var p = this[i];
+      if (!i || p[0] < xmin) xmin = p[0];
+      if (!i || p[0] > xmax) xmax = p[0];
+      if (!i || p[1] < ymin) ymin = p[1];
+      if (!i || p[1] > ymax) ymax = p[1];
+    }
+    return [xmin, ymin, xmax, ymax];
+}
+Array.prototype.point_in_polygon = function(p)
+// PNPOLY - Point Inclusion in Polygon Test
+// W. Randolph Franklin
+// http://www.ecse.rpi.edu/Homepages/wrf/Research/Short_Notes/pnpoly.html
+{
+   return point_in_polygon(p,this);
+}
+
+//////////////// Projections //////////////////////////////////
+
+
+Array.prototype.cartesian = function (inverse,r)
+{  // cartesian projection
+   return cartesian(this,inverse,r);
+}
+
+Array.prototype.mercator = function(inverse,r)
+{  // Mercator cylindrical projection -- not equal area
+   return mercator(this,inverse,r);
+}
+
+Array.prototype.lambert = function(inverse)
+{  // Lambert cylindrical equal-area projection
+   var toRad=Math.PI/180;
+   if (inverse)
+      return this.map(function(p){ return [(p[0])/toRad, Math.asin(p[1])/toRad] });
+   return this.map(function(p){ return [p[0]*toRad, Math.sin(p[1]*toRad)] });
+}
+
+Array.prototype.lambertAz = function()
+{  // Lambert azimuthal equal-area projection
+   var x,y,z,X,Y,lat,lon, toRad=Math.PI/180;
+   for (var i=0, XY=[]; i<this.length; i++) {
+      lon = this[i][0] * toRad;
+      lat = this[i][1] * toRad;
+      x = Math.cos(lat) * Math.cos(lon);
+      y = Math.cos(lat) * Math.sin(lon);
+      z = Math.sin(lat);
+      X = Math.sqrt(2/(1-z))*x;
+      Y = Math.sqrt(2/(1-z))*y;
+      XY.push([X,Y]);
+   }
+   return XY;
+}
+///////////////////////////////////////////////////////////////////////////////
+
+Array.prototype.lin = function (a,b,v)
+// returns array au+bv
+{
+   if (isNaN(b)) {
+      for (var i=0,z=[],n=this.length; i < n; i++)
+         z.push(a*this[i]);
+   }
+   else {
+      for (var i=0,z=[],n=this.length; i < n; i++)
+         z.push(a*this[i] + b*v[i]);
+   }
+   return z;
+}
+Array.prototype.scale = function (center,factor)
+{
+   if (isNaN(center) || isNaN(factor)) {
+      warn("Aborted scale. Missing scale factors.");
+      return rep(NaN,this.length);
+   }
+   for (var i=0,z=[],n=this.length; i < n; i++)
+       z.push(factor*(this[i] - center));
+   return z;
+}
+Array.prototype.zscore = function () { return this.scale(this.mean(),1/this.stdev()); }
+Array.prototype.trim = function(proportiontocut)
+{
+   /*
+   Slices off the passed proportion of items from BOTH ends of the passed
+   list (i.e., with proportiontocut=0.1, slices 'leftmost' 10% AND 'rightmost'
+   10% of scores.  Assumes list is sorted by magnitude.  Slices off LESS if
+   proportion results in a non-integer slice index (i.e., conservatively
+   slices off proportiontocut).
+
+   Usage:   trim (proportiontocut)
+   Returns: trimmed version of array
+   */
+       var lowercut = Math.floor(proportiontocut*this.length),
+       uppercut = this.length - lowercut;
+       return this.slice(lowercut,uppercut)
+}
+Array.prototype.trimLeft = function(proportiontocut)
+{
+/*
+Slices off the passed proportion of items from 'Left' end of the passed
+array (i.e., if proportiontocut=0.1, slices off 'leftmost'
+10% of scores).  Slices off LESS if proportion results in a non-integer
+slice index (i.e., conservatively slices off proportiontocut).
+
+Usage:   trimLeft (proportiontocut)
+Returns: trimmed 'left' version of array
+*/
+   if (arguments.length < 1) {
+      warm('Usage: trimLeft(proportiontocut)');
+      return null;
+   }
+   var n = this.length,
+       m = Math.floor(proportiontocut * n);
+       return this.slice(m,n);
+}
+Array.prototype.trimRight = function(proportiontocut)
+{
+/*
+Slices off the passed proportion of items from 'Right' end of the passed
+array (i.e., if proportiontocut=0.1, slices off 'rightmost'
+10% of scores).  Slices off LESS if proportion results in a non-integer
+slice index (i.e., conservatively slices off proportiontocut).
+
+Usage:   trimRight (proportiontocut)
+Returns: trimmed 'right' version of array
+*/
+   if (arguments.length < 1) {
+      warm('Usage: trimRight(proportiontocut)');
+      return null;
+   }
+   var n = this.length,
+       m = Math.floor(proportiontocut * n);
+   return this.slice(0,n-m);
+}
+/////////////////////////////////  S T A T I S T I C S  //////////////////////////
+Array.prototype.variance = function () { return this.moment(2,true); }
+Array.prototype.stdev  = function () { return Math.sqrt(this.variance()); }
+Array.prototype.pvariance = function () { return this.moment(2); }
+Array.prototype.pstdev  = function () { return Math.sqrt(this.pvariance()); }
+Array.prototype.range = function () { return this.max() - this.min(); }
+Array.prototype.median = function ()
+{
+    var n = this.length;
+    // sort copy of array because sort is in place
+    var sorted = this.slice().sort(function(a,b){return a-b});
+    if (n % 2) // Odd
+    {
+        var middle = Math.floor(n / 2);
+        var median = sorted[middle];
+    }
+    else       // Even
+    {
+        var middle = n / 2;
+        var median = (sorted[middle-1] + sorted[middle]) / 2;
+    }
+    return median;
+}
+Array.prototype.cov = function (y)
+{
+   if (this.length != y.length) {
+      warn("raise ValueError('Input values not paired.  Aborting.");
+      return NaN;
+   }
+   var n = this.length;
+   var cov = (this.dot(y) - n*this.mean()*y.mean()) / (n-1);
+   return cov;
+}
+Array.prototype.corr = function (y)
+{
+   if (this.length != y.length) {
+      warn("raise ValueError('Input values not paired.  Aborting.");
+      return NaN;
+   }
+   return this.cov(y)/(this.stdev()*y.stdev());
+}
+Array.prototype.cv = function () { return 100 * this.stdev()/this.mean(); }
+Array.prototype.skew = function () { return this.moment(3)/Math.pow(this.moment(2),1.5); }
+Array.prototype.kurtosis = function () { return this.moment(4)/Math.pow(this.moment(2),2); }
+Array.prototype.sortNumber = function (descending)
+{
+    if (descending) // Descending
+        return this.sort(function (a, b) { return b - a });
+    else // Ascending, default
+        return this.sort(function (a, b) { return a - b });
+}
+///////////////////////////////////////////////////////////////////////////////
+Array.prototype.choice = function ()
+{
+   return this[Math.floor(Math.random()*this.length)];
+}
+Array.prototype.freq = function ()
+{
+   for (var i=0, n={}, l=this.length; i<l; i++)
+      if (this[i] in n) n[this[i]]++; else n[this[i]] = 1;
+   return n;
+}
+Array.prototype.mode = function ()
+{  // returns the mode, or all items with the same frequency
+   var n = this.freq(),
+       keys=n.keys();
+   var sortedkeys = keys.sort(function(a,b) {return n[b]-n[a]});
+   var mode = [];
+   if (n[sortedkeys[0]] == 1) return mode;
+   for (var i=0, l=sortedkeys.length; i<l; i++)
+      if (n[sortedkeys[i]] == n[sortedkeys[0]])
+         mode.push(sortedkeys[i]);
+   return mode;
+}
+Array.prototype.quantile = function (p)
+// The algoritm linearly interpolates between order statistics
+// assuming that the ith order statistic is the (i-1)/(x.length-1) quantile
+{
+   var n = this.length,
+       x = this.slice().sortNumber(),
+       q = [];
+   for (var i=0; i<p.length; i++) {
+      var j = Math.floor(p[i]*(n-1));
+      q.push(x[j]+(p[i]*(n-1)-j)*(x[j+1]-x[j]));
+   }
+   return q;
+}
+Array.prototype.shuffle = function ()
+{ // returns Fisher-Yates shuffle
+   var y = this.slice();
+   for (var k,tmp,i=this.length; i-- ; ) {
+      k = Math.floor(Math.random() * (i+1));
+      tmp = y[i];
+      y[i] = y[k];
+      y[k] = tmp;
+   }
+   return y;
+}
+Array.prototype.unique = function ()
+{  // returns unique elements of the array.
+   var uniques = [];
+   for (var i=0, l=this.length; i<l; i++)
+      if (uniques.indexOf(this[i]) == -1)
+         uniques.push(this[i]);
+   return uniques;
+}
+Array.prototype.count = function (key)
+{
+   for (var i=0,count=0,l=this.length; i<l; i++)
+      if (key == this[i]) count++;
+   return count;
+}
+Array.prototype.diff = function(lag) {
+   if (isNaN(lag)) lag=1;
+   for (var i=1,z=[],n=this.length; i < n; i++)
+      z.push(this[i] - this[i-1]);
+   return (lag > 1) ? z.diff(lag-1) : z;
+}
+Array.prototype.chi2fit = function (y)
+{
+   if (typeof y === 'number')
+      y = rep(y,this.length);
+   for (var n=this.length, s=0, d; n-- ; ) {
+      d = this[n] - y[n];
+      s += d*d/y[n];
+   }
+   return s;
+}
+Array.prototype.lsfit = function (x)
+{
+   for (var i=0, n=this.length, sx=0, sy=0, sxx=0, sxy=0; i<n ; i++) {
+      sx+=x[i]; sy+=this[i]; sxx+=x[i]*x[i]; sxy+=x[i]*this[i];
+   }
+   var b = (n*sxy-sx*sy)/(n*sxx-sx*sx);
+   var a = (sy-b*sx)/n;
+   return [a,b];
+}
+Array.prototype.dot = function (y)
+{
+   if (typeof y === 'number')
+      y = rep(y,this.length);
+   for (var n=this.length, s=0; n-- ; )
+      s += this[n] * y[n];
+   return s;
+}
+Array.prototype.wmean = function (w) { return this.dot(w)/w.sum(); }
+Array.prototype.normalize = function()
+{
+   var len = 1/Math.sqrt(this.dot(this));
+   return this.map(function(e){return e*len});
+}
+/**
+ * Computes the cross product of two vec3's
+ */
+Array.prototype.cross = function(b)
+{
+   var ax = this[0], ay = this[1], az = this[2];
+   var bx = b[0], by = b[1], bz = b[2];
+   out = new Array(3);
+   out[0] = ay * bz - az * by;
+   out[1] = az * bx - ax * bz;
+   out[2] = ax * by - ay * bx;
+   return out;
+}
+
+/**
+ * Performs a linear interpolation between two arrays
+ */
+Array.prototype.interpolate = function(b, t)
+{
+   return this.map(function(i,e){return this[i] + t*(b[i]-this[i])});
+}
+
+Array.prototype.ss   = function() { return this.dot(this); }
+Array.prototype.edistance = function (y)
+{  // euclidean distance
+   for (var i=0,d=0,n=this.length; i<n; i++)
+      d += (this[i] - y[i]) * (this[i] - y[i]);
+   return Math.sqrt(d);
+}
+Array.prototype.mdistance = function (y)
+{  // Manhattan distance
+   for (var i=0,d=0,n=this.length; i<n; i++)
+      d += Math.abs(this[i] - y[i]);
+   return d;
+}
+Array.prototype.norm = function (p)
+{
+   if (isNaN(p))
+      return Math.sqrt(this.dot(this));
+   for (var i=0,sum=0,n=this.length; i<n; i++)
+       sum += Math.pow(Math.abs(this[i]), p);
+   return Math.pow(sum, 1 / p);
+}
+// computes the angle between two vectors in rads
+Array.prototype.angle = function(arg)
+{
+    return Math.acos(this.dot(arg) / (this.norm() * arg.norm()));
+}
+Array.prototype.norm2 = function () { return this.dot(this) }
+Array.prototype.add  = function (y)
+{
+   if (typeof y === 'number')
+      y = rep(y,this.length);
+   for (var i=0, z=[], l=this.length; i<l; i++)
+      z.push(this[i] + y[i]);
+   return z;
+}
+Array.prototype.sub = function (y)
+{
+   if (typeof y === 'number')
+      y = rep(y,this.length);
+   for (var i=0, z=[], l=this.length; i<l; i++)
+      z.push(this[i] - y[i]);
+   return z;
+}
+Array.prototype.mul = function (y)
+{
+   if (typeof y === 'number')
+      y = rep(y,this.length);
+   for (var i=0, z=[], l=this.length; i<l; i++)
+      z.push(this[i] * y[i]);
+   return z;
+}
+Array.prototype.sqr = function () { return this.mul(this); }
+Array.prototype.div = function (y)
+{
+   if (typeof y === 'number')
+      y = rep(y,this.length);
+   for (var i=0, z=[], l=this.length; i<l; i++)
+      z.push(this[i] / y[i]);
+   return z;
+}
+Array.prototype.eq = function (y)
+{
+   if (typeof y === 'number')
+       y = rep(y,this.length);
+   for (var i=0, z=[], l=this.length; i<l; i++)
+       z.push(this[i] == y[i]);
+   return z;
+}
+Array.prototype.ne = function (y)
+{
+   if (typeof y === 'number')
+      y = rep(y,this.length);
+   for (var i=0, z=[], l=this.length; i<l; i++)
+      z.push(this[i] != y[i]);
+   return z;
+}
+Array.prototype.gt = function (y)
+{
+   if (typeof y === 'number')
+      y = rep(y,this.length);
+   for (var i=0, z=[], l=this.length; i<l; i++)
+      z.push(this[i] > y[i]);
+   return z;
+}
+Array.prototype.lt = function (y)
+{
+   if (typeof y === 'number')
+      y = rep(y,this.length);
+   for (var i=0, z=[],l=this.length; i<l; i++)
+      z.push(this[i] < y[i]);
+   return z;
+}
+Array.prototype.le = function (y)
+{
+   if (typeof y === 'number')
+      y = rep(y,this.length);
+   for (var i=0, z=[],l=this.length; i<l; i++)
+      z.push(this[i] <= y[i]);
+   return z;
+}
+Array.prototype.ge = function (y)
+{
+   if (typeof y === 'number')
+      y = rep(y,this.length);
+   for (var i=0, z=[],l=this.length; i<l; i++)
+      z.push(this[i] >= y[i]);
+   return z;
+}
+Array.prototype.and = function (y)
+{
+   if (typeof y === 'number')
+      y = rep(y,this.length);
+   for (var i=0, z=[],l=this.length; i<l; i++)
+      z.push(this[i] && y[i]);
+   return z;
+}
+Array.prototype.or = function (y)
+{
+   if (typeof y === 'number')
+      y = rep(y,this.length);
+   for (var i=0, z=[],l=this.length; i<l; i++)
+      z.push(this[i] || y[i]);
+   return z;
+}
+Array.prototype.mod = function (y)
+{
+   var z = [];
+   if (typeof y === 'number')
+      y = rep(y,this.length);
+   for (var i=0,n=this.length; i<n; i++)
+      z.push(this[i] % y[i]);
+   return z;
+}
+Array.prototype.pow = function (y)
+{
+   var z = [];
+   if (typeof y === 'number')
+      y = rep(y,this.length);
+   for (var i=0,n=this.length; i<n; i++)
+      z.push(Math.pow(this[i],y[i]));
+   return z;
+}
+Array.prototype.translat = function (dict)
+{
+   z = [];
+   for (var i=0,n=this.length; i<n; i++)
+      z.push(dict[this[i]]);
+   return z;
+}
+Array.prototype.select = function (by)
+{
+   var z = [];
+   if (typeof by[0] === "number")        // by is index
+      for (var i=0,n=by.length; i<n; i++)
+         z.push(this[by[i]]);
+   else if (typeof by[0] === "boolean")  // by is boolean and of same length as this
+      for (var i=0,n=by.length; i<n; i++)
+         if (by[i]) z.push(this[i]);
+   return z;
+}
+Array.prototype.recode = function (by,y)
+{
+/* recodes the elements of x to y according to the by array
+   x = [1,2,3,4,5]
+   x.recode([1,3,4],-2) returns [1,-2,3,-2,-2]
+   x.recode(eq(x,2),-1) returns [1,-1,3,4,5]
+   where eq(x,2) = [false,true,false,false,false]
+*/
+   var z = this.slice(0);
+   if (typeof y === "number")
+      y = rep(y,by.length);
+   if (typeof by[0] === "number")        // by is index
+      for (var i=0; i<by.length; i++)
+          z[by[i]] = y[i];
+   else if (typeof by[0] === "boolean")  // by is boolean and of same length as this
+      for (var i=0,n=this.length; i<n; i++)
+         if (by[i]) z[i] = y[i];
+   return z;
+}
+
+/* Math prototypes  */
+Array.prototype.abs   = function() { return this.map(Math.abs);   }
+Array.prototype.acos  = function() { return this.map(Math.acos);  }
+Array.prototype.asin  = function() { return this.map(Math.asin);  }
+Array.prototype.atan  = function() { return this.map(Math.atan);  }
+Array.prototype.ceil  = function() { return this.map(Math.ceil);  }
+Array.prototype.cos   = function() { return this.map(Math.cos);   }
+Array.prototype.exp   = function() { return this.map(Math.exp);   }
+Array.prototype.floor = function() { return this.map(Math.floor); }
+Array.prototype.log   = function() { return this.map(Math.log);   }
+Array.prototype.sin   = function() { return this.map(Math.sin);   }
+Array.prototype.sqrt  = function() { return this.map(Math.sqrt);  }
+Array.prototype.tan   = function() { return this.map(Math.tan);   }
+
+Array.prototype.round = function(digits) { return round(this,digits) }
+
+function compareNumbers(a, b) { return (a - b); }
+function cmp(a,b) { return a < b ? -1 : a > b ? 1 : 0; }
+
+function copy()
+{
+   var y = [];
+   for (var i=0; i<arguments.length; i++)
+      y = y.concat(arguments[i]);
+   return y;
+}
+
+function factorial(n)
+{
+   for (var i=1,y=1; i<=n; i++)
+      y *= i;
+   return y;
+}
+
+function generate(n,i1,i2)
+// with replacement sample of n numbers in the range i1 to i2
+{
+   var y = [];
+   var k = i2-i1+1;
+   for (var i=0; i<n; i++)
+      y[i] = i1 + Math.floor(k*Math.random())
+   return y;
+}
+
+/* wrappers for Math libary so they can be called without Math. prefix */
+function abs(x)   { return (typeof x==='number') ? Math.abs(x)   : x.map(Math.abs)  }
+function asin(x)  { return (typeof x==='number') ? Math.asin(x)  : x.map(Math.asin) }
+function acos(x)  { return (typeof x==='number') ? Math.acos(x)  : x.map(Math.acos) }
+function atan(x)  { return (typeof x==='number') ? Math.atan(x)  : x.map(Math.atan) }
+function ceil(x)  { return (typeof x==='number') ? Math.ceil(x)  : x.map(Math.ceil) }
+function cos(x)   { return (typeof x==='number') ? Math.cos(x)   : x.map(Math.cos)  }
+function exp(x)   { return (typeof x==='number') ? Math.exp(x)   : x.map(Math.exp)  }
+function floor(x) { return (typeof x==='number') ? Math.floor(x) : x.map(Math.floor)}
+function log(x)   { return (typeof x==='number') ? Math.log(x)   : x.map(Math.log)  }
+function pow(x,r) { return (typeof x==='number') ? Math.pow(x,r) : x.pow(r) }
+function sin(x)   { return (typeof x==='number') ? Math.sin(x)   : x.map(Math.sin) }
+function sqrt(x)  { return (typeof x==='number') ? Math.sqrt(x)  : x.map(Math.sqrt) }
+function tan(x)   { return (typeof x==='number') ? Math.tan(x)   : x.map(Math.tan) }
+
+
+/* lambda functions max,min with arrays */
+
+function max(x,f)
+{
+   var n=x.length, fmax=-Infinity, fv;
+   while (n--) {
+      fv = f(x[n]);
+      if (fv > fmax) {
+         xmax = x[n];
+         fmax = fv;
+      }
+   }
+   return xmax;
+}
+
+function min(x,f)
+{
+   var n=x.length, fmin=Infinity, fv;
+   while (n--) {
+      fv = f(x[n]);
+      if (fv < fmin) {
+         xmin= x[n];
+         fmin = fv;
+      }
+   }
+   return xmin;
+}
+
+/* functions calling arrays */
+//function min()       { return (typeof arguments[0]==='object') ? arguments[0].min() : Array.from(arguments).min() }
+//function max()       { return (typeof arguments[0]==='object') ? arguments[0].max() : Array.from(arguments).max() }
+function sum()       { return (typeof arguments[0]==='object') ? arguments[0].sum() : Array.from(arguments).sum() }
+function mean(x)     { return (typeof arguments[0]==='object') ? arguments[0].mean(): Array.from(arguments).mean() }
+function ss(x)       { return x.dot(x) }
+function variance(x) { return x.moment(2) }
+function cov(x,y)    { return x.cov(y) }
+function sd(x)       { return Math.sqrt(x.moment(2)) }
+function range(x)    { return x.range()}
+function trunc(x)    { return (typeof x==='number') ? (x<0 ? Math.ceil(x) : Math.floor(x)) : x.trunc(); }
+function sqr(x)      { return (typeof x==='number') ?  x*x : x.map(function(e){return e*e}) }
+function round(x,digits)
+{
+   if (!digits) digits=0;
+   var pow10 = Math.pow(10,digits);
+   if (typeof x==='number')
+      return Math.round(x*pow10)/pow10;
+   return x.map(function(e){return Math.round(e*pow10)/pow10});
+}
+
+function rint(n,a,b)
+{
+//  returns n random integers in the range a to b, inclusive
+    if (arguments.length < 3) {
+      warn("Aborted rint. Three parameters required.\n Usage: ranint(n,a,b)");
+      return null;
+    }
+    for (var i=0, y=[]; i<n; i++)
+       y.push(Math.floor(Math.random() * (b - a + 1) + a));
+    return y;
+}
+
+function describe(x,verbose)
+{
+    var q = x.quantile([.25,.5,.75]);
+    if (arguments.length==2 && verbose) {
+        print('   obs: '+ x.length);
+        print(' range: '+ x.min() + ' ' + x.max());
+        print('   IQR: '+ (q[2] - q[0]));
+        print('  mean: '+ x.mean());
+        print('    CV: '+ x.cv());
+        print('qtiles: 25%: '+ q[0] + ', 50%: ' + q[1] +  ', 75%: ' + q[2]);
+        print(' stdev: '+ x.stdev());
+        print('  skew: '+ x.skew());
+        print('  kurt: '+ x.kurtosis());
+    }
+    return [x.length, [x.min(),x.max()], x.mean(), x.median(), x.mode(), x.stdev(), x.skew(), x.kurtosis()];
+}
+
+function summary(x)
+{
+    var q = x.quantile([.25,.5,.75]);
+    return [x.min(), q[0], q[1], q[2], x.max()];
+}
+
+function point_in_polygon(p,polygon)
+// PNPOLY - Point Inclusion in Polygon Test
+// W. Randolph Franklin
+// http://www.ecse.rpi.edu/Homepages/wrf/Research/Short_Notes/pnpoly.html
+{
+   var x=p[0], y=p[1];
+   if (typeof polygon[0][0] === 'number')
+      polygon = [polygon];
+   var inside = false;
+   for (var ring of polygon)
+      for (var i=0, len=ring.length, j=len-1; i < len; j=i++) {
+         var a = ring[i];
+         var b = ring[j];
+         if ((a[1] > y !== b[1] > y) &&
+             (x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0])) inside = !inside;
+      }
+   return inside;
+}
+
+function point_in_rect(x,y,l,r,b,t)
+{
+   return x>l && x<r && y>b && y<t;
+}
+
+function pointToPolygonDist(p, polygon)
+{
+   var minDistSq = Infinity;
+
+   if (polygon[0][0] === 'number')
+      polygon = [polygon];
+   for (var ring of polygon)
+      for (var i=0, len=ring.length, j=len-1; i < len; j=i++)
+         minDistSq = Math.min(minDistSq, segDistSq([x,y], ring[i], ring[j]));
+    return Math.sqrt(minDistSq);
+}
+
+// get squared distance from a point to a segment
+function segDistSq(p, a, b)
+{
+    var x = a[0], y = a[1];
+    var dx = b[0] - x, dy = b[1] - y;
+    var px = p[0], py = p[1];
+
+    if (dx !== 0 || dy !== 0) {
+
+        var t = ((px - x) * dx + (py - y) * dy) / (dx * dx + dy * dy);
+
+        if (t > 1) {
+            x = b[0];
+            y = b[1];
+
+        } else if (t > 0) {
+            x += dx * t;
+            y += dy * t;
+        }
+    }
+
+    dx = px - x;
+    dy = py - y;
+
+    return dx * dx + dy * dy;
+}
+
+function gcd(p1,p2,r)
+// returns great circle distance (meters) between LatLon points p1,p2
+{
+   if (isNaN(r)) r = 6378137;
+   var toRad = Math.PI / 180,
+       lat1 = p1[1] * toRad,
+       lat2 = p2[1] * toRad,
+       dLon = (p1[0]-p2[0]) * toRad;
+   return r * Math.acos(Math.sin(lat1) * Math.sin(lat2) + Math.cos(lat1)* Math.cos(lat2) * Math.cos(dLon));
+}
+
+function print2()
+{
+   var sep=' ',
+       end='\n',
+       args = [].slice.call(arguments);
+   for (var i=0, out=[], arg; i<args.length; i++) {
+      arg = args[i];
+      if (arg.indexOf('sep=') >= 0)
+         sep = arg.split("=")[1];
+      else if (arg.indexOf('end=') >= 0)
+         end = arg.split("=")[1];
+      else
+         out.push(arg.toString());
+   }
+   document.getElementById("output").value += out.join(sep) + end;
+}
+
+function warn(s) { document.getElementById("output").value += s + '\n'; }
+
+function rep(x,n)
+{
+   if (isNaN(n) || n < 1) {
+      warn("Aborting rep. Usage: rep(x,n).");
+      return null;
+   }
+   return Array(n).fill(x);
+}
+
+function runs(a)
+{  // returns number of runs in sorted a of length i in y[i-1]; i=0,1,..,a.length-1
+   var c,
+       x = a.slice(0).sortNumber(),
+       y = rep(0,x.length);
+   c = x[0];
+   for (var i=1,j=0; i<x.length; i++) {
+      if (x[i] == c)
+         j++;
+      else {
+         y[j]++;
+         c = x[i];
+         j = 0;
+      }
+   }
+   y[j]++;
+   return y;
+}
+
+function sample(x,n,replace)
+{  // allows the cases x,n or x,replace or x,n,replace, x: array, number
+   var y=[];
+   if (typeof x === 'number')
+      x = seq(x)
+   if (arguments.length==1) {
+      n = x.length;
+   }
+   if (arguments.length==2) {
+      if (typeof arguments[1] === 'boolean') {
+         n = x.length;
+         replace = arguments[1];
+      }
+   }
+   if (replace) {
+      for (var l=x.length; n--; )
+         y.push(x[Math.floor(l * Math.random())]);
+      return y;
+   }
+   var a=x.slice(), k;
+   for (var i=x.length, j=0; i>0 && j<n ; i--, j++) {
+      k = Math.floor(Math.random() * i);
+      y.push(a[k]);
+      a[k] = a[i-1];
+   }
+   return y;
+}
+
+function shuffle(x)
+{  // in place shuffle of x using the Fisher-Yates shuffle
+   for (var j,tmp,i=x.length; i--; ) {
+      j = Math.floor(Math.random() * (i+1));
+      //[x[i], x[j]] = [x[j], x[i]]; not valid for Safari
+      tmp=x[i]; x[i]=x[j]; x[j]=tmp;
+   }
+}
+
+// combination generator for combinations of n items, taken r
+function* combgen(xs,r)
+{
+   for (var i=0; i<xs.length; i++)
+      if (r == 1)
+         yield [xs[i]];
+      else
+         for (var p of combgen(xs.slice(i+1),r-1))
+            yield [xs[i]].concat(p);
+}
+
+// permutation generator for permutations n items
+function* permgen(xs)
+{
+   if (xs.length <= 1)
+      yield xs;
+   else
+      for (var i=0; i<xs.length; i++)
+         for (var p of permgen(xs.slice(0,i).concat(xs.slice(i+1))))
+            yield [xs[i]].concat(p);
+}
+
+// Heap's method -- generator
+// generates all permutations of N elements with runtime complexity in O(N!):
+
+function* permgen2(permutation) {
+  var length = permutation.length,
+      c = Array(length).fill(0),
+      i = 1, k, p;
+
+  yield permutation.slice();
+  while (i < length) {
+    if (c[i] < i) {
+      k = i % 2 && c[i];
+      p = permutation[i];
+      permutation[i] = permutation[k];
+      permutation[k] = p;
+      ++c[i];
+      i = 1;
+      yield permutation.slice();
+    } else {
+      c[i] = 0;
+      ++i;
+    }
+  }
+}
+
+function permute(permutation) {
+  var length = permutation.length,
+      result = [permutation.slice()],
+      c = new Array(length).fill(0),
+      i = 1, k, p;
+
+  while (i < length) {
+    if (c[i] < i) {
+      k = i % 2 && c[i];
+      p = permutation[i];
+      permutation[i] = permutation[k];
+      permutation[k] = p;
+      ++c[i];
+      i = 1;
+      result.push(permutation.slice());
+    } else {
+      c[i] = 0;
+      ++i;
+    }
+  }
+  return result;
+}
+
+function factorialdigits(n)
+{
+   var t, a=[1], cry=0;
+   for (var k=2; k<=n; k++) {
+      for (var i=0; i<a.length; i++) {
+         t = k * a[i] + cry;
+         if (t > 9) {
+            cry = Math.floor(t/10);
+            a[i] = t % 10;
+         } else {
+            a[i] = t;
+            cry = 0;
+         }
+      }
+      while (cry) {
+         a.push(cry % 10);
+         cry = Math.floor(cry/10);
+      }
+   }
+   return a.reverse().join('');
+}
+
+/*
+function* range(n)
+{
+   num = 0;
+   while (num < n) {
+       yield num;
+       num++;
+   }
+}
+*/
+
+function range(n) { return seq(0,n-1) }
+
+function seq()
+{
+   var from, to, by;
+
+   from=arguments[0];
+   if (arguments.length == 1) {
+      to=from;
+      from=1;
+      by=1;
+   }
+   else if (arguments.length == 2) {
+      to=arguments[1];
+      by = (from <= to) ? 1: -1;
+   }
+   else {
+      to=arguments[1];
+      by=arguments[2];
+   }
+   if (from<=to && by<0 || from>to && by>0) {
+      warn('Error in seq('+from+','+to+','+by+'): Wrong sign in by= argument');
+      return null;
+   }
+   var y = [];
+   if (from <= to)
+      for (var c=from; c<=to; c+=by)
+         y.push(c);
+   else
+      for (var c=from; c>=to; c+=by)
+         y.push(c);
+  return y;
+}
+
+
+function* linspace(start, stop, length, by)
+{
+   if (length == 1) {
+      yield stop;
+      return;
+   }
+   if (isNaN(by))
+      by = (stop - start) / (length - 1);
+   while (start <= stop) {
+      yield start;
+      start += by;
+   }
+}
+
+
+function shellsort(inlist)
+{
+/*
+Shellsort algorithm.  Sorts a 1D-list.
+
+Usage:   shellsort(inlist)
+Returns: sorted-inlist, sorting-index-vector (for original list)
+*/
+   var n = inlist.length,
+   svec = inlist.slice(),
+   ivec = seq(0,n-1),
+   temp;
+   for (var gap=Math.floor(n/2); gap; gap=Math.floor(gap/2))
+      for (var i=gap; i<n; i++)
+         for (var j=i-gap; j>=0 && svec[j]>svec[j+gap]; j-=gap) {
+            temp        = svec[j];
+            svec[j]     = svec[j+gap];
+            svec[j+gap] = temp;
+            temp        = ivec[j];
+            ivec[j]     = ivec[j+gap];
+            ivec[j+gap] = temp;
+         }
+// svec is now sorted inlist, and ivec has the order svec[i] = vec[ivec[i]]
+   return {svec:svec, ivec:ivec};
+}
+
+function rankdata(inlist)
+{
+/*
+Ranks the data in inlist, dealing with ties appropritely.  Assumes
+a 1D inlist.  Adapted from Gary Perlman's Stat ranksort.
+
+Usage:   rankdata(inlist)
+Returns: a list of length equal to inlist, containing rank scores
+*/
+    var n = inlist.length,
+    ret = shellsort(inlist),
+    svec=ret.svec, ivec=ret.ivec,
+    sumranks = 0,
+    dupcount = 0,
+    newlist = rep(0,n),
+    averank;
+    for (var i=0; i<n; i++)
+    {
+        sumranks += i;
+        dupcount += 1;
+        if (i==(n-1) || svec[i] != svec[i+1])
+        {
+            averank = sumranks / dupcount + 1;
+            for (var j=i-dupcount+1; j<=i; j++)
+                newlist[ivec[j]] = averank;
+            sumranks = 0;
+            dupcount = 0;
+        }
+    }
+    return newlist;
+}
+
+function unique(inlist) {
+//  Returns all unique items in the passed list.
+
+    var uniques = [];
+    for (var i=0; i<inlist.length; i++)
+        if (uniques.indexOf(inlist[i]) == -1)
+            uniques.push(inlist[i])
+    return uniques;
+}
+
+function duplicates(inlist) {
+//  Returns duplicate items in the passed list.
+
+    var dups = [];
+    for (var i=0; i<inlist.length; i++)
+        if (inlist.indexOf(inlist[i],i+1) >= 0)
+            dups.push(inlist[i])
+    return dups;
+}
+
+function nonrepeats(inlist) {
+//  Returns items that are NOT duplicated in the passed list.
+
+    var nonrepeats = [];
+    for (var i=0; i<inlist.length; i++)
+        if (inlist.count(inlist[i]) == 1)
+            nonrepeats.push(inlist[i])
+    return nonrepeats;
+}
+
+function count(inlist,item) {
+//  Returns the count of item in the list.
+
+    var count = 0;
+    for (var i=0, n=inlist.length; i<n; i++)
+        if (inlist[i] == item)
+            count++;
+    return count;
+}
+
+function flat(x,z)
+{
+   if (typeof z === 'undefined') z=[];
+   for (var i=0; i<x.length; i++) {
+      if (typeof x[i] !== 'object')
+         z.push(x[i]);
+      else
+         flat(x[i],z);
+   }
+   return z;
+}
+
+function commify(x,dec) {
+   var scommify = function(s) {
+      var n = s.length;
+      return (n <= 3) ? s : scommify(s.substr(0,n-3))+ ',' + s.substr(n-3,3);
+   }
+   if (typeof x === 'string')
+      x = parseFloat(x);
+   if (!dec)
+      return scommify(x.toFixed(0));
+	var s = x.toFixed(dec).split('.');
+	var x1 = s[0];
+	var x2 = s.length > 1 ? '.' + s[1] : '';
+	return scommify(x1) + x2;
+};
+
+var titles=[];
+function plot(fn,xlim,ylim,color,stroke)
+{
+   if (arguments.length < 3) {
+      warn('Usage: plot(fn,xlim,ylim,color="rgb(11,153,11)",stroke=2)');
+      return;
+   }
+   var xa=xlim[0], xb=xlim[1];
+   if(!color) color="rgb(11,153,11)";
+   if(!stroke) stroke=2;
+
+   var f = fn.toString().replace(/Math./g, "");
+   var i1 = f.indexOf("return")+6;
+   var i2 = f.indexOf("}");
+   f = f.substring(i1,i2);
+   var title = '<font color=' + color + '>&#8212</font>f(x) = ' + f + ' : ' + xa + ' &lt; x &lt; ' + xb;
+   if (ylim) title += (', &nbsp;' + ylim[0] + ' &lt; y &lt; ' + ylim[1]);
+   titles.push(title);
+   document.getElementById("title").innerHTML = '<p>' + titles.join('<br>') + '</p>';
+
+   var canvas = document.getElementById("canvas");
+   if (null==canvas || !canvas.getContext) return;
+   var w = canvas.width;
+   var h = canvas.height;
+
+   var ctx=canvas.getContext("2d");
+
+   // show Axes
+   ctx.beginPath();
+   ctx.strokeStyle = "rgb(128,128,128)";
+   ctx.moveTo(15,h/2); ctx.lineTo(w-15,h/2);  // X axis
+   ctx.moveTo(w/2,0); ctx.lineTo(w/2,h);  // Y axis
+   ctx.stroke();
+   //ctx.font = "10px sans-serif";
+   ctx.fillText("X",w-10,h/2+5);
+
+   // plot function
+   ctx.beginPath();
+   ctx.lineWidth = stroke;
+   ctx.strokeStyle = color;
+
+   var dx = (xb-xa)/(w-40);
+   for (var i=0, y=[]; i<w-40; i++)
+      y.push(fn(xa+i*dx));
+   var ya = (ylim) ? ylim[0] : y.min();
+   var yb = (ylim) ? ylim[1] : y.max();
+   var dy = (h/2-10) / Math.max(Math.abs(ya),Math.abs(yb));
+   for (var i=0, px,py; i < w-40; i++) {
+      px = i+20; py = h/2 - dy*y[i];
+      if (i==0)
+         ctx.moveTo(px,py);
+      else
+         ctx.lineTo(px,py);
+   }
+   ctx.stroke();
+   if (document.getElementById("plot").style.display == 'none')
+      document.getElementById("plot").style.display = 'block';
+}
+
+function closePlot()
+{
+   var canvas = document.getElementById("canvas");
+   if (null==canvas || !canvas.getContext) return;
+   var ctx=canvas.getContext("2d");
+   ctx.clearRect(0, 0, canvas.width, canvas.height);
+   document.getElementById("title").innerHTML = "";
+   document.getElementById("plot").style.display = 'none';
+   titles = [];
+}
+
+function plotpoly(poly,color,stroke)
+{
+   if (!poly) {
+      warn('Usage: plotpoly(poly,color="rgb(11,153,11)",stroke=2)');
+      return;
+   }
+   if(!color) color="rgb(11,153,11)";
+   if(!stroke) stroke=1;
+
+   var canvas = document.getElementById("canvas");
+   if (null==canvas || !canvas.getContext) return;
+   var w = canvas.width;
+   var h = canvas.height;
+
+   var ctx=canvas.getContext("2d");
+
+  
+   // arrayify if single polygon
+   if (typeof poly[0][0] === 'number')
+      poly = [poly];
+
+   // get bounds
+   for (var i=0, pts=[]; i<poly.length; i++)
+      pts = pts.concat(poly[i]);
+   var x = pts.map(function(p){return p[0]});
+   var y = pts.map(function(p){return p[1]}); 
+   
+   var world = {x:-180, y:-90, w:360, h:180}; // world
+   var bbox = {x:x.min(), y:y.min(), w:x.max()-x.min(), h:y.max()-y.min()};
+   var rect = {x:0, y:0, w:canvas.width, h:canvas.height};
+   var projection = function(p,bbox,rect)
+      // projects bbox (lat/lon) to rect (pixels)
+      // reverse is projection(p,rect,bbox)
+      {
+         return [rect.x+rect.w*(p[0]-bbox.x)/bbox.w, rect.y+rect.h*(bbox.h-(p[1]-bbox.y))/bbox.h]
+      }
+
+   // plot polygon(s)
+   for (var i=0; i<poly.length; i++) {
+      poly[i] = poly[i].map(function(p){return projection(p,bbox,rect)});
+      drawPolygon(poly[i],ctx,color,stroke);
+   }
+   if (document.getElementById("plot").style.display == 'none')
+      document.getElementById("plot").style.display = 'block';
+}
+
+
+function plotpoly2(poly,color,stroke)
+{
+   if (!poly) {
+      warn('Usage: plotpoly(poly,color="rgb(11,153,11)",stroke=2)');
+      return;
+   }
+   if(!color) color="rgb(11,153,11)";
+   if(!stroke) stroke=1;
+
+   var canvas = document.getElementById("canvas");
+   if (null==canvas || !canvas.getContext) return;
+   var w = canvas.width;
+   var h = canvas.height;
+
+   var ctx=canvas.getContext("2d");
+
+   // show Axes
+   ctx.beginPath();
+   ctx.strokeStyle = "rgb(128,128,128)";
+   ctx.moveTo(15,h/2); ctx.lineTo(w-15,h/2);  // X axis
+   ctx.moveTo(w/2,0); ctx.lineTo(w/2,h);  // Y axis
+   ctx.stroke();
+   //ctx.font = "10px sans-serif";
+   ctx.fillText("X",w-10,h/2+5);
+
+   // arrayify if single polygon
+   if (typeof poly[0][0] === 'number')
+      poly = [poly];
+
+   // get bounds
+   var x=[], y=[];
+   for (var i=0; i<poly.length; i++) {
+      x = x.concat(poly[i].map(function(p){return p[0]}));
+      y = y.concat(poly[i].map(function(p){return p[1]}));
+   }
+   var xa = x.min();
+   var xb = x.max();
+   var dx = (w-40) / (xb-xa);
+   var ya = y.min();
+   var yb = y.max();
+   var dy = (h-20) / (yb-ya);
+
+   // plot polygon(s)
+   for (var i=0; i<poly.length; i++) {
+      poly[i] = poly[i].map(function(p){return [20 + dx*(p[0]-xa), h-10 - dy*(p[1]-ya)]});
+      drawPolygon(poly[i],ctx,color,stroke);
+   }
+   if (document.getElementById("plot").style.display == 'none')
+      document.getElementById("plot").style.display = 'block';
+}
+
+function drawPolygon(poly,ctx,color,stroke)
+{
+   ctx.beginPath();
+   ctx.lineWidth = stroke;
+   ctx.strokeStyle = color;
+   for (var i=0, n=poly.length, x,y; i<=n; i++) {
+      x = poly[i % n][0];
+      y = poly[i % n][1];
+      if (i==0)
+         ctx.moveTo(x,y);
+      else
+         ctx.lineTo(x,y);
+   }
+   ctx.stroke();
+}
+
+function plotline(pts,context,color,stroke)
+{
+   if (!pts || !context) {
+      warn('Usage: plotline(pts,context,color="rgb(11,153,11)",stroke=3)');
+      return;
+   }
+   if(!color) color="rgb(11,153,11)";
+   if(!stroke) stroke=2;
+
+   var canvas = context.canvas;
+   var w = canvas.width;
+   var h = canvas.height;
+
+   var ctx=canvas.getContext("2d");
+
+   var dx = context.dx;
+   var dy = context.dy;
+   var xa = context.xa;
+   var ya = context.ya;
+
+   ctx.beginPath();
+   ctx.lineWidth = stroke;
+   ctx.strokeStyle = color;
+
+   for (var i=0, px,py, n=pts.length; i < n; i++) {
+      px = 15 + dx*(pts[i][0]-xa);
+      py = h  + dy*(pts[i][1]-ya);
+      if (i==0)
+         ctx.moveTo(px,py);
+      else
+         ctx.lineTo(px,py);
+   }
+   ctx.stroke();
+}
+
+function lineplot(pts,xa,xb,ya,yb,title,color,stroke)
+{
+   if (!pts) {
+      warn('Usage: lineplot(pts,xa,xb,ya,yb,title="Line Plot",color="rgb(11,153,11)",stroke=1)');
+      return;
+   }
+   if (typeof title === 'undefined') title='Line Plot';
+   if (typeof color === 'undefined') color="rgb(11,153,11)";
+   if (typeof stroke === 'undefined') stroke=1;
+
+   var canvas = document.getElementById("canvas");
+   if (null==canvas || !canvas.getContext) return;
+   var w = canvas.width;
+   var h = canvas.height;
+
+   var ctx=canvas.getContext("2d");
+
+   // show Axes
+   ctx.beginPath();
+   ctx.strokeStyle = "rgb(128,128,128)";
+   ctx.moveTo(0,0); ctx.lineTo(w,0);      // box
+   ctx.lineTo(w,h); ctx.lineTo(0,h);
+   ctx.lineTo(0,0);
+   ctx.moveTo(0,h/2); ctx.lineTo(w,h/2);  // X axis
+   ctx.moveTo(w/2,0); ctx.lineTo(w/2,h);  // Y axis
+   ctx.stroke();
+
+   // get bounds
+   var x = pts.map(function(p){return p[0]});
+   var y = pts.map(function(p){return p[1]});
+
+   if (typeof xa === 'undefined') xa = x.min();
+   if (typeof xb === 'undefined') xb = x.max();
+   if (typeof ya === 'undefined') ya = y.min();
+   if (typeof yb === 'undefined') yb = y.max();
+
+   ctx.beginPath();
+   ctx.lineWidth = stroke;
+   ctx.strokeStyle = color;
+
+   var world = {x:-180, y:-90, w:360, h:180}; // world
+   var bbox = {x:xa, y:ya, w:xb-xa, h:yb-ya};
+   var rect = {x:0, y:0, w:w, h:h};
+   var projection = function(p,bbox,rect)
+      // projects bbox (x,y) to rect (px,py)
+      {
+         return [rect.x+rect.w*(p[0]-bbox.x)/bbox.w, rect.y+rect.h*(bbox.h-(p[1]-bbox.y))/bbox.h]
+      }
+
+   // plot points
+   for (var i=0, pt,n=pts.length; i<n; i++) {
+      pt = projection(pts[i],bbox,rect);
+      if (i==0)
+         ctx.moveTo(pt[0],pt[1]);
+      else
+         ctx.lineTo(pt[0],pt[1]);
+   }
+   ctx.stroke();
+
+   document.getElementById("plot").style.display = 'block';
+}
+
+function scatterplot(pts,xa,xb,ya,yb,title,color,size,stroke)
+{
+   if (!pts) {
+      warn('Usage: plotpts(pts,xa,xb,ya,yb,title,color="rgb(11,153,11)",size=3)');
+      return;
+   }
+   if (!title) title='Scatter Plot';
+   if(!color) color="rgb(11,153,11)";
+   if(!size) size=3; // dimn rect: size x size
+   if(!stroke) stroke=2;
+
+   var canvas = document.getElementById("canvas");
+   if (null==canvas || !canvas.getContext) return;
+   var w = canvas.width;
+   var h = canvas.height;
+
+   var ctx=canvas.getContext("2d");
+
+   // show Axes
+   ctx.beginPath();
+   ctx.strokeStyle = "rgb(128,128,128)";
+   ctx.moveTo(15,0); ctx.lineTo(w-15,0);      // box
+   ctx.lineTo(w-15,h); ctx.lineTo(15,h);
+   ctx.lineTo(15,0);
+   ctx.moveTo(15,h/2); ctx.lineTo(w-15,h/2);  // X axis
+   ctx.moveTo(w/2,0); ctx.lineTo(w/2,h);      // Y axis
+
+   ctx.stroke();
+   //ctx.font = "10px sans-serif";
+   ctx.fillText("X",w-10,h/2+5);
+
+   // get bounds
+   var x = pts.map(function(p){return p[0]});
+   var y = pts.map(function(p){return p[1]});
+
+   if (!xa) xa = x.min();
+   if (!xb) xb = x.max();
+   if (!ya) ya = y.min();
+   if (!yb) yb = y.max();
+   var dx = (w-30) / (xb-xa);
+   var dy = h / (ya-yb);
+
+   ctx.beginPath();
+   ctx.fillStyle = color;
+
+   for (var i=0, px,py, n=pts.length; i < n; i++) {
+      px = 15 + dx*(x[i]-xa);
+      py = h  + dy*(y[i]-ya);
+      ctx.fillRect(px,py,size,size);
+   }
+   ctx.stroke();
+
+   if (document.getElementById("plot").style.display == 'none')
+      document.getElementById("plot").style.display = 'block';
+
+   return {'canvas':canvas, 'dx':dx, 'dy':dy, 'xa':xa, 'ya':ya};
+}
+
+function scatterplot2(pts,xa,xb,ya,yb,title,color,size)
+{
+   if (!pts || !xa || !xb || !ya || !yb) {
+      warn('Usage: plotpts(pts,xa,xb,ya,yb,title,color="rgb(11,153,11)",size=3)');
+      return;
+   }
+   if (!title) title='Scatter Plot';
+   if(!color) color="rgb(11,153,11)";
+   if(!size) size=3; // dimn rect: size x size
+   var code = [
+    '<!DOCTYPE html>',
+    '<html>',
+    '<head><title>Plot Points</title>',
+    '',
+    '<s' + 'cript type="text/javascript" src="special.js"></s' + 'cript>',
+    '<s' + 'cript type="text/javascript" src="math.js"></s' + 'cript>',
+    '<s' + 'cript type="text/javascript" src="stat/norm.js"></s' + 'cript>',
+    '',
+    '<s' + 'cript type="text/javascript">',
+    '',
+    'var pts =' + JSON.stringify(pts),
+    'var xa =' + xa,
+    'var xb =' + xb,
+    'var ya =' + ya,
+    'var yb =' + yb,
+    'var color ="' + color + '"',
+    'var size=' + size,
+    '',
+    'function draw() {',
+    '   document.getElementById("label").innerHTML =' + '"<p>' + title + '</p>"',
+    '   var canvas = document.getElementById("canvas");',
+    '   if (null==canvas || !canvas.getContext) return;',
+    '   ',
+    '   var ctx=canvas.getContext("2d");',
+    '   ',
+    '   showAxes(ctx);',
+    '   ',
+    '   ctx.beginPath();',
+    '   ctx.fillStyle = color;',
+    '   ',
+    '   var w = canvas.width;',
+    '   var h = canvas.height;',
+    '   var dx = w/(xb-xa);',
+    '   var dy = h/(yb-ya);',
+    '   for (var i=0, px,py, n=pts.length; i < n; i++) {',
+    '     px = dx*(pts[i % n][0]-xa);',
+    '     py = h - dy*(pts[i % n][1]-ya);',
+    '     ctx.fillRect(px,py,size,size);',
+    '   }',
+    '   ctx.stroke();',
+    '}',
+    '',
+    'function showAxes(ctx) {',
+    '   var w=ctx.canvas.width;',
+    '   var h=ctx.canvas.height;',
+    '   ctx.beginPath();',
+    '   ctx.strokeStyle = "rgb(128,128,128)"; ',
+    '   ctx.moveTo(0,h/2); ctx.lineTo(w,h/2);     // X axis',
+    '   ctx.moveTo(w/2,0);    ctx.lineTo(w/2,h);  // Y axis',
+    '   ctx.stroke();',
+    '}',
+    '</s' + 'cript>',
+    '</head>',
+    '<body onload="draw()">',
+    '<div id="label" align="center"> </div>',
+    '<div align="center"><canvas id="canvas" width="500" height="300"></canvas></div>',
+    '</body>',
+    '</html>'
+   ];
+   var win=window.open("", "", "width=600, height=400");
+   win.document.writeln(code.join("\n"));
+   win.document.close();
+}
+
+function cout()
+{
+ //document.getElementById("output").value += [].slice.call(arguments).join(' ') + '\n';
+   document.getElementById("output").value += Array.from(arguments).join(' ') + '\n';
+}
+
+function print()
+{
+ //document.getElementById("output").value += [].slice.call(arguments).join(' ') + '\n';
+   document.getElementById("output").value += Array.from(arguments).join(' ') + '\n';
+}
+
+function printj()
+{
+   var a = Array.from(arguments).map(function(e){return JSON.stringify(e)});
+   document.getElementById("output").value += a.join(' ') + '\n';
+}
+
+function printf()
+{
+// print(sprintf.apply(this,arguments));
+   document.getElementById("output").value += sprintf.apply(this,arguments);
+}
+
+function sprintf()
+{
+   var s=arguments[0],
+       argno=1,arg,
+       out='',
+       t,format,op,len,dec,pre;
+
+   for (var i=0; i<s.length; ) {
+
+      if (s[i] != '%')
+         out += s[i++];
+      else {
+         if (s[++i]=='%') {
+            out += s[i++];
+            continue;
+         }
+         format = '';
+         while ("deEfFs".indexOf(s[i])==-1 && i<s.length) {
+            format += s[i++];
+         }
+         if (i >= s.length) break;
+         op = s[i++];
+         arg = arguments[argno++];
+         switch (op) {
+            case 'f':
+            case 'F':
+               if (format == '') {
+                  out += arg;
+                  break;
+               }
+               len = format.split('.')[0];
+               dec = format.split('.')[1];
+               len = len=='' ? len=0 : parseInt(len);
+               t = (dec === undefined) ? String(arg) : arg.toFixed(parseInt(dec));
+               if (len < 0) {
+                  len = -len;
+                  out += (t.length < len) ? t + " ".repeat(len-t.length) : t;
+               }
+               else
+                  out += (t.length < len) ? " ".repeat(len-t.length) + t : t;
+            break;
+            case 'e':
+            case 'E':
+               if (format == '') {
+                  out += arg;
+                  break;
+               }
+               len = format.split('.')[0];
+               dec = format.split('.')[1];
+               len = len=='' ? len=0 : parseInt(len);
+               t = (dec === undefined) ? String(arg) : arg.toPrecision(parseInt(dec));
+               if (len < 0) {
+                  len = -len;
+                  out += (t.length < len) ? t + " ".repeat(len-t.length) : t;
+               }
+               else
+                  out += (t.length < len) ? " ".repeat(len-t.length) + t : t;
+            break;
+            case 'd':
+               if (format == '') {
+                  out += arg;
+                  break;
+               }
+               len = parseInt(format);
+               t=arg.toString();
+               if (len < 0) {
+                  len = -len;
+                  out += (t.length < len) ? t + " ".repeat(len-t.length) : t;
+               }
+               else
+                  out += (t.length < len) ? " ".repeat(len-t.length) + t : t;
+            break;
+            case 's':
+               if (format == '') {
+                  out += arg;
+                  break;
+               }
+               len = parseInt(format);
+               t = arg.toString();
+               if (len > 0)
+                  out += (t.length < len) ? t + " ".repeat(len-t.length) : t;
+               else {
+                  len = -len;
+                  out += (t.length < len) ? " ".repeat(len-t.length) + t : t;
+               }
+            break;
+         }
+      }
+   }
+
+   return out;
+}
+
+function floatify(e) { return isNaN(e) ? e : parseFloat(e) }
+
+function getdata(file,sep)
+{
+   var lines = getfile(file).trimRight().split('\n');
+   if (typeof sep === 'undefined')
+      return lines;
+   else
+      return lines.map(function(line){return line.trimRight().split(sep)});
+}
+
+// geocode(address) asked MapQuest through his server. It needed a key, so it is not in this copy.
+
+///////////////////////////////////////////////////////////////////////
+
+function timestamp( )
+{
+   var d = new Date();
+   printf("%s\n", d.toString());
+}
+
+/*
+function main()
+{
+   document.getElementById("run").value = 'Running';
+   setTimeout(function()
+      { 
+      eval(document.getElementById("input").value);
+      document.getElementById("run").value = ' RUN ';
+      }, 250);
+}
+*/
+
+function main()
+{
+   document.getElementById("run").value = 'Running';
+   setTimeout(function()
+      { 
+      var code = document.getElementById("input").value
+      if (code.startsWith("#!python")) {
+         python(code);
+      }
+      else
+         eval(code);
+      document.getElementById("run").value = ' RUN ';
+      }, 250);
+}
+
+function python(code)
+{
+   warn('Python ran on his old server.');
+   return;
+   var xmlhttp = new XMLHttpRequest();
+   xmlhttp.onreadystatechange = function() {
+       if (xmlhttp.readyState == 4 && xmlhttp.status == 200) {
+           document.getElementById("output").value += xmlhttp.responseText;
+       }
+   };
+   xmlhttp.open("GET", 'cgi-bin/python.cgi?code=' + code, true); // true for asynchronous, false deprecated
+   xmlhttp.send();
+}
+
+function ClearOutput()
+{
+  document.getElementById("output").value = ""
+}
+
+function ClearInput()
+{
+   document.getElementById("input").value = ""
+}
+
+var winopts =
+	"toolbar=no,location=no,directories=no,status=no"
+	+ ",menubar=no,scrollbars=yes,resizable=yes"
+	+ ",width=800,height=600";
+
+function help()
+{
+  helpWin = window.open("jmath-help.html", "Help", winopts);
+  //window.location.href="jmath-help.html";
+}
+
+
+function textChange(text) {
+   return;
+	if (typeof(Storage)==="undefined")
+		return;
+    localStorage.setItem(wsname, text);
+}
+
+
+function keyHandler(input,e)
+{
+    if(e.keyCode==9 || e.which==9){
+        e.preventDefault();
+        var s = input.selectionStart;
+        input.value = input.value.substring(0,input.selectionStart) + "   " + input.value.substring(input.selectionEnd);
+        input.selectionEnd = s+3;
+        textChange(input.value);
+    }
+}
+
+
+// Remove jmath keys:
+function clearKeys()
+{
+   for (key in localStorage)
+      if (key.substring(0,6) == 'jmath.')
+         clearKey(key);
+}
+
+
+function clearKey(key)
+{
+   localStorage.removeItem(key);
+   print('removed '+key);
+}
+
+
+function reload()
+// reset keys with wsdump.txt
+{
+   clearKeys();
+   getcode();
+}
+
+
+function wsnew()
+{
+   wsname = '';
+   document.getElementById("wsname").value = wsname;
+   document.getElementById("input").value = "";
+   var sel = document.getElementById("select");
+   sel.selectedIndex = -1;
+}
+
+function wsopen(wsname)
+{
+   localStorage.setItem('jmath.wsname', wsname);
+   document.getElementById("wsname").value = wsname;
+   document.getElementById("input").value = localStorage.getItem('jmath.' + wsname);
+}
+
+function wsdump()
+{
+   var sel = document.getElementById("select");
+   for(var i=0, s=''; i < sel.options.length; i++) {
+        wsname = sel.options[i].text;
+        s += '#=#' + wsname + '\n' + localStorage.getItem('jmath.'+wsname) + '\n';
+   }
+   s += '#=#'; // end of file
+   document.getElementById("output").value = s;
+}
+
+function wssave()
+{
+   wsname = document.getElementById("wsname").value;
+   if (wsname == '') {
+      alert("Error: Name the workspace and try again.");
+      return;
+   }
+   localStorage.setItem('jmath.wsname', wsname);
+   localStorage.setItem('jmath.'+wsname, document.getElementById("input").value);
+
+   // update select: add wsname option if it does not exist, then set selected to wsname
+   var sel = document.getElementById("select");
+   for(var i=0; i < sel.options.length; i++) {
+      if(sel.options[i].text == wsname) {
+         sel.selectedIndex = i;
+         break;
+      }
+   }
+   if (i == sel.options.length) {
+      var opt = document.createElement("option");
+      opt.text = wsname;
+      sel.appendChild(opt);
+      sel.selectedIndex = i;
+   }
+}
+
+
+function initSelect() {
+	
+   for (var i=0, list=[]; i < localStorage.length; i++) {
+      var key = localStorage.key(i);
+      if (key.substring(0,6) != "jmath.") continue;
+      if (key.substring(6) == 'wsname') continue;
+      list.push(key.split(".")[1]);
+   }
+   var sel = document.getElementById("select");
+   for (var item of list.sort()) {
+      var opt = document.createElement("option");
+      opt.text = item;
+      sel.add(opt);
+   }
+}
+
+
+function set_select(val) {
+   var sel = document.getElementById("select");
+   for(var i=0; i < sel.options.length; i++) {
+        if(sel.options[i].text == val) {
+           sel.selectedIndex = i;
+           break;
+        }
+    }
+}
+
+function getjson(url, callback)
+{
+   if (!url) return;
+   var xmlhttp = new XMLHttpRequest();
+   
+   if (!callback) {
+      xmlhttp.open("GET", url, false);
+      xmlhttp.send();
+      return JSON.parse(xmlhttp.responseText);      
+   }
+   else {
+     xmlhttp.onreadystatechange = function() {
+          if (xmlhttp.readyState == 4 && xmlhttp.status == 200) {
+              callback(JSON.parse(xmlhttp.responseText));
+          }
+      };
+      xmlhttp.open("GET", url, true); // true for asynchronous, false deprecated
+      xmlhttp.send();
+   }
+}
+
+
+function getfile(url, callback)
+{
+   if (!url) return;
+   var xmlhttp = new XMLHttpRequest();
+   
+   // if external domain use download.cgi, else assume within my domain
+   if (url.startsWith('http'))
+   {  // his server fetched other sites for this page; this copy has no server
+      warn('This needed his old server: ' + url);
+      return '';
+   }
+   
+   if (!callback) {
+      xmlhttp.open("GET", url, false);
+      xmlhttp.send();
+      return xmlhttp.responseText;      
+   }
+   else {
+     xmlhttp.onreadystatechange = function() {
+          if (xmlhttp.readyState == 4 && xmlhttp.status == 200) {
+              callback(xmlhttp.responseText);
+          }
+      };
+      xmlhttp.open("GET", url, true); // true for asynchronous, false deprecated
+      xmlhttp.send();
+   }
+}
+
+
+function getcode(url)
+{
+   if (!url) url = 'wsdump.txt';
+   var xmlhttp = new XMLHttpRequest();
+
+   xmlhttp.onreadystatechange = function() {
+       if (xmlhttp.readyState == 4 && xmlhttp.status == 200) {
+           document.getElementById("output").value = xmlhttp.responseText;
+           import_code();
+           localStorage.setItem('jmath.wsname', 'workspace');
+           localStorage.setItem('jmath.workspace', document.getElementById("wscode").value);
+           location.reload();
+       }
+   };
+   xmlhttp.open("GET", url, true);
+   xmlhttp.send();
+   /*
+   localStorage.setItem('jmath.wsname', 'workspace');
+   localStorage.setItem('jmath.workspace', document.getElementById("wscode").value);
+   wsname = localStorage.getItem('jmath.wsname');
+   document.getElementById("input").value = localStorage.getItem('jmath.'+wsname);
+   document.getElementById("wsname").value = wsname;
+   initSelect();
+	set_select(wsname);
+	*/
+}
+
+function import_code(dest)
+{
+   srce = document.getElementById("output").value;
+   if (!dest)
+      dest = 'jmath';
+   var a = srce.split("\n");
+   var wsname = '';
+   var code = [];
+   for (var i=0; i<a.length; i++) {
+      if (a[i].substr(0,3) == '#=#') {
+         if (wsname != '') {
+            localStorage.setItem(dest+'.'+wsname, code.join('\n'));
+            print('loaded', wsname);
+         }
+         wsname = a[i].substr(3);
+         code = [];
+      }
+      else {
+         code.push(a[i]);
+      }
+   }
+}
+
+function download(url)
+{
+   return getfile(url)
+}
+
+
+function loadjs(file,callback) {
+   var script = document.createElement("script");
+   script.type = "application/javascript";
+   script.onload=function() {
+       //at this time the script is loaded
+       print(file + " loaded.");
+       if (callback) callback();
+   }
+   script.src = file;
+   document.body.appendChild(script);
+}
+
+var wsname;
+
+window.onload = function() {
+
+	if (typeof(Storage)==="undefined") {
+	   alert('localStorage unavailable.');
+	   return;
+   }
+   
+   if (!localStorage.getItem('jmath.wsname')) {      // startup first time: get code and set defaults
+      if (window.document.URL.substr(0,4) != 'file') {   // www startup
+         console.log('code downloaded from www');
+         getcode();
+      }
+      else {   // local, so load intro workspace code
+         wsname = 'workspace';
+         localStorage.setItem('jmath.wsname', wsname);
+         localStorage.setItem('jmath.'+wsname, document.getElementById("wscode").value);
+         document.getElementById("input").value = document.getElementById("wscode").value;
+         document.getElementById("wsname").value = wsname;
+      }
+   } 
+   else { // load normally
+      wsname = localStorage.getItem('jmath.wsname');
+      document.getElementById("input").value = localStorage.getItem('jmath.'+wsname);
+      document.getElementById("wsname").value = wsname;
+      initSelect();
+   	set_select(wsname);
+	}
+};
+
+function splitter()
+{  // side by side, or one above the other. The sizes are in fit.css
+   var down = document.getElementById("panes").classList.toggle("down");
+   document.getElementById("splitter").value = down ? '[ | ]' : '[--]';
+}
+if (window.innerWidth < 700)      // a narrow screen starts one above the other
+   window.addEventListener("DOMContentLoaded", splitter);
+
+// say what went wrong in the output window, and free the RUN button
+window.addEventListener("error", function(e) {
+   // "exit" and "end" are how he stops a program early
+   if (e.message && !/\b(exit|end) is not defined/.test(e.message)) print(e.message);
+   document.getElementById("run").value = ' RUN ';
+});
+
+</script>
+</HEAD>
+
+<BODY bgcolor="#FFFFFF">
+<div id="plot" style="display:none" align="center">
+    <div id="title"></div>
+    <div>
+       <canvas id="canvas" width="400" height="400" style="border:1px solid #000000;"></canvas>
+       <p><INPUT type="button" value="Close" onclick="closePlot()"></p>
+    </div>
+</div>
+
+<div id="uipanel">
+  <INPUT TYPE="button" id="run" value=" RUN "  onclick="main()">
+  <INPUT TYPE="button" value="New" onclick="wsnew()">
+  <span class="group">
+  <INPUT TYPE="button" value="Save" onclick="wssave()">
+  <INPUT TYPE="text" id="wsname" aria-label="Workspace name">
+  <SELECT id="select" size=1 aria-label="Saved workspaces" onChange="wsopen(this.options[this.selectedIndex].text)"></select>
+  </span>
+  <span class="group">
+  <INPUT type="button" value="Clear Input" onclick="ClearInput()">
+  <INPUT type="button" value="Clear Output" onclick="ClearOutput()">
+  </span>
+  <INPUT type="button" value="Help" onclick="help()">
+  <INPUT type="button" id="splitter" value="[--]" onclick="splitter()" title="Side by side, or one above the other">
+</div>
+
+<div id="panes">
+<textarea id="input" aria-label="Your code" spellcheck="false" autocapitalize="off" autocomplete="off" onchange="textChange(this.value)" onkeydown="keyHandler(this,event)"></textarea>
+<textarea id="output" aria-label="Output" spellcheck="false"></textarea>
+</div>
+
+<div style="display:none">
+   <textarea id="wscode">
+   /*  Welcome to this javascript computing environment.
+    *  Enter code in the input (top) window, click 'RUN' to execute code.
+    *  Results appear in output (bottom) window.
+    *
+    *  Several math/stat libraries are included. Run help() for more information.
+    */
+    </textarea>
+   <textarea id="code"></textarea>
+</div>
+
+</font>
+</BODY>
+</HTML>

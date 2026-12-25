@@ -1,0 +1,649 @@
+<pre>
+--- STATISTICAL DISTRIBUTION FUNCTIONS ported from R ---
+
+Distribution       cdf      icdf     pdf      random
+---------------    -----------------------------------
+Beta               pbeta    qbeta    dbeta    rbeta
+Binomial           pbinom   qbinom   dbinom   rbinom
+Cauchy             pcauchy  qcauchy  dcauchy  rcauchy
+Chisquare          pchisq   qchisq   dchisq   rchisq
+Exponential        pexp     qexp     dexp     rexp
+F                  pf       qf       df       rf
+Gamma              pgamma   qgamma   dgamma   rgamma
+Geometric          pgeom    qgeom    dgeom    rgeom
+Hypergeometric     phyper   qhyper   dhyper   rhyper
+Logistic           plogis   qlogis   dlogis   rlogis
+Lognormal          plnorm   qlnorm   dlnorm   rlnorm
+NegBinomial        pnbinom  qnbinom  dnbinom  rnbinom
+Normal             pnorm    qnorm    dnorm    rnorm
+Poisson            ppois    qpois    dpois    rpois
+T                  pt       qt       dt       rt
+Uniform            punif    qunif    dunif    runif
+Weibull            pweibull qweibull dweibull rweibull
+
+
+
+--- <a href="cephesdoc.html">CEPHES MATHEMATICAL LIBRARY</a> ---
+
+           Probability
+Binomial distribution            <a href="cephesdoc.html#bdtr">bdtr</a>
+Complemented binomial            <a href="cephesdoc.html#bdtrc">bdtrc</a>
+Inverse binomial                 <a href="cephesdoc.html#bdtri">bdtri</a>
+Chi square distribution          <a href="cephesdoc.html#chdtr">chdtr</a>
+Complemented Chi square          <a href="cephesdoc.html#chdtrc">chdtrc</a>
+Inverse Chi square               <a href="cephesdoc.html#chdtri">chdtri</a>
+F distribution                   <a href="cephesdoc.html#fdtr">fdtr</a>
+Complemented F                   <a href="cephesdoc.html#fdtrc">fdtrc</a>
+Inverse F distribution           <a href="cephesdoc.html#fdtri">fdtri</a>
+Gamma distribution               <a href="cephesdoc.html#gdtr">gdtr</a>
+Complemented gamma               <a href="cephesdoc.html#gdtrc">gdtrc</a>
+Negative binomial distribution   <a href="cephesdoc.html#nbdtr">nbdtr</a>
+Complemented negative binomial   <a href="cephesdoc.html#nbdtrc">nbdtrc</a>
+Inverse Negative binomial dist   <a href="cephesdoc.html#nbdtri">nbdtri</a>
+Normal distribution              <a href="cephesdoc.html#ndtr">ndtr</a>
+Inverse normal distribution      <a href="cephesdoc.html#ndtri">ndtri</a>
+Poisson distribution             <a href="cephesdoc.html#pdtr">pdtr</a>
+Complemented Poisson             <a href="cephesdoc.html#pdtrc">pdtrc</a>
+Inverse Poisson distribution     <a href="cephesdoc.html#pdtri">pdtri</a>
+Student's t distribution         <a href="cephesdoc.html#stdtr">stdtr</a>
+Inverse Student's t distribution <a href="cephesdoc.html#stdtri">stdtri</a>
+
+           Gamma
+Beta                             <a href="cephesdoc.html#beta">beta</a>
+Factorial                        <a href="cephesdoc.html#fac">fac</a>
+Gamma                            <a href="cephesdoc.html#gamma">gamma</a>
+Logarithm of gamma function      <a href="cephesdoc.html#lgam">lgam</a>
+Incomplete beta integral         <a href="cephesdoc.html#incbet">incbet</a>
+Inverse beta integral            <a href="cephesdoc.html#incbi">incbi</a>
+Incomplete gamma integral        <a href="cephesdoc.html#igam">igam</a>
+Complemented gamma integral      <a href="cephesdoc.html#igamc">igamc</a>
+Inverse gamma integral           <a href="cephesdoc.html#igami">igami</a>
+Psi (digamma) function           <a href="cephesdoc.html#psi">psi</a>
+Reciprocal Gamma                 <a href="cephesdoc.html#rgamma">rgamma</a>
+
+           Error function
+Error function                   <a href="cephesdoc.html#erf">erf</a>
+Complemented error function      <a href="cephesdoc.html#erfc">erfc</a>
+Dawson's integral                <a href="cephesdoc.html#dawsn">dawsn</a>
+Fresnel integral (C)             <a href="cephesdoc.html#fresnl">fresnl</a>
+Fresnel integral (S)             <a href="cephesdoc.html#fresnl">fresnl</a>
+
+           Bessel
+Airy (Ai)                        <a href="cephesdoc.html#airy">airy</a>
+Airy (Ai')                       <a href="cephesdoc.html#airy">airy</a>
+Airy (Bi)                        <a href="cephesdoc.html#airy">airy</a>
+Airy (Bi')                       <a href="cephesdoc.html#airy">airy</a>
+Bessel, order 0                  <a href="cephesdoc.html#j0">j0</a>
+Bessel, order 1                  <a href="cephesdoc.html#j1">j1</a>
+Bessel, order n                  <a href="cephesdoc.html#jn">jn</a>
+Bessel, second kind, order 0     <a href="cephesdoc.html#y0">y0</a>
+Bessel, second kind, order 1     <a href="cephesdoc.html#y1">y1</a>
+Bessel, second kind, order n     <a href="cephesdoc.html#yn">yn</a>
+
+           Elliptic
+Complete elliptic integral (E)   <a href="cephesdoc.html#ellpe">ellpe</a>
+Incomplete elliptic integral (E) <a href="cephesdoc.html#ellie">ellie</a>
+Complete elliptic integral (K)   <a href="cephesdoc.html#ellpk">ellpk</a>
+Incomplete elliptic integral (K) <a href="cephesdoc.html#ellik">ellik</a>
+Jacobian elliptic function (sn)  <a href="cephesdoc.html#ellpj">ellpj</a>
+Jacobian elliptic function (cn)  <a href="cephesdoc.html#ellpj">ellpj</a>
+Jacobian elliptic function (dn)  <a href="cephesdoc.html#ellpj">ellpj</a>
+Jacobian elliptic function (phi) <a href="cephesdoc.html#ellpj">ellpj</a>
+
+           Exponential integral
+Exponential integral             <a href="cephesdoc.html#ei">ei</a>
+Exponential integral En          <a href="cephesdoc.html#expn">expn</a>
+Cosine integral                  <a href="cephesdoc.html#sici">sici</a>
+Sine integral                    <a href="cephesdoc.html#sici">sici</a>
+
+           Algebraic
+Polynomial roots                 <a href="cephesdoc.html#polrt">polrt</a>
+Evaluate polynomial              <a href="cephesdoc.html#polevl">polevl</a>
+Evaluate Chebyshev series        <a href="cephesdoc.html#chbevl">chbevl</a>
+Reversion of power series        <a href="cephesdoc.html#revers">revers</a>
+Polynomial arithmetic (polyn.js):
+  Add polynomials                <a href="cephesdoc.html#polyn">poladd</a>
+  Subtract polynomials           <a href="cephesdoc.html#polyn">polsub</a>
+  Multiply polynomials           <a href="cephesdoc.html#polyn">polmul</a>
+  Divide polynomials             <a href="cephesdoc.html#polyn">poldiv</a>
+  Substitute polynomial variable <a href="cephesdoc.html#polyn">polsbt</a>
+  Evaluate polynomial            <a href="cephesdoc.html#polyn">poleva</a>
+  Set all coefficients to zero   <a href="cephesdoc.html#polyn">polclr</a>
+  Copy coefficients              <a href="cephesdoc.html#polyn">polmov</a>
+
+           Matrix
+Simultaneous linear equations    <a href="cephesdoc.html#simq">simq</a>
+Eigenvectors (symmetric matrix)  <a href="cephesdoc.html#eigens">eigens</a>
+
+           Miscellaneous
+Dilogarithm                      <a href="cephesdoc.html#spence">spence</a>
+Riemann Zeta function            <a href="cephesdoc.html#zetac">zetac</a>
+Two argument zeta function       <a href="cephesdoc.html#zeta">zeta</a>
+Struve function                  <a href="cephesdoc.html#struve">struve</a>
+
+
+
+--- StatLib---Applied Statistics algorithms ---
+
+nelmin   <a href="http://lib.stat.cmu.edu/apstat/47">ASA047</a>: Nelder & Mead simplex method of unconstrained minimization.
+clustr   <a href="http://lib.stat.cmu.edu/apstat/58">ASA058</a>: K-means clustering algorithm.
+kmns     <a href="http://lib.stat.cmu.edu/apstat/136">ASA136</a>: K-means clustering algorithm. 
+
+
+
+--- GEOSPHERE FUNCTIONS ported from R ---
+
+alongTrackDistance(p1, p2, p3, r=6378137)
+   The "along track distance" is the distance from the start point p1
+   to the closest point on the path to a third point p3, following a
+   great circle path defined by points p1 and p2. Use dist2gc for the
+   "cross track distance."
+
+antipode(p)
+   Compute the antipode of p.
+   Antipodes are places on Earth that are diametrically opposite to one another.
+
+antipodal(p1,p2)
+   Check whether two points are antipodes.
+   Antipodes are places on Earth that are diametrically opposite to one another,
+   lat1+lat2=0 and abs(lon1-lon2)=pi).
+
+areaPolygon(x, ...)
+   Compute the area of a polygon on a sphere. Polygons should not self-intersect.
+
+bearing(p1, p2)
+   Get the initial bearing (direction; azimuth) to go from p1 to p2 following
+   the shortest path (a Great Circle). Note that the bearing of travel changes
+   continuously while going along a great circle. A route with constant bearing
+   is a rhumb line (see geosphere bearingRhumb).
+
+bearingRhumb(p1, p2)
+   Bearing (direction of travel; true course) along a rhumb line (loxodrome)
+   between two points.
+
+centroid(x, ...)
+   Compute the centroid of longitude/latitude polygons. Unlike other functions in
+   this package, there is no spherical trigonomery involved in the implementation
+   of this function. Instead, the function projects the polygon to the (conformal)
+   Mercator coordinate reference system, computes the centroid, and then inversely
+   projects it to longitude and latitude. This approach fails for polygons that
+   include one of the poles. The function should work for polygons that cross the
+   -180/180 meridian (date line).
+
+destPoint(p, b, d, r = 6378137)
+   Calculate the destination point travelling along a (shortest distance) Great Circle,
+   given a start point p, initial direction (bearing) b, and distance d.
+
+destPointRhumb(p, b, d, r = 6378137)
+   Calculate the destination point when travelling along a 'rhumb line' (loxodrome),
+   given a start point, direction, and distance.
+
+dist2gc(p1, p2, p3, r=6378137)
+   Compute the distance of a point to a great-circle path (also referred to as the
+   cross track distance or cross track error). The great circle is defined by p1
+   and p2, while p3 is the point away from the path. The sign indicates which side
+   of the path p3 is on. Positive  means right of the course from p1 to p2, negative
+   means left.
+
+dist2Line(p, line, distfun=distHaversine)
+   The shortest distance from point p to polyline or polygon of lon/lat points
+   [P1,P2,..,Pn]. Returns distance and lon/lat of the nearest point on the line.
+   Distance is in the same unit as r in the distfun (default is meters).
+
+distCosine(p1, p2, r=6378137)
+   The shortest distance between two points (i.e., the 'great-circle-distance'
+   or 'as the crow flies'), according to the 'law of the cosines'.
+
+distHaversine(p1, p2, r=6378137)
+   The shortest distance between two points (i.e., the 'great-circle-distance'
+   or 'as the crow flies'), according to the 'haversine method'.
+
+distMeeus(p1, p2, a=6378137, f=1/298.257223563)
+   The shortest distance between two points (i.e., the 'great-circle-distance'
+   or 'as the crow flies'), according to the 'Meeus' method. This method uses
+   an ellipsoid, and the results should be very accurate.
+
+distRhumb(p1, p2, r=6378137)
+   A rhumb line (loxodrome) is a path of constant bearing (direction),
+   which crosses all meridians at the same angle.
+
+distVincentyEllipsoid(p1, p2, a=6378137, b=6356752.3142, f=1/298.257223563)
+   The shortest distance between two points (i.e., the 'great-circle-distance'
+   or 'as the crow flies'), according to the 'Vincenty (ellipsoid)' method.
+
+distVincentySphere(p1, p2, r=6378137)
+   The shortest distance between two points (i.e., the 'great-circle-distance'
+   or 'as the crow flies'), according to the 'Vincenty (sphere)' method.
+
+finalBearing(p1, p2)
+   Get the final direction (bearing) when arriving at p2} after starting from p1}
+   and following the shortest path (a great circle).
+
+gcIntermediatePoint(p1, p2, f)
+   Get intermediate point on a great circle in between the two points used to
+   define the great circle. The distance p1 to the point is a fraction f of the
+   distance from p1 to p2.
+
+gcIntermediate(p1, p2, n=50, addStartEnd=FALSE)
+   Get intermediate points on a great circle in between the two points used to
+   define the great circle.
+
+gcIntersect(p1, p2, p3, p4) --Not implemented
+   Get the two points where two great cricles cross each other.
+   Great circles are defined by two points on it.
+
+gcIntersectBearing(p1, brng1, p2, brng2) --Not implemented
+   Get the two points where two great cricles cross each other.
+   In this function, great circles are defined by a points and an initial bearing.
+   In function geosphere gcIntersect they are defined by two sets of points.
+
+gcLat(p1, p2, lon)
+   Latitude at which a great circle crosses a longitude
+
+gcLon(p1, p2, lat)
+   Longitudes at which a great circle crosses a latitude (parallel)
+
+gcMaxLat(p1, p2)
+   What is northern most point that will be reached when following a great circle?
+   Computed with Clairaut's formula. The southern most point is the antipode of
+   the northern-most point.
+
+greatCircle(p1, p2, n=360, sp=FALSE)
+   Get points on a great circle as defined by the shortest distance between
+   two specified points
+
+greatCircleBearing(p, brng, n=360)
+   Get points on a great circle as defined by a point and an initial bearing
+
+horizon(h, r=6378137)
+   Empirical function to compute the distance to the horizon from a given altitude.
+   The earth is assumed to be smooth, i.e. mountains and other obstacles are ignored.
+
+mercator(p, inverse=FALSE, r=6378137)
+   Transform longitude/latiude points to the Mercator projection. The main purpose of
+   this function is to compute centroids, and to illustrate rhumb lines in the vignette.
+
+midPoint(p1, p2)
+   Find the point half-way between two points along a great circle
+
+onGreatCircle(p1, p2, p3)
+   Test if a point is on a great circle defined by two other points.
+
+perimeter(x, ...)
+   Compute the perimeter of a polygon (or the length of a line) on a sphere
+
+randomCoordinates(n)
+   randomCoordinates returns a 'uniform random sample' in the sense that the
+   probability that a point is drawn from any region is equal to the area of
+   that region divided by the area of the entire sphere. This would not
+   happen if you took a random uniform sample of longitude and latitude,
+   as the sample would be biased towards the poles.
+
+regularCoordinates(n)
+   regularCoordinates returns a set of coordinates that are regularly distributed
+   on the globe.
+
+
+--- OBJECT PROTOTYPE BY TYPE ---
+Object.prototype.keys = function()
+
+
+
+--- ARRAY PROTOTYPE BY TYPE ---
+
+Array.prototype.abs   = function() { return this.map(Math.abs);   }
+Array.prototype.acos  = function() { return this.map(Math.acos);  }
+Array.prototype.add  = function (y)
+Array.prototype.all =  function() { return this.reduce(function(x,y){return x && y}) }
+Array.prototype.and = function (y)
+Array.prototype.any =  function() { return this.reduce(function(x,y){return x || y}) }
+Array.prototype.area = function ()
+Array.prototype.asin  = function() { return this.map(Math.asin);  }
+Array.prototype.atan  = function() { return this.map(Math.atan);  }
+Array.prototype.ceil  = function() { return this.map(Math.ceil);  }
+Array.prototype.centroid = function ()
+Array.prototype.complement = function(x)
+Array.prototype.contains = function(x) {return (this.indexOf(x) != -1) ? true : false }
+Array.prototype.corr = function (y)
+Array.prototype.cos   = function() { return this.map(Math.cos);   }
+Array.prototype.count = function (key)
+Array.prototype.count = function(x)
+Array.prototype.cov = function (y)
+Array.prototype.cumprod = function()
+Array.prototype.cumsum = function()
+Array.prototype.cv = function () { return 100 * this.stdev()/this.mean(); }
+Array.prototype.diff = function(lag) {
+Array.prototype.div = function (y)
+Array.prototype.dot = function (y)
+Array.prototype.eq = function (y)
+Array.prototype.exp   = function() { return this.map(Math.exp);   }
+Array.prototype.floor = function() { return this.map(Math.floor); }
+Array.prototype.freq = function ()
+Array.prototype.ge = function (y)
+Array.prototype.geometric_mean = function()
+Array.prototype.grep = function (fn)
+Array.prototype.gt = function (y)
+Array.prototype.harmonic_mean = function()
+Array.prototype.indexesOf = function(x)
+Array.prototype.intersect = function(x)
+Array.prototype.isequal = function(y)
+Array.prototype.kurtosis = function () { return this.moment(4)/Math.pow(this.moment(2),2); }
+Array.prototype.le = function (y)
+Array.prototype.log   = function() { return this.map(Math.log);   }
+Array.prototype.lt = function (y)
+Array.prototype.match = function(y)
+Array.prototype.max = function () { return Math.max.apply(null, this); }
+Array.prototype.mean = function () { return this.sum() / this.length; }
+Array.prototype.meandev = function ()
+Array.prototype.median = function ()
+Array.prototype.min = function () { return Math.min.apply(null, this); }
+Array.prototype.mod = function (y)
+Array.prototype.mode = function ()
+Array.prototype.moment = function (k,isSample)
+Array.prototype.mul = function (y)
+Array.prototype.ne = function (y)
+Array.prototype.norm = function (p)
+Array.prototype.or = function (y)
+Array.prototype.pow   = function (r)
+Array.prototype.prod = function() { return this.reduce(function(x,y){return x*y}) }
+Array.prototype.quantile = function (p)
+Array.prototype.range = function () { return this.max() - this.min(); }
+Array.prototype.recode = function (by,y)
+Array.prototype.round = function(places)
+Array.prototype.scale = function (center,factor)
+Array.prototype.select = function (by)
+Array.prototype.shuffle = function ()
+Array.prototype.sin   = function() { return this.map(Math.sin);   }
+Array.prototype.skew = function () { return this.moment(3)/Math.pow(this.moment(2),1.5); }
+Array.prototype.sortNumber = function (descending)
+Array.prototype.sqr = function () { return this.mul(this); }
+Array.prototype.sqrt  = function() { return this.map(Math.sqrt);  }
+Array.prototype.ss   = function() { return this.dot(this); }
+Array.prototype.sd = function (isSample) { return Math.sqrt(this.var(isSample)); }
+Array.prototype.sub = function (y)
+Array.prototype.sum  = function() { return this.reduce(function(x,y){return x+y}) }
+Array.prototype.tan   = function() { return this.map(Math.tan);   }
+Array.prototype.translat = function (dict)
+Array.prototype.trim = function(proportiontocut)
+Array.prototype.trimLeft = function(proportiontocut)
+Array.prototype.trimRight = function(proportiontocut)
+Array.prototype.union = function(x)
+Array.prototype.unique = function ()
+Array.prototype.var = function (isSample) { return this.moment(2,isSample); }
+Array.prototype.zscore = function () { return this.scale(this.mean(),this.stdev()); }
+
+
+
+--- STRING PROTOTYPE BY TYPE ---
+
+String.prototype.ltrim = function () { return this.replace(/^\s+/, ''); }
+String.prototype.rtrim = function () { return this.replace(/\s+$/, ''); }
+String.prototype.ucfirst = function ()
+
+
+
+--- DATA FUNCTIONS ---
+
+ copy(x,y, ..)
+   returns a concatenation of x,y or more arrays
+   copy can also be used to record data as in
+   copy(1,3,5,2) creates the array [1,3,5,2]
+
+ count(inlist,item) {
+   Returns the count of item in the list.
+
+ duplicates(inlist) {
+   Returns duplicate items in the passed list.
+
+ nonrepeats(inlist) {
+   Returns items that are NOT duplicated in the passed list.
+
+ permute(x)
+   Returns all permutations of array x, where x.length<=8;
+
+ print(x,y, ..)
+   prints arguments to the output windows
+
+ recode(x,by,y)
+   recodes the elements of x to y according to the by array
+   x = [1,2,3,4,5]
+   recode(x,[1,3,4],-2) returns [-2,2,-2,-2,5]
+   recode(x,x.eq(2),-1) returns [1,-1,3,4,5]
+   where x.eq(2) = [false,true,false,false,false]
+
+ rep(x,n)
+   repeats x n times
+   rep(0,5) returns [0,0,0,0,0]
+
+ reverse(x)
+   to reverse the elements of the array.
+   reverse(x) returns [5,4,3,2,1]
+
+ runs(a)
+   returns number of runs in sorted a of length i in y[i-1]; i=0,1,..,a.length-1
+
+ select(x,by)
+   returns an array consisting of the elements of x according to by array
+   x = [1,2,5,4,3]
+   select(x,[1,3,4]) returns [1,5,4]
+   select(x,x.ne(1)) returns [2,5,4,3]
+
+ seq(from=1,to,by=1)
+   seq(5) same as seq(1,5) returns [1,2,3,4,5]
+   seq(-2,3) returns [-2,-1,0,1,2,3]
+   seq(5,1) returns [5,4,3,2,1]
+   seq(0,10,2) returns [0,2,4,6,8,10]
+
+ shell(x)
+   shell sort of array x, not in place. Returns {svec:svec ,ivec:ivec}
+   where svec is sorted array and ivect is the index vector which sorts x.
+   svec = select(x,ivec)
+
+ shuffle(x)
+   in place shuffle of x using the Fisher-Yates shuffle
+
+ unique(x)
+   removes the duplicates from x.
+
+
+
+--- FINANCIAL FUNCTIONS ---
+
+ money.bal(prin,pmt,r,n)
+   loan balance for prin, payment pmt, interest rate r, n periods
+
+ money.pmt(prin,r,n)
+   payment for prin, interest rate r, n periods
+
+ money.pv(fv,r,n)
+   present value of future value fv, interest rate r, n periods
+
+ money.fv(prin,r,n)
+   future value for prin, interest rate r, n periods
+
+
+
+--- STATISTICAL FUNCTIONS ---
+
+ binomial(n,p)
+   returns the binomial pdf
+
+ cbn(n,k)
+   returns the combinatorial of n taken k.
+
+ describe(x,verbose)
+   returns detailed summary stats for x.  If verbose=true print a report.
+
+ hyper(m,n,k)
+   returns the hypergeometric pdf
+
+ quantile(x,p)
+    returns the quantiles of x expressed in the array p. For example,
+    quantile(x,[.025,.095]) gives the 2.5 and 97.5 percentiles of x.
+
+ rint(n,a,b)
+   returns an array of n pseudo-random integers from a to b, inclusive.
+
+ rnorm(n,mean=0,sd=1)
+   returns an array of n pseudo-random normal deviates. If the mean and sd are
+   not specified they are assumed to be 0 and 1, respectively.
+
+ rankdata(inlist)
+   Ranks the data in inlist, dealing with ties appropritely.
+   Adapted from Gary Perlman's Stat ranksort.
+
+ runif(n,a=0,b=1)
+   returns an array of n pseudo-random uniform deviates. If a and b are not
+   specified they are assumed to be 0 and 1, respectively.
+
+ runs(x)
+   returns the numbers of runs of length 1, length 2, ..., length n.
+
+ sample(x,n,replace=false)
+   sample(x,n) returns a without replacement random sample of n elements from x.
+   sample(x,n,true) returns a with replacement random sample.
+
+ summary(x)
+   returns basic summary stats for x.
+
+
+
+--- MATRIX FUNCTIONS ---
+
+ matrix.inv(X)
+   returns the inverse of matrix X
+
+ matrix.create(m, n, f)
+   returns m x n matrix with elements defined by function f, or array f.
+   
+ matrix cbind(X,Y)
+   returns X concatenated with Y, column-wise
+
+ matrix rbind(X,Y)
+   returns X concatenated with Y, row-wise
+
+ matrix.map(X,f)
+   returns matrix of elements mapped by function f(X[i][j])
+
+ matrix.hat(X)
+   returns the Hat matrix X'inv(X'X)X
+
+ matrix.subset(X,c1,c2,..)
+   returns a subset of columns c1,c2,.. from X
+   
+ matrix.copy(X)
+   returns a copy of matrix X
+
+ matrix.eye(n)
+   returns n x n indentity matrix
+
+ matrix.zero(m,n)
+   returns m x n matrix of 0's
+
+ matrix.one(m,n)
+   returns m x n matrix of 1's
+
+ matrix.rand(m,n)
+   returns m x n matrix of uniform pseudo-random numbers
+
+ matrix.isSymmetric(X)
+   returns true if X is a symmetric matrix, false otherwise.
+
+ matrix.diag(X)
+   returns the diagonal of X
+
+ matrix.transpose(X)
+   returns the transpose of X
+
+ matrix.mul(X,Y)
+   returns the matrix multiplication of X and Y.
+
+ matrix.add(X,Y)
+   returns matrix with ij element [X[i][j]+Y[i][j]]
+
+ matrix.sub(X,Y)
+   returns matrix with ij element [X[i][j]-Y[i][j]]
+
+ matrix.dot(X,Y)
+   returns the scalar dot product of X with Y
+
+ matrix.sum(X,f)
+   returns the scalar sum of f(X[i][j])
+
+ matrix.mean(X)
+   returns the mean of elements of X
+
+ matrix.trace(X)
+   returns the sum of the diagonal of X
+
+ matrix.toArray(X)
+   returns X flattened to a 1-dimensional array
+
+ matrix.dim(X)
+   returns [rows,cols]
+
+ matrix.det(X)
+   returns the determinant of X
+
+
+
+--- GENERAL FUNCTIONS ---
+
+ compareNumbers(a, b) { return (a - b); }
+ cmp(a,b) { return a < b ? -1 : a > b ? 1 : 0; }
+ copy()
+ factorial(n)
+ generate(n,i1,i2)
+ abs(x)   { return (typeof x==='number') ? Math.abs(x)   : x.map(Math.abs) }
+ ceil(x)  { return (typeof x==='number') ? Math.ceil(x)  : x.map(Math.ceil) }
+ exp(x)   { return (typeof x==='number') ? Math.exp(x)   : x.map(Math.exp) }
+ log(x)   { return (typeof x==='number') ? Math.log(x)   : x.map(Math.log) }
+ floor(x) { return (typeof x==='number') ? Math.floor(x) : x.map(Math.floor) }
+ round(x) { return (typeof x==='number') ? Math.round(x) : x.map(Math.round) }
+ pow(x,r) { return (typeof x==='number') ? Math.pow(x,r) : x.pow(r) }
+ sqr(x)   { return (typeof x==='number') ? x*x           : x.sqr(); }
+ min(x)   { return x.min() }
+ max(x)   { return x.max() }
+ sum(x)   { return x.sum() }
+ mode(x)  { return x.mode() }
+ describe(x,verbose)
+ summary(x)
+ shuffle(x)
+ pmt(prin,int,n) { return prin*int/(1-Math.pow(int+1,-n)); }
+ print()
+ rep(x,n)
+ runs(a)
+ pow(x,y)
+ sample(x,n,replace)
+ seq()
+ sort(x)
+ shellsort(inlist)
+ rankdata(inlist)
+ count(x)
+ duplicates(x)
+ nonrepeats(x)
+ ranint(m,n)
+ mean(x) { return x.mean(); }
+ ss(x) { return x.dot(x); }
+ variance(x) { return x.moment(2) }
+ cov(x,y) { return x.cov(y); }
+ sd(x)      { return Math.sqrt(x.moment(2)) }
+
+
+
+--- BINARY SEARCH FUNCTIONS ---
+
+ bisect(fn,xa,xb,tol,maxiter)
+ binsearch(fn,range,target,tol,maxiter)
+ zero_search(fn,range,tol,maxiter)
+
+
+
+--- OUTPUT FUNCTIONS ---
+
+ print(args)
+
+ printf(args)
+   Simple printf that supports %s,%d,%f,%e
+
+</pre> 
