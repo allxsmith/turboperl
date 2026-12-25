@@ -104,7 +104,7 @@ export default function Menu({onLeave, autoFocus = false}) {
 
   useEffect(() => {
     if (!wants.current) return;
-    box.current?.querySelector('[data-at="yes"]')?.focus({preventScroll: false});
+    box.current?.querySelector('[data-at="yes"]')?.focus({preventScroll: wants.current === 'mouse'});
   }, [win, at, bar, help]);
 
   const show = (i) => { wants.current = true; setHelp(false); setBar(-1); setWin((i + windows.length) % windows.length); setAt(0); };
@@ -115,6 +115,14 @@ export default function Menu({onLeave, autoFocus = false}) {
     history.push(base.replace(/\/$/, '') + o.to);
   };
   const point = (i) => { wants.current = true; setBar(-1); setAt((i + w.options.length) % w.options.length); };
+
+  // Listens for the mouse moving, not arriving: a menu that turns under a resting mouse should leave the arrow alone.
+  const hover = (i) => {
+    if (bar < 0 && at === i) return;
+    wants.current = box.current?.contains(document.activeElement) ? 'mouse' : false;
+    setBar(-1);
+    setAt(i);
+  };
 
   const keys = (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -158,7 +166,7 @@ export default function Menu({onLeave, autoFocus = false}) {
       <div className="maxx-bar">
         {commands.map((c, i) => (
           <React.Fragment key={c.key}>
-            {item(c, {tabIndex: bar === i ? 0 : -1, 'data-at': bar === i ? 'yes' : undefined, className: bar === i ? 'on' : undefined, onMouseEnter: undefined},
+            {item(c, {tabIndex: bar === i ? 0 : -1, 'data-at': bar === i ? 'yes' : undefined, className: bar === i ? 'on' : undefined},
               <><b>{c.name[0]}</b>{c.name.slice(1)}</>)}
           </React.Fragment>
         ))}
@@ -176,7 +184,7 @@ export default function Menu({onLeave, autoFocus = false}) {
             <h2 className="maxx-title" aria-live="polite">{w.title}</h2>
             <ol>
               {w.options.map((o, i) => (
-                <li key={o.name} onMouseEnter={() => { wants.current = false; setBar(-1); setAt(i); }}>
+                <li key={o.name} onMouseMove={() => hover(i)}>
                   {item(o, {tabIndex: bar < 0 && at === i ? 0 : -1, 'data-at': bar < 0 && at === i ? 'yes' : undefined, className: bar < 0 && at === i ? 'maxx-row on' : 'maxx-row'},
                     <><i aria-hidden="true">{bar < 0 && at === i ? '►' : ' '}</i><span>{i + 1}</span><em>{o.name}</em><small>{mark(o)}</small></>)}
                 </li>
