@@ -14,13 +14,22 @@
 	var worker = new Worker('worker.js'), jobs = {}, jobId = 0;
 	worker.onmessage = function (e) {
 		var m = e.data, j = jobs[m.id];
+		if (m.want) { bring(m.want); return; }
 		if (!j) return;
-		if (m.got) { loading(m.got, m.total); return; }
 		delete jobs[m.id];
 		if (m.ok) j[0](m.result); else j[1](new Error(m.error));
 	};
 	worker.onerror = function () { say('The data engine could not start in this browser.'); };
 	function ask(job, more) { return new Promise(function (ok, bad) { jobs[++jobId] = [ok, bad]; worker.postMessage(Object.assign({id: jobId, job: job}, more)); }); }
+	async function bring(file) {
+		try {
+			var res = await fetch(file), total = +res.headers.get('content-length') || 0, got = 0, chunks = [];
+			if (!res.ok) throw new Error('The data could not be loaded (' + res.status + '). Please try again.');
+			for (var reader = res.body.getReader(), r; !(r = await reader.read()).done;) { chunks.push(r.value); got += r.value.length; if (/bin$/.test(file)) loading(got, total); }
+			var data = await new Blob(chunks).arrayBuffer();
+			worker.postMessage({file: file, data: data}, [data]);
+		} catch (e) { worker.postMessage({file: file, error: /loaded/.test(e.message) ? e.message : 'The data could not be loaded. Please check the connection and try again.'}); }
+	}
 	function say(text) { $('status').textContent = text; }
 	function loading(got, total) {
 		var mb = function (n) { return (n / 1048576).toFixed(1); }, bar = $('status').querySelector('progress');
