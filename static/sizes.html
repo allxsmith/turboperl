@@ -1,0 +1,4 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Sizes</title><meta name="robots" content="noindex"><style>body{margin:4px;background:#888;display:flex;gap:8px;align-items:flex-start}iframe{border:0;flex:none;background:#fff}</style><script>
+// sizes.html?390x844=/programs/dcmaps/&844x390=/software/dcmaps : shows pages at the sizes of real screens
+for (const [k, v] of new URLSearchParams(location.search)) { const m = k.match(/^(\d+)x(\d+)/); if (!m || v[0] !== '/' || v[1] === '/') continue; const f = document.createElement('iframe'); f.width = m[1]; f.height = m[2]; f.src = v; document.documentElement.appendChild(document.body || document.createElement('body')).appendChild(f); }
+</script>
