@@ -13,8 +13,8 @@
 ;   ;  a comment, like this one
 
 %Main Menu
-  *Programs from this site
-      >Programs From This Site
+  *File manager: look around the disk
+      !f
   *Write a letter
       >Writing Desk
   *Things to try on the disk
@@ -26,8 +26,8 @@
   *Private: the password is SESAME
       ?SESAME
       >The Locked Menu
-  *Go to the file manager
-      !f
+  *Programs from this site
+      >Programs From This Site
   *Read me first
       +ed c:\readme.txt
       +menu

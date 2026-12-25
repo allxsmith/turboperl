@@ -11,7 +11,7 @@ ol, ul { list-style: none; }
 a { color: var(--title); }
 :focus-visible { outline: 3px solid var(--title); outline-offset: -3px; }
 
-#maxx { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100vh; height: 100dvh; }
+#maxx { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); height: 100vh; height: 100dvh; }
 #bar, #keys { display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bar); color: var(--bar-ink); }
 #bar strong { padding: 6px 14px; align-self: center; margin-right: auto; overflow-wrap: anywhere; }
 #bar button, #keys button { min-height: 44px; padding: 6px 12px; }
@@ -112,7 +112,7 @@ summary { min-height: 44px; padding: 9px 0; cursor: pointer; color: var(--title)
 .sorts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px 16px; padding: 0 16px; }
 fieldset { border: 0; padding: 0; margin: 0 0 8px; }
 legend { color: var(--title); padding: 0; }
-fieldset label { display: flex; align-items: center; gap: 10px; min-height: 38px; cursor: pointer; }
+fieldset label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
 
 /* Help */
 .helps { display: grid; grid-template: minmax(0, 1fr) / 260px minmax(0, 1fr); }

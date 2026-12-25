@@ -22,7 +22,10 @@ function build({items, groups}) {
     ...groups.map((g) => ({name: g.title, help: g.text, open: g.id})),
     {name: 'About this site', help: 'The timeline, the story behind it and how to add a program.', open: 'site'},
   ]);
-  add('run', 'Programs you can run here', items.filter((x) => x.runs).map(program));
+  add('run', 'Programs you can run here', [
+    {name: 'AUTOMAXX on the web', help: 'Menus, a file manager and a DOS prompt, made from the 1990 manual.', year: 'New', to: '/demo'},
+    ...items.filter((x) => x.runs).map(program),
+  ]);
   groups.forEach((g) => add(g.id, g.title, items.filter((x) => x.group === g.id).map(program)));
   add('site', 'About this site', [
     {name: 'All the software', help: 'Every program on one page, shelf by shelf.', to: '/software'},
