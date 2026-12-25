@@ -105,7 +105,7 @@
 			})));
 		}
 		var at;
-		function open(p) { at = L.popup({maxWidth: 300, maxHeight: 300, offset: [0, places.length > MANY ? 0 : -30]}).setLatLng([p.lat, p.lon]).setContent(popup(p)).openOn(map); }
+		function open(p) { at = L.popup({maxWidth: Math.min(300, box.clientWidth - 70), minWidth: 50, maxHeight: Math.min(300, box.clientHeight - 84), offset: [0, places.length > MANY ? 0 : -30]}).setLatLng([p.lat, p.lon]).setContent(popup(p)).openOn(map); }
 		places.forEach(function (p, i) {
 			if (places.length > MANY) {
 				L.circleMarker([p.lat, p.lon], {radius: 5, color: RIM, weight: 1, fillColor: BLUE, fillOpacity: 0.9}).on('click', function () { open(p); }).addTo(map);
@@ -115,7 +115,7 @@
 			L.marker([p.lat, p.lon], {icon: L.divIcon({className: 'pin', html: html, iconSize: [34, 40], iconAnchor: [17, 39]}), title: p.name, alt: (i + 1) + ' ' + p.name}).on('click', function () { open(p); }).addTo(map);
 		});
 		var few = places.slice(0, SHOWN);
-		few.forEach(function (p) { list.append(el('li', {}, [el('button', {type: 'button', class: 'link', text: p.name.toUpperCase(), onclick: function () { map.panTo([p.lat, p.lon]); open(p); }})])); });
+		few.forEach(function (p) { list.append(el('li', {}, [el('button', {type: 'button', class: 'link', text: p.name.toUpperCase(), onclick: function () { map.panTo([p.lat, p.lon], {animate: false}); open(p); }})])); });
 		var body = el('tbody', {}, few.map(function (p, i) {
 			var row = el('tr', {}, [el('td', {text: i + 1}), el('td', {}, [name(p)]), el('td', {text: p.address + ', ' + p.place}), el('td', {text: p.tri}), el('td', {text: p.lat}), el('td', {text: p.lon}),
 				el('td', {}, [el('button', {type: 'button', class: 'link', 'aria-expanded': 'false', text: 'Show', onclick: function () {
