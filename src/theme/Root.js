@@ -24,7 +24,10 @@ export default function Root({children}) {
   }, []);
   useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
-    if (open) box.current?.showModal?.(); else if (box.current?.open) box.current.close();
+    if (open) {
+      box.current?.showModal?.();
+      box.current?.querySelector('[data-at="yes"]')?.focus(); // the dialog itself would start on the first command
+    } else if (box.current?.open) box.current.close();
   }, [open]);
   return (
     <>
