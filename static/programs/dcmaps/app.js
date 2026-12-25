@@ -338,7 +338,7 @@
   // ---- begin
   for (const a of 'xyz') buildAxis(a);
   buildTree();
-  try { for (const a of 'xyz') await load(a, titles[a]); } catch (e) { $('status').textContent = 'The first data sets could not be loaded. Please try again.'; return; }
+  try { await Promise.all(Object.values(titles).map(rows)); for (const a of 'xyz') await load(a, titles[a]); } catch (e) { $('status').textContent = 'The first data sets could not be loaded. Please try again.'; return; }
   say(); addHistory(); showAll(); drawMap();
   new ResizeObserver(() => { if (!wide.matches) $('legend').style.left = $('legend').style.top = $('legend').style.bottom = ''; showAll(); redraw(); }).observe($('app'));
 })();
