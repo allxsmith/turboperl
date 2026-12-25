@@ -161,7 +161,7 @@ blockquote p::after { content: '”'; }
 .maxx-date { flex: 1; padding: 0 14px; }
 .maxx-message { display: grid; padding: 10px 14px 0; color: var(--dos-yellow); text-align: center; }
 .maxx-message > * { grid-area: 1 / 1; }
-.maxx-hint { margin: 0; padding: 2px 14px 12px; text-align: center; }
+.maxx .maxx-hint { max-width: none; margin: 0; padding: 2px 14px 12px; font-size: inherit; text-align: center; }
 .maxx-size { visibility: hidden; }
 .maxx :focus-visible { outline: 3px solid var(--dos-yellow); outline-offset: -3px; }
 .maxx-panel :focus-visible { outline: 2px solid #000; outline-offset: -2px; }
