@@ -97,6 +97,12 @@ header { grid-area: head; display: flex; flex-wrap: wrap; align-items: center; g
   .row { gap: 4px; }
 }
 
+@media (max-width: 380px) {
+  header .tick { gap: 4px; }
+  header .plain { padding-inline: 5px; font-size: 13px; }
+  .history button { width: 38px; }
+}
+
 /* room for his own arrangement: tree on the left, one slider on each side of the map */
 @media (min-width: 960px) {
   #app { grid-template: "head z ." auto "tree map y" auto ". x ." auto "pick pick pick" auto "status status status" auto / clamp(190px, 20vw, 236px) minmax(0, 1fr) 128px; }
