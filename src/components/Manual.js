@@ -3,6 +3,7 @@ import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import Frame from './Frame';
 
 // The pages under /manual. plugins/manual.js reads the text of the 1990 manual and hands it over in pieces.
 
@@ -54,14 +55,13 @@ function Contents({contents}) {
         <p className="lead">The words are his, from the manual that came on the disk with version 3.41 in 1990. All 46 pages are here.</p>
         <nav className="maxx" aria-label="Contents of the manual">
           <div className="maxx-desk">
-            <div className="maxx-window">
-              <h2 className="maxx-title">AUTOMAXX v3.41 manual</h2>
+            <Frame title="AUTOMAXX v3.41" foot="The manual">
               <ol>
                 {contents.map((p) => (
                   <li key={p.id}><Link className="maxx-row" to={`/manual/${p.id}`}><i /><span>{p.number}</span><em>{p.title}</em><small /></Link></li>
                 ))}
               </ol>
-            </div>
+            </Frame>
           </div>
         </nav>
         <h2>Everything in it</h2>

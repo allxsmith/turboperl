@@ -17,11 +17,12 @@ It is a Docusaurus 3 site, so pages are Markdown and the moving parts are React.
 | --- | --- |
 | `docs/<shelf>/<program>.mdx` | One page per program. A shelf is a folder with a `_category_.json`. |
 | `src/pages/` | The front page, timeline, about, how to add a program, AUTOMAXX on the web |
-| `src/components/` | `Menu` (the AUTOMAXX style menu), `Notice` (testimonials), `Program`, `Shot`, `Facts` |
+| `src/components/` | `Menu` (the AUTOMAXX style menu), `Frame` (its windows), `Manual` (the 1990 manual), `Notice` (testimonials), `Program`, `Shot`, `Facts` |
 | `src/theme/Root.js` | Opens the menu from the Menu button on every page |
 | `src/css/custom.css` | Every color and every style of the site |
 | `static/programs/<name>/` | Programs that run in a page, one folder each with an `index.html` |
-| `static/programs/dos/` | Zips of DOS programs, and the emulator that runs them |
+| `static/programs/dos/` | Zips of DOS programs, and the emulator that runs them. `scripts/automaxx-disk.js` makes the hard disk that AUTOMAXX runs on |
+| `plugins/manual.js` | Turns `static/automaxx/manual-3.41.txt` into the pages under `/manual` |
 | `plugins/software.js` | Reads the pages in `docs/` and builds the menus, shelves and timeline from them |
 
 ## Adding a program
@@ -53,17 +54,21 @@ It is a Docusaurus 3 site, so pages are Markdown and the moving parts are React.
 
 ## The AUTOMAXX look
 
-Colors, borders and fonts live in one place, the top of `src/css/custom.css`. Use the variables and never type a color into a component. AUTOMAXX on the web has its own set at the top of `static/programs/automaxx/style.css`.
+The menu is drawn after the screens of version 3.41. To see the real thing, run it on its page, `/software/automaxx`. Colors, borders and fonts live in one place, the top of `src/css/custom.css`. Use the variables and never type a color into a component. AUTOMAXX on the web has its own set at the top of `static/programs/automaxx/style.css`.
 
 **Colors.** These come from the 16 colors a DOS screen had.
 
 | Name | Value | For |
 | --- | --- | --- |
-| `--dos` | `#0000aa` blue | Windows, the desktop behind them, the footer, links in light mode |
-| `--dos-text` | `#ffffff` white | Text on blue, window borders, the picked option's background |
-| `--dos-cyan` | `#00aaaa` cyan | Command bar, status bar, testimonial titles. Text on it is black |
-| `--dos-yellow` | `#ffff55` yellow | Window titles, option numbers, the main button. Text on it is black |
-| black | `#000000` | The help line, with white text |
+| `--dos` | `#0000aa` blue | Window edges, title and date lines, the hero, the footer, links in light mode |
+| `--dos-text` | `#ffffff` white | Text on blue, the picked option |
+| `--dos-cyan` | `#00aaaa` cyan | The panel inside a window, the picked command, testimonial titles. Text on it is black |
+| `--dos-yellow` | `#ffff55` yellow | The help line, the first letter of a command, the main button. Text on it is black |
+| `--dos-red` | `#ff5555` light red | Window titles, on black |
+| `--dos-dark-red` | `#aa0000` red | The clock |
+| `--dos-green` | `#55ff55` light green | The date line |
+| `--dos-light-cyan` | `#55ffff` light cyan | The title line at the top |
+| black | `#000000` | Commands, the help lines, the ground of the desktop |
 
 **The real screens.** AUTOMAXX on the web (`/demo`) follows version 3.41 as it looks in an emulator. These are its exact colors, for anything that should look like the original:
 
@@ -78,17 +83,17 @@ Colors, borders and fonts live in one place, the top of `src/css/custom.css`. Us
 
 **Windows**
 
-- A double line border: `4px double #fff`. Square corners, no rounding.
-- A solid shadow down and to the right, `12px 12px 0`, never a blurred one. It is 6px on a phone.
-- The title is centered in yellow, with a thin white line under it.
-- The desktop is blue with small lighter dots. No gradients, glows, glass or emoji.
+- `Frame` in `src/components/Frame.js` draws one: a blue edge with a double line in it, a cyan panel, black text. Square corners, no rounding.
+- The title sits in the top line as `[ Main menu ]`, light red on black. The bottom line says `[ Menu 1 of 9 ]`.
+- The desktop is black with a fine weave of white dots, the way DOS drew grey. No gradients, glows, glass or emoji.
+- Testimonials keep their own blue window, with `4px double #fff` and a solid shadow, never a blurred one.
 
 **Fonts.** IBM Plex Mono for anything AUTOMAXX: menus, bars, labels, years. IBM Plex Sans for reading. Both come with the site. No script or cursive fonts.
 
 **How the menu works**
 
 - Up to eight options in a window, numbered 1 to 8. More than eight carry on in a second window.
-- The picked option turns white with blue text and gets a `►`. Only one option is ever picked, whether by mouse, keys or touch.
+- The picked option turns white and gets a `►`. Only one option is ever picked, whether by mouse, keys or touch.
 - `»` marks an option that opens another menu. A year marks a program.
 - The help line at the bottom says what the picked option does, in one short sentence.
 - Keys: up and down move, Enter chooses, 1 to 8 choose by number, left and right turn the menus, Home and End go to the first and last, `/` goes up to the commands, a command's first letter opens it, Esc goes back.
@@ -108,7 +113,7 @@ Look at each change at 320, 390, 768, 1024, 1440 and 1920 pixels wide, in light 
 - Text is 14px or bigger. Anything to press is at least 44px high.
 - Text stands out from its background by 4.5 to 1 or better.
 - The yellow ring that shows where the keyboard is stays visible.
-- AUTOMAXX windows stay blue in both modes. Everything else follows the mode through the variables.
+- AUTOMAXX windows look the same in both modes. Everything else follows the mode through the variables.
 
 ## Words
 

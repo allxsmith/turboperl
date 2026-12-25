@@ -17,7 +17,7 @@ export default function Home() {
           <div>
             <h1>The original Computer Enhancement Group</h1>
             <p>In 1990 a DOS shell called AUTOMAXX went out on bulletin boards under that name. The programmer known online as turboperl wrote it, and he never stopped. This is his software, from then to now.</p>
-            <Link className="try-it" to="/demo">Try AUTOMAXX in your browser</Link>
+            <Link className="try-it" to="/software/automaxx#run-it">Run AUTOMAXX from 1990</Link>
           </div>
           <Menu />
         </header>
