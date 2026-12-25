@@ -37,6 +37,8 @@ function build({items, groups}) {
   return windows;
 }
 
+const mark = (o) => o.year || (o.open ? '»' : '');
+
 const commands = [
   {key: 'S', name: 'Software', help: 'Every program on one page.', to: '/software'},
   {key: 'T', name: 'Timeline', help: 'Year by year, from 1986 to today.', to: '/timeline'},
@@ -44,6 +46,48 @@ const commands = [
   {key: 'N', name: 'New program', help: 'How to put a new program on this site.', to: '/add'},
   {key: 'H', name: 'Help', help: 'Which keys do what.', open: 'help'},
 ];
+
+const helpLine = 'Press Esc to go back to the menu.';
+
+const HelpText = () => (
+  <dl>
+    <dt>↑ ↓</dt><dd>Move the arrow</dd>
+    <dt>Enter</dt><dd>Choose it</dd>
+    <dt>1 to 8</dt><dd>Choose by number</dd>
+    <dt>← →</dt><dd>Turn to the previous or next menu</dd>
+    <dt>Home, End</dt><dd>First menu, last menu</dd>
+    <dt>/</dt><dd>Go up to the commands</dd>
+    <dt>Esc</dt><dd>Back to the main menu</dd>
+    <dt>Touch</dt><dd>Tap an option, or tap ◄ and ► to turn the menus</dd>
+  </dl>
+);
+
+// Invisible copies of every window, and of every help line, stacked in one spot behind the ones on show.
+// The tallest sets the size, at any screen width, so nothing moves when the arrow does.
+const WindowSizes = React.memo(({windows}) => (
+  <>
+    {windows.map((w) => (
+      <div className="maxx-window maxx-size" aria-hidden="true" key={w.id}>
+        <div className="maxx-title">{w.title}</div>
+        <ol>
+          {w.options.map((o, i) => (
+            <li key={o.name}><div className="maxx-row"><i /><span>{i + 1}</span><em>{o.name}</em><small>{mark(o)}</small></div></li>
+          ))}
+        </ol>
+      </div>
+    ))}
+    <div className="maxx-window maxx-size" aria-hidden="true">
+      <div className="maxx-title">Help</div>
+      <HelpText />
+      <div className="maxx-back">Back to the menu</div>
+    </div>
+  </>
+));
+
+const LineSizes = React.memo(({windows}) => (
+  [helpLine, ...commands.map((c) => c.help), ...windows.flatMap((w) => w.options.map((o) => o.help))]
+    .map((line, i) => <span className="maxx-size" aria-hidden="true" key={i}>{line}</span>)
+));
 
 export default function Menu({onLeave, autoFocus = false}) {
   const data = usePluginData('software');
@@ -60,7 +104,7 @@ export default function Menu({onLeave, autoFocus = false}) {
 
   useEffect(() => {
     if (!wants.current) return;
-    box.current?.querySelector('[data-at="yes"]')?.focus({preventScroll: false});
+    box.current?.querySelector('[data-at="yes"]')?.focus({preventScroll: wants.current === 'mouse'});
   }, [win, at, bar, help]);
 
   const show = (i) => { wants.current = true; setHelp(false); setBar(-1); setWin((i + windows.length) % windows.length); setAt(0); };
@@ -71,6 +115,14 @@ export default function Menu({onLeave, autoFocus = false}) {
     history.push(base.replace(/\/$/, '') + o.to);
   };
   const point = (i) => { wants.current = true; setBar(-1); setAt((i + w.options.length) % w.options.length); };
+
+  // Listens for the mouse moving, not arriving: a menu that turns under a resting mouse should leave the arrow alone.
+  const hover = (i) => {
+    if (bar < 0 && at === i) return;
+    wants.current = box.current?.contains(document.activeElement) ? 'mouse' : false;
+    setBar(-1);
+    setAt(i);
+  };
 
   const keys = (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -104,7 +156,7 @@ export default function Menu({onLeave, autoFocus = false}) {
     e.preventDefault();
     pick(o);
   };
-  const message = help ? 'Press Esc to go back to the menu.' : (bar >= 0 ? commands[bar].help : w.options[at]?.help) || '';
+  const message = help ? helpLine : (bar >= 0 ? commands[bar].help : w.options[at]?.help) || '';
   const item = (o, props, inside) => (o.to
     ? <a href={history.createHref({pathname: href(o.to)})} onClick={go(o)} {...props}>{inside}</a>
     : <button type="button" onClick={go(o)} {...props}>{inside}</button>);
@@ -114,35 +166,27 @@ export default function Menu({onLeave, autoFocus = false}) {
       <div className="maxx-bar">
         {commands.map((c, i) => (
           <React.Fragment key={c.key}>
-            {item(c, {tabIndex: bar === i ? 0 : -1, 'data-at': bar === i ? 'yes' : undefined, className: bar === i ? 'on' : undefined, onMouseEnter: undefined},
+            {item(c, {tabIndex: bar === i ? 0 : -1, 'data-at': bar === i ? 'yes' : undefined, className: bar === i ? 'on' : undefined},
               <><b>{c.name[0]}</b>{c.name.slice(1)}</>)}
           </React.Fragment>
         ))}
       </div>
       <div className="maxx-desk">
+        <WindowSizes windows={windows} />
         {help ? (
           <div className="maxx-window" tabIndex={-1} data-at="yes">
-            <h2>Help</h2>
-            <dl>
-              <dt>↑ ↓</dt><dd>Move the arrow</dd>
-              <dt>Enter</dt><dd>Choose it</dd>
-              <dt>1 to 8</dt><dd>Choose by number</dd>
-              <dt>← →</dt><dd>Turn to the previous or next menu</dd>
-              <dt>Home, End</dt><dd>First menu, last menu</dd>
-              <dt>/</dt><dd>Go up to the commands</dd>
-              <dt>Esc</dt><dd>Back to the main menu</dd>
-              <dt>Touch</dt><dd>Tap an option, or tap ◄ and ► to turn the menus</dd>
-            </dl>
+            <h2 className="maxx-title">Help</h2>
+            <HelpText />
             <button type="button" className="maxx-back" onClick={() => setHelp(false)}>Back to the menu</button>
           </div>
         ) : (
           <div className="maxx-window">
-            <h2 aria-live="polite">{w.title}</h2>
+            <h2 className="maxx-title" aria-live="polite">{w.title}</h2>
             <ol>
               {w.options.map((o, i) => (
-                <li key={o.name} onMouseEnter={() => { wants.current = false; setBar(-1); setAt(i); }}>
-                  {item(o, {tabIndex: bar < 0 && at === i ? 0 : -1, 'data-at': bar < 0 && at === i ? 'yes' : undefined, className: bar < 0 && at === i ? 'on' : undefined},
-                    <><i aria-hidden="true">{bar < 0 && at === i ? '►' : ' '}</i><span>{i + 1}</span><em>{o.name}</em><small>{o.year || (o.open ? '»' : '')}</small></>)}
+                <li key={o.name} onMouseMove={() => hover(i)}>
+                  {item(o, {tabIndex: bar < 0 && at === i ? 0 : -1, 'data-at': bar < 0 && at === i ? 'yes' : undefined, className: bar < 0 && at === i ? 'maxx-row on' : 'maxx-row'},
+                    <><i aria-hidden="true">{bar < 0 && at === i ? '►' : ' '}</i><span>{i + 1}</span><em>{o.name}</em><small>{mark(o)}</small></>)}
                 </li>
               ))}
             </ol>
@@ -153,8 +197,11 @@ export default function Menu({onLeave, autoFocus = false}) {
         <button type="button" onClick={() => show(win - 1)} aria-label="Previous menu">◄</button>
         <span className="maxx-page">Menu {win + 1} of {windows.length}</span>
         <button type="button" onClick={() => show(win + 1)} aria-label="Next menu">►</button>
-        {win > 0 && !help && <button type="button" onClick={() => show(0)}>Main menu</button>}
-        <span className="maxx-message" aria-live="polite">{message}</span>
+        <button type="button" onClick={() => show(0)}>Main menu</button>
+        <div className="maxx-message">
+          <LineSizes windows={windows} />
+          <span aria-live="polite">{message}</span>
+        </div>
       </div>
     </nav>
   );

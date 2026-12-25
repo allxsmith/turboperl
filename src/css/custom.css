@@ -131,11 +131,12 @@ blockquote p::after { content: '”'; }
 .maxx-bar .on, .maxx-bar a:hover, .maxx-bar button:hover { background: #000; color: #fff; }
 .maxx-bar .on b, .maxx-bar a:hover b, .maxx-bar button:hover b { color: var(--dos-yellow); }
 .maxx-desk { display: grid; place-items: center; min-height: 480px; padding: 28px 24px; background: #0000aa radial-gradient(#3f5fd0 1.2px, transparent 1.4px) 0 0 / 7px 7px; }
-.maxx-window { width: min(100%, 620px); background: var(--dos); border: 4px double #fff; box-shadow: 12px 12px 0 rgba(0, 0, 0, .55); padding: 0 0 14px; outline: 0; }
-.maxx-window h2 { font: 600 1.15rem var(--ifm-font-family-monospace); text-align: center; margin: 0 0 12px; padding: 8px; color: var(--dos-yellow); border-bottom: 1px solid #fff; }
+.maxx-desk > * { grid-area: 1 / 1; }
+.maxx-window { align-self: stretch; width: min(100%, 620px); background: var(--dos); border: 4px double #fff; box-shadow: 12px 12px 0 rgba(0, 0, 0, .55); padding: 0 0 14px; outline: 0; }
+.maxx .maxx-title { font: 600 1.15rem var(--ifm-font-family-monospace); text-align: center; margin: 0 0 12px; padding: 8px; color: var(--dos-yellow); border-bottom: 1px solid #fff; }
 .maxx-window ol { list-style: none; margin: 0; padding: 0 14px; }
 .maxx-window li { margin: 0; }
-.maxx-window li a, .maxx-window li button { display: grid; grid-template-columns: 1.4ch 2ch minmax(0, 1fr) auto; gap: 10px; width: 100%; padding: 9px 10px; min-height: 44px; }
+.maxx .maxx-row { display: grid; grid-template-columns: 1.4ch 2ch minmax(0, 1fr) auto; gap: 10px; width: 100%; padding: 9px 10px; min-height: 44px; }
 .maxx-window i, .maxx-window em { font-style: normal; }
 .maxx-window span { color: var(--dos-yellow); }
 .maxx-window small { font-size: 1em; color: #55ffff; }
@@ -143,11 +144,13 @@ blockquote p::after { content: '”'; }
 .maxx-window dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 24px; margin: 0; padding: 0 20px 14px; }
 .maxx-window dt { color: var(--dos-yellow); }
 .maxx-window dd { margin: 0; }
-.maxx-window .maxx-back { margin: 0 20px; padding: 8px 14px; min-height: 44px; background: #fff; color: #0000aa; }
+.maxx-window .maxx-back { width: fit-content; margin: 0 20px; padding: 8px 14px; min-height: 44px; background: #fff; color: #0000aa; }
 .maxx-foot button { padding: 6px 14px; min-height: 44px; }
 .maxx-foot button:hover { background: #000; color: #fff; }
 .maxx-page { white-space: nowrap; }
-.maxx-message { flex: 1 1 100%; padding: 8px 14px; min-height: 4.2em; background: #000; color: #fff; }
+.maxx-message { display: grid; flex: 1 1 100%; padding: 8px 14px; min-height: 44px; background: #000; color: #fff; }
+.maxx-message > * { grid-area: 1 / 1; }
+.maxx-size { visibility: hidden; }
 .maxx :focus-visible { outline: 3px solid var(--dos-yellow); outline-offset: -3px; }
 .hero .maxx { margin-top: 28px; }
 .maxx-dialog { width: min(860px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 0; border: 0; background: var(--dos); }
@@ -156,8 +159,8 @@ blockquote p::after { content: '”'; }
 .maxx-open { font: 600 1rem var(--ifm-font-family-monospace); min-height: 44px; padding: 4px 14px; border: 0; background: var(--dos); color: #fff; cursor: pointer; }
 .maxx-open:hover { background: var(--dos-yellow); color: #000; }
 [data-theme='dark'] .maxx-open { background: var(--dos-yellow); color: #000; }
-@media (min-width: 761px) { .maxx-message { flex: 1 1 0; min-height: 44px; } }
-@media (max-width: 760px) { .maxx { font-size: 16px; } .maxx-desk { padding: 16px 8px 24px; min-height: 0; } .maxx-window { box-shadow: 6px 6px 0 rgba(0, 0, 0, .55); } .maxx-window ol { padding: 0 4px; } .maxx-window li a, .maxx-window li button { gap: 6px; padding: 9px 6px; } }
+@media (min-width: 761px) { .maxx-message { flex: 1 1 0; } }
+@media (max-width: 760px) { .maxx { font-size: 16px; } .maxx-desk { padding: 16px 8px 24px; min-height: 0; } .maxx-window { box-shadow: 6px 6px 0 rgba(0, 0, 0, .55); } .maxx-window ol { padding: 0 4px; } .maxx .maxx-row { gap: 6px; padding: 9px 6px; } }
 
 /* Sources */
 .sources { font-size: 1rem; }

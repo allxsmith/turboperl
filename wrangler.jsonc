@@ -5,5 +5,7 @@
   "assets": {
     "directory": "./build",
     "not_found_handling": "404-page"
-  }
+  },
+  // Lets Cloudflare put each branch at an address of its own, to look at before merging.
+  "previews": {}
 }
