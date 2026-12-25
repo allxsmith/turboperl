@@ -87,7 +87,7 @@ function Page({contents, page}) {
       <main className="container manual">
         <p className="manual-up"><Link to="/manual">The AUTOMAXX manual</Link> <span>{page.number} of {contents.length}</span></p>
         <h1>{page.title}</h1>
-        <p className="manual-note">Straight from the manual for version 3.41, printed in 1990. Prices, offers and phone numbers are from then.</p>
+        <p className="manual-note">Straight from the 1990 manual for version 3.41. Prices, offers and phone numbers are from then.</p>
         <nav aria-label="On this page"><ul className="manual-jump">{page.parts.map((x) => <li key={x.id}><Link to={`#${x.id}`}>{x.title}</Link></li>)}</ul></nav>
         {page.parts.map((x) => (
           <section key={x.id}>
