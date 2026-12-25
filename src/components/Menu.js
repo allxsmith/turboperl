@@ -2,6 +2,7 @@ import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {useHistory} from '@docusaurus/router';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import {usePluginData} from '@docusaurus/useGlobalData';
+import Frame from './Frame';
 
 // Menus that work the way AUTOMAXX 3.41's manual describes them: windows of up to eight numbered options,
 // an arrow for the current one, menus that open other menus, a command line behind the / key and a help line at the bottom.
@@ -67,21 +68,19 @@ const HelpText = () => (
 // The tallest sets the size, at any screen width, so nothing moves when the arrow does.
 const WindowSizes = React.memo(({windows}) => (
   <>
-    {windows.map((w) => (
-      <div className="maxx-window maxx-size" aria-hidden="true" key={w.id}>
-        <div className="maxx-title">{w.title}</div>
+    {windows.map((w, n) => (
+      <Frame copy title={w.title} foot={`Menu ${n + 1} of ${windows.length}`} key={w.id}>
         <ol>
           {w.options.map((o, i) => (
             <li key={o.name}><div className="maxx-row"><i /><span>{i + 1}</span><em>{o.name}</em><small>{mark(o)}</small></div></li>
           ))}
         </ol>
-      </div>
+      </Frame>
     ))}
-    <div className="maxx-window maxx-size" aria-hidden="true">
-      <div className="maxx-title">Help</div>
+    <Frame copy title="Help" foot="Esc goes back">
       <HelpText />
       <div className="maxx-back">Back to the menu</div>
-    </div>
+    </Frame>
   </>
 ));
 
@@ -89,6 +88,26 @@ const LineSizes = React.memo(({windows}) => (
   [helpLine, ...commands.map((c) => c.help), ...windows.flatMap((w) => w.options.map((o) => o.help))]
     .map((line, i) => <span className="maxx-size" aria-hidden="true" key={i}>{line}</span>)
 ));
+
+// The red clock and the date line that AUTOMAXX kept on the screen. Both start empty, because the page is built before anybody opens it.
+const useNow = (every) => {
+  const [now, setNow] = useState(null);
+  useEffect(() => {
+    setNow(new Date());
+    const tick = setInterval(() => setNow(new Date()), every);
+    return () => clearInterval(tick);
+  }, [every]);
+  return now;
+};
+function Clock() {
+  const now = useNow(1000);
+  const two = (n) => String(n).padStart(2, '0');
+  return <span className="maxx-clock" aria-hidden="true">{now ? `${String(now.getHours() % 12 || 12).padStart(2)}:${two(now.getMinutes())}:${two(now.getSeconds())} ${now.getHours() < 12 ? 'am' : 'pm'}` : ' '.repeat(11)}</span>;
+}
+function Today() {
+  const now = useNow(60000);
+  return <span className="maxx-date">{now ? now.toLocaleDateString('en-US', {weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'}) : ' '}</span>;
+}
 
 export default function Menu({onLeave, autoFocus = false}) {
   const data = usePluginData('software');
@@ -164,6 +183,7 @@ export default function Menu({onLeave, autoFocus = false}) {
 
   return (
     <nav className="maxx" aria-label="AUTOMAXX style menu" ref={box} onKeyDown={keys}>
+      <div className="maxx-top"><span>The Computer Enhancement Group</span><Clock /></div>
       <div className="maxx-bar">
         {commands.map((c, i) => (
           <React.Fragment key={c.key}>
@@ -175,14 +195,12 @@ export default function Menu({onLeave, autoFocus = false}) {
       <div className="maxx-desk">
         <WindowSizes windows={windows} />
         {help ? (
-          <div className="maxx-window" tabIndex={-1} data-at="yes">
-            <h2 className="maxx-title">Help</h2>
+          <Frame title="Help" foot="Esc goes back" tabIndex={-1} data-at="yes">
             <HelpText />
             <button type="button" className="maxx-back" onClick={() => setHelp(false)}>Back to the menu</button>
-          </div>
+          </Frame>
         ) : (
-          <div className="maxx-window">
-            <h2 className="maxx-title" aria-live="polite">{w.title}</h2>
+          <Frame title={w.title} foot={`Menu ${win + 1} of ${windows.length}`} live>
             <ol>
               {w.options.map((o, i) => (
                 <li key={o.name} onMouseMove={() => hover(i)}>
@@ -191,19 +209,20 @@ export default function Menu({onLeave, autoFocus = false}) {
                 </li>
               ))}
             </ol>
-          </div>
+          </Frame>
         )}
       </div>
       <div className="maxx-foot">
+        <Today />
         <button type="button" onClick={() => show(win - 1)} aria-label="Previous menu">◄</button>
-        <span className="maxx-page">Menu {win + 1} of {windows.length}</span>
         <button type="button" onClick={() => show(win + 1)} aria-label="Next menu">►</button>
         <button type="button" onClick={() => show(0)}>Main menu</button>
-        <div className="maxx-message">
-          <LineSizes windows={windows} />
-          <span aria-live="polite">{message}</span>
-        </div>
       </div>
+      <div className="maxx-message">
+        <LineSizes windows={windows} />
+        <span aria-live="polite">{message}</span>
+      </div>
+      <p className="maxx-hint">Press / for commands, H for help</p>
     </nav>
   );
 }
