@@ -6,6 +6,7 @@ var google = {maps: {}};
    var census = 'https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/';
    var ZIPS = census + 'PUMA_TAD_TAZ_UGA_ZCTA/MapServer/7/query?f=json&returnGeometry=false';
    var COUNTIES = census + 'State_County/MapServer/1/query?f=json&returnGeometry=false';
+   var COUNTIES2020 = COUNTIES.replace('/1/', '/55/');   // Connecticut traded its counties for planning regions in 2022
    var states = {'01':'AL,Alabama','02':'AK,Alaska','04':'AZ,Arizona','05':'AR,Arkansas','06':'CA,California','08':'CO,Colorado',
       '09':'CT,Connecticut','10':'DE,Delaware','11':'DC,District of Columbia','12':'FL,Florida','13':'GA,Georgia','15':'HI,Hawaii',
       '16':'ID,Idaho','17':'IL,Illinois','18':'IN,Indiana','19':'IA,Iowa','20':'KS,Kansas','21':'KY,Kentucky','22':'LA,Louisiana',
@@ -104,12 +105,19 @@ var google = {maps: {}};
          job = Promise.all([get(ZIPS + '&outFields=ZCTA5' + at), get(COUNTIES + '&outFields=NAME,STATE' + at)]).then(function (r) {
             var zip = first(r[0]), county = first(r[1]);
             if (!zip || !county) return null;
-            var s = states[county.STATE].split(',');
-            return found(q.location.lat, q.location.lng, [
+            var s = states[county.STATE].split(','), name = county.NAME;
+            if (county.STATE == '02') name = alaska(name);
+            if (county.STATE == '72') name = name.replace(/ Municipio$/, '');
+            var parts = [
                {types: ['postal_code'], long_name: zip.ZCTA5},
-               {types: ['administrative_area_level_2'], long_name: county.STATE == '02' ? alaska(county.NAME) : county.NAME},
+               {types: ['administrative_area_level_2'], long_name: name},
                {types: ['administrative_area_level_1'], long_name: s[1], short_name: s[0]},
-               {types: ['country'], short_name: 'US'}]);
+               {types: ['country'], short_name: 'US'}];
+            if (county.STATE != '09') return found(q.location.lat, q.location.lng, parts);
+            return get(COUNTIES2020 + '&outFields=NAME' + at).then(first, function () { return null; }).then(function (old) {
+               if (old) parts.push({types: ['county_before_2022'], long_name: old.NAME});
+               return found(q.location.lat, q.location.lng, parts);
+            });
          });
       } else if (/^\s*\d{5}(-\d{4})?\s*$/.test(q.address)) {
          job = get(ZIPS + "&outFields=INTPTLAT,INTPTLON&where=ZCTA5%3D'" + q.address.trim().substr(0, 5) + "'").then(function (j) {

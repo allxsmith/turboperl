@@ -76,6 +76,7 @@
       debug && console.log('Loading segment ' + seg + ' ..');
  
       var xmlhttp = new XMLHttpRequest();
+      var name = dataname;   // the year asked for, in case it changes while the file loads
 
       xmlhttp.onreadystatechange = function() {
           if (this.readyState == 4 && this.status == 200) {
@@ -101,7 +102,7 @@
                if (a[i]=='' || a[i]=='.' || a[i][0]=='-')
                   a[i] = '*'; // no data code
             }
-            zipdata[dataname+key] = a;
+            zipdata[name+key] = a;
          }
          if (geo)
             report(geo,recenter);
@@ -161,6 +162,20 @@
    39 %Foreign Born Citizen
    */
 
+   // Some county names are written another way in the older years: finds the one this year uses
+   function countyKey(key)
+   {
+      if (zipdata.hasOwnProperty(dataname+key)) return key;
+      var plain = function(s) {
+         return s.normalize('NFD').replace(/[^A-Za-z:]/g,'').toLowerCase().replace('oglalalakota','shannon').replace(/censusarea$/,'');
+      }
+      var names = [key].concat(gc.oldcounty ? gc.spc + ':' + gc.oldcounty : []).map(plain);
+      for (var k in zipdata)
+         if (k.indexOf(dataname+gc.spc+':')==0 && names.indexOf(plain(k.substr(dataname.length)))>=0)
+            return k.substr(dataname.length);
+      return key;
+   }
+
    function report(geo,recenter)
    {
       var html='', key;
@@ -171,6 +186,7 @@
       else
          key = (geo=='zip') ? gc.zip : (geo=='county') ? gc.spc + ':'+ gc.county : gc.spc;
 
+      if (geo=='county') key = countyKey(key);
       if (!zipdata.hasOwnProperty(dataname+key)) {
          var seg = dataname + '.' + key.substr(0,2);
          if (segmentLoaded(seg)) {
@@ -197,7 +213,7 @@
          if (gc.spc=='DC')
             html += "<b>U.S. capital: " + gc.state + "</b><br>"
          else
-            html += "<b>County: " + gc.county + ", " + gc.state + "</b><br>"
+            html += "<b>County: " + key.substr(key.indexOf(':')+1) + ", " + gc.state + "</b><br>"
       }
       else if (geo=='state') {
             if (gc.spc=='DC')
@@ -424,6 +440,8 @@
          }
          if (e.types[0]=='administrative_area_level_2')
             gc.county=e.long_name;
+         if (e.types[0]=='county_before_2022')
+            gc.oldcounty=e.long_name;
          if (e.types[0]=='administrative_area_level_3')
             gc.city=e.long_name;
          if (e.types[0]=='country')
