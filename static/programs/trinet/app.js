@@ -186,15 +186,15 @@
 		// Windows rounds halves away from zero, and so do we
 		var r = Math.round(Math.abs(v) + Number.EPSILON * Math.abs(v)); return (v < 0 && r ? '-' : '') + r.toLocaleString('en-US');
 	}
+	var ctx = el('canvas').getContext('2d'); ctx.font = '14px Tahoma, Verdana, sans-serif';
 	function show(cols, rows, text) {
 		dt = cols.length ? {cols: cols, rows: rows} : null; sorted = null; anchor = -1; hit = {row: rows.length ? 0 : -1, col: 0};
 		view = new Uint32Array(rows.length); for (var i = 0; i < rows.length; i++) view[i] = i;
 		chosen = new Uint8Array(rows.length); chosenCount = 0;
-		var ctx = el('canvas').getContext('2d'); ctx.font = '14px Tahoma, Verdana, sans-serif';
-		cols.forEach(function (c, j) {
-			var w = Math.min(ctx.measureText(c.name).width + 26, c.data ? 150 : 170), step = Math.max(1, Math.floor(rows.length / 150));
+				cols.forEach(function (c, j) {
+			var w = Math.min(ctx.measureText(c.name).width + 26, !c.data ? 170 : coarse.matches && innerWidth < 620 ? 124 : 150), step = Math.max(1, Math.floor(rows.length / 150));
 			for (var k = 0; k < rows.length; k += step) w = Math.max(w, ctx.measureText(fmt(c, rows[k][j])).width + 18);
-			c.w = Math.round(Math.max(56, Math.min(w, innerWidth < 440 ? 150 : innerWidth < 620 ? 190 : 300)));
+			c.w = Math.round(Math.max(56, Math.min(w, innerWidth < 440 ? (c.data ? 150 : 172) : innerWidth < 620 ? 190 : 300)));
 		});
 		var g = $('grid'); g.scrollTop = g.scrollLeft = 0;
 		g.setAttribute('aria-rowcount', rows.length + 1); g.setAttribute('aria-colcount', cols.length);
@@ -234,7 +234,7 @@
 			line.append(el('span', {class: 'mark', 'aria-hidden': 'true', text: hit.row === i ? '\u25B8' : ''}));
 			for (var j = 0; j < dt.cols.length; j++) {
 				var c = dt.cols[j], s = fmt(c, r[j]);
-				line.append(el('span', {role: 'gridcell', id: hit.row === i && hit.col === j ? 'cur' : null, class: 'cell' + (isNum(c) ? ' num' : '') + (hit.row === i && hit.col === j ? ' cur' : ''), 'data-col': j, style: 'width:' + c.w + 'px', text: s, title: s.length > 18 ? s : null}));
+				line.append(el('span', {role: 'gridcell', id: hit.row === i && hit.col === j ? 'cur' : null, class: 'cell' + (isNum(c) ? ' num' : coarse.matches && ctx.measureText(s).width > c.w - 13 ? ' long' : '') + (hit.row === i && hit.col === j ? ' cur' : ''), 'data-col': j, style: 'width:' + c.w + 'px', text: s, title: s.length > 18 ? s : null}));
 			}
 			out.append(line);
 		}

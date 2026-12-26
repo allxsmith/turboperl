@@ -86,7 +86,9 @@
 				var made = document.getElementById("made").offsetHeight + 8;
 				var size = Math.min(40, Math.floor((h - made - 10) / board.height));  // pixels per cell, 20 in his page
 				var panels = isShort ? 2 : 1;
-				size = Math.min(size, Math.max(Math.floor((w - 14) / (board.width + 5.5 * panels)), Math.floor((w - 14 - 116 * panels) / board.width)));
+				var fits = Math.floor((w - 14) / (board.width + 5.5 * panels));  // his panel is 5.5 cells wide
+				if (5.5 * fits < 116) fits = Math.floor((w - 14 - 116 * panels) / board.width);  // but never too small for the buttons
+				size = Math.min(size, fits);
 				var panel = Math.max(116, Math.min(5.5 * size, w - 14 - size * board.width));
 				var sharp = window.devicePixelRatio || 1;
 				canvas.width = Math.round(size * sharp) * board.width;

@@ -58,6 +58,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .line.alt { background: var(--even); }
 .cell { flex: none; border-right: 1px solid #d5d1c4; border-bottom: 1px solid #d5d1c4; padding: 0 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: calc(var(--row) - 1px); }
 .cell.num { text-align: right; font-variant-numeric: tabular-nums; }
+@media (pointer: coarse) { /* the taller rows have room for a long name on two lines */
+	.cell.long, .head button.sort { display: -webkit-box; -webkit-box-orient: vertical; -webkit-box-pack: center; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; overflow-wrap: anywhere; line-height: 20px; }
+	.cell.long { padding: 1px 6px; }
+	.head button.sort { box-sizing: border-box; height: 43px; padding: 1px 0; align-content: center; }
+}
 .line.sel, .line.sel .cell { background: #316ac5; color: #fff; }
 .cell.cur { outline: 2px solid #000; outline-offset: -2px; }
 .line.sel .cell.cur { outline-color: #ffbf00; }

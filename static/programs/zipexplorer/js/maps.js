@@ -1,6 +1,6 @@
 // Stands in for the Google Maps parts his program uses, so his own code runs without a Google key.
 // The street map is OpenStreetMap, shown with Leaflet. Zip codes, counties and states come from
-// the U.S. Census Bureau's map service. Street addresses and towns come from OpenStreetMap's search.
+// the U.S. Census Bureau's map service. Street addresses and towns come from the Census Bureau and OpenStreetMap.
 var google = {maps: {}};
 (function (g) {
    var census = 'https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/';
@@ -65,6 +65,37 @@ var google = {maps: {}};
    function first(j) { return j.features && j.features[0] && j.features[0].attributes; }
    function found(lat, lng, parts) { return [{geometry: {location: new g.LatLng(+lat, +lng)}, address_components: parts || []}]; }
 
+   // a town or anything else: OpenStreetMap first, then the census list of towns
+   function search(text) {
+      return get('https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=us&limit=1&q=' + encodeURIComponent(text))
+         .then(function (j) { return j[0] && found(j[0].lat, j[0].lon); }, function () { return null; })
+         .then(function (r) { return r || town(text); });
+   }
+   function town(text) {
+      var a, fips;
+      for (var k in states) {
+         var m = text.match(new RegExp('^\\s*(.+?)[,\\s]+(' + states[k].replace(',', '|') + ')\\s*$', 'i'));
+         if (m && (!a || m[1].length < a.length)) { a = m[1]; fips = k; }   // the longest state name wins
+      }
+      if (!fips) return null;
+      var where = "UPPER(BASENAME)='" + a.toUpperCase().replace(/'/g, "''") + "' AND STATE='" + fips + "'";
+      return Promise.all([4, 5].map(function (n) {   // towns and cities, then places that are not incorporated
+         return get(census + 'Places_CouSub_ConCity_SubMCD/MapServer/' + n + '/query?f=json&returnGeometry=false&outFields=INTPTLAT,INTPTLON&where=' + encodeURIComponent(where));
+      })).then(function (r) { var p = first(r[0]) || first(r[1]); return p && found(p.INTPTLAT, p.INTPTLON); });
+   }
+   // a street address: the Census Bureau's address finder, which answers with a script
+   function street(text) {
+      return new Promise(function (ok) {
+         var s = document.createElement('script'), name = 'found' + Date.now();
+         function end(v) { clearTimeout(timer); s.remove(); ok(v); }
+         var timer = setTimeout(end, 12000, null);
+         window[name] = function (j) { var m = j.result && j.result.addressMatches[0]; end(m ? found(m.coordinates.y, m.coordinates.x) : null); };
+         s.onerror = function () { end(null); };
+         s.src = 'https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=4&format=jsonp&callback=' + name + '&address=' + encodeURIComponent(text);
+         document.head.appendChild(s);
+      });
+   }
+
    g.Geocoder = function () {};
    g.Geocoder.prototype.geocode = function (q, done) {
       var job;
@@ -86,9 +117,7 @@ var google = {maps: {}};
             return a && found(a.INTPTLAT, a.INTPTLON);
          });
       } else {
-         job = get('https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=us,pr&limit=1&q=' + encodeURIComponent(q.address)).then(function (j) {
-            return j[0] && found(j[0].lat, j[0].lon);
-         });
+         job = /^\s*\d/.test(q.address) ? street(q.address).then(function (r) { return r || search(q.address); }) : search(q.address);
       }
       job.then(function (r) { return [r || [], r ? 'OK' : 'ZERO_RESULTS']; }, function () { return [[], 'ERROR']; })
          .then(function (a) { done(a[0], a[1]); });
